@@ -91,3 +91,29 @@ Proiectul eHarta al geo-spatial.org oferă scanări de înaltă rezoluție, meta
 
 ## 8. Limitări actuale
 Nu am identificat încă și nu pretind că am consultat foile cadastrale originale pentru fiecare dintre cele nouă sate. Pentru a închide această etapă trebuie găsite foile individuale, citite legendele, notate scara și anul, apoi comparate cu ortofotoplanurile și hărțile actuale. Căutarea trebuie făcută atât sub Boșorod, cât și sub Luncani, Kitidi, Hunyad și formele istorice de nume.
+
+
+## 9. Piste arhivistice confirmate în verificarea suplimentară
+
+### Cadastrul habsburgic după 1849
+Ghidul Magyar Nemzeti Levéltár precizează că ordinul din octombrie 1849 a declanșat cadastrul provizoriu. În urma măsurătorilor au fost întocmite hărți cadastrale, registre funciare și liste de case; hărțile și listele de case sunt disponibile digital în Hungaricana, prin căutare după localitate. Registrele funciare sunt legate de proprietari și pot necesita cunoașterea numelui proprietarului.
+- Ghid oficial: https://mnl.gov.hu/mnl/veml/torteneti_ingatlannyilvantartas_iratai
+- Catalog cadastral: https://maps.hungaricana.hu/hu/
+- Baza despre registrele cadastrale și tipurile de planuri: https://aol.mnl.gov.hu/adatbazis/kataszteri-telekkonyvek/informacio
+- Atenție: existența colecției la nivel național nu confirmă automat că fiecare plan pentru satele Boșorodului este digitizat.
+
+### Registre de stare civilă – Chitid și satele deservite
+Catalogul genealogica indică fonduri de registre de stare civilă pentru Chitid, cu referințe arhivistice din cadrul Serviciului Județean al Arhivelor Naționale Hunedoara. Descrierea colecției menționează localitățile Boșorod, Luncani, Bobaia, Cioclovina, Alun și Prihodiște. Este o pistă pentru cercetarea demografică și genealogică, dar intervalele și acoperirea fiecărei serii trebuie confirmate în catalogul arhivei.
+- Fișa catalogului: https://genealogica.ro/en/locality/88485-chitid
+- Referință arhivistică afișată pentru unele registre: HD-F-00003-00973 (subserii diferite pentru nașteri/de decese).
+
+### Repertorii și hărți militare
+- Un repertoriu istoric confirmă Luncani (Boșorod) = Lunkány, cu forma consemnată în 1839 Lunkányu și cu încadrări administrative diferite între 1839 și 1920: https://www.kia.hu/kiakonyvtar/konyvtar/erdely/erdstat/hnevtar.pdf
+- Ridicarea militară a doua are intervalul general 1806–1869; a treia 1869–1887. Foile exacte pentru comuna Boșorod încă trebuie localizate: https://www.novenyzetiterkep.hu/node/896
+- Hartă administrativă a comitatului Hunyad, 1910: https://commons.wikimedia.org/wiki/File:Hunyad_county_administrative_map.jpg. Este utilă pentru context administrativ, nu pentru delimitarea parcelelor.
+
+### Ce rămâne de verificat
+1. Căutarea separată în Hungaricana/Mapire pentru Boșorod, Chitid, Bobaia, Luncani, Ursici, Cioclovina, Alun, Prihodiște și Târsa.
+2. Notarea titlului original al fiecărei foi, anului, scării și numărului de planșă.
+3. Verificarea seriilor cadastrale și a registrelor funciare la SJAN Hunedoara, inclusiv sub vechea comună Luncani și sub plasa Kitidi.
+4. Confirmarea exactă a acoperirii registrelor de stare civilă pentru fiecare sat; fișa Chitid este doar un punct de pornire.
