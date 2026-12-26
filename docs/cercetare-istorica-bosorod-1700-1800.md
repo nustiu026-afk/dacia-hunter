@@ -52,3 +52,42 @@ O lucrare despre însemnările din cărți românești vechi citează numirea pr
 - În aplicația publică se afișează localități și zone generale, nu coordonate precise ale siturilor arheologice vulnerabile.
 - Nu se deduc „locuri de comori” din simboluri cartografice; descoperirile trebuie confirmate documentar și prin instituțiile competente.
 - Cercetarea continuă: foile exacte pentru toate satele și documentele originale citate mai sus nu au fost încă verificate integral.
+
+
+## 5. Rezultate suplimentare: nomenclatură și administrație (1837–1947)
+
+### Forme istorice atestate în surse
+- **Luncani (Boșorod):** repertoriul istoric al localităților din Transilvania indică forma maghiară **Lunkány** și varianta consemnată în 1839 **Lunkányu**; în 1839 localitatea era în comitatul Hunyad, districtul superior, plasa Kitidi. Aceasta este o cheie de căutare pentru hărți și registre cadastrale.
+  - Sursă: https://www.kia.hu/kiakonyvtar/konyvtar/erdely/erdstat/hnevtar.pdf (intrarea Luncani, Boșorod)
+- **Cioclovina:** aceeași bază indică formele **Tsoklovina / Csoklovina** în 1839, tot în comitatul Hunyad, districtul superior, plasa Kitidi.
+  - Sursă: https://varga.adatbank.ro/?abc=c&k=360&pg=1
+- **Lunkány** apare și în repertoriul geografic al Marelui Principat al Transilvaniei din 1837, în comitatul Hunyad. Asocierea cu Luncani este susținută de repertoriul istoric al numelor de localități; simpla apariție a numelui în lista din 1837 nu trebuie folosită singură pentru identificare.
+  - Sursă: https://www.benesti.ro/wp-content/uploads/2024/11/1837-Handbuch-der-Statistik-und-Geographie-des-Grosfurs.pdf
+
+### Schimbări administrative importante
+- În 1839, Luncani și Cioclovina apar în comitatul Hunyad, districtul superior, plasa Kitidi; după reorganizări, în 1850 Luncani este listat în districtul militar Alba Iulia, cercul Hațeg, subcercul Oláhbrettye. Aceste denumiri administrative trebuie folosite la căutarea documentelor din perioade diferite.
+- O decizie publicată în Monitorul Oficial din 18 iunie 1947 consemnează desființarea comunei rurale Luncani și trecerea satului la comuna Boșorod. Asta explică de ce unele acte mai vechi pot fi arhivate sub comuna Luncani, nu Boșorod.
+  - Sursă: https://upload.wikimedia.org/wikipedia/commons/9/96/Monitorul_Oficial_al_Rom%C3%A2niei._Partea_1_1947-06-18%2C_nr._136.pdf#page=19
+
+## 6. Unde se caută efectiv planurile cadastrale din secolul XIX
+
+### Hungaricana – hărți cadastrale și planuri de localitate
+Instrucțiunile arhivistice ale Magyar Nemzeti Levéltár explică faptul că ridicările cadastrale de după 1849 au produs hărți cadastrale, registre de proprietăți și liste de case. Hărțile și listele de case sunt disponibile digital în baza Hungaricana, cu căutare după localitate; registrele de proprietate sunt în colecțiile arhivistice și pot necesita căutare după numele proprietarului.
+- Portal: https://maps.hungaricana.hu/hu/
+- Ghid despre fondurile cadastrale: https://mnl.gov.hu/mnl/veml/torteneti_ingatlannyilvantartas_iratai
+- Precizare: ghidul descrie organizarea fondurilor cadastrale naționale; nu confirmă de unul singur că foile Boșorod/Luncani sunt deja digitizate acolo. Disponibilitatea foilor trebuie verificată individual.
+
+### eHarta – colecții cartografice românești georeferențiate
+Proiectul eHarta al geo-spatial.org oferă scanări de înaltă rezoluție, metadate și suprapunere georeferențiată pentru mai multe colecții, inclusiv hărți austriece din 1910, Atlasul căilor de comunicații (1897), harta telegrafo-poștală (1865) și hărți ale Transilvaniei.
+- Portal: https://geo-spatial.org/initiative/eharta/
+- Aceste hărți sunt deosebit de utile pentru verificarea drumurilor și a toponimelor din a doua jumătate a secolului XIX și începutul secolului XX.
+
+## 7. Piste noi pentru cercetarea pe sate
+- **Luncani / Cioclovina:** căutare în arhive și cataloage sub formele Lunkány, Lunkányu, Tsoklovina, Csoklovina; includerea fostei comune Luncani în căutările administrative.
+- **Târsa / Ursici / Alun / Prihodiște:** căutare în hărți și registre sub numele românești și maghiare istorice, dar formele alternative trebuie confirmate din foile cartografice sau din repertorii înainte de a fi folosite ca echivalențe.
+- **Boșorod / Chitid / Bobaia:** verificare în repertorii sub comitatul Hunyad, plasa Kitidi și vechile structuri de proprietate; nu se atribuie deocamdată forme istorice maghiare neverificate.
+- Studiul etnografic despre Platforma Luncanilor menționează că registrele civile locale încep în 1817 și că sediul comunei s-a aflat la Chitid în 1902, la Luncani în 1932–1946, apoi la Boșorod din 1947. Aceste mutări pot schimba locul în care sunt păstrate seriile de registre.
+  - Sursă: https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf
+
+## 8. Limitări actuale
+Nu am identificat încă și nu pretind că am consultat foile cadastrale originale pentru fiecare dintre cele nouă sate. Pentru a închide această etapă trebuie găsite foile individuale, citite legendele, notate scara și anul, apoi comparate cu ortofotoplanurile și hărțile actuale. Căutarea trebuie făcută atât sub Boșorod, cât și sub Luncani, Kitidi, Hunyad și formele istorice de nume.
