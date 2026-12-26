@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": {
+    "name": "DACIA HUNTER — registru de cercetare",
+    "description": "Structură demonstrativă goală. Nu conține descoperiri sau coordonate inventate.",
+    "generated_at": null,
+    "records": []
+  },
+  "record_contract": {
+    "id": "stable internal identifier",
+    "source": {
+      "name": "RAN | INP Mapserver | ACERA | Cronica | other",
+      "record_id": "original source identifier, when available",
+      "url": "direct source record URL, when available",
+      "published_or_updated_at": null,
+      "retrieved_at": "ISO-8601 timestamp"
+    },
+    "title": "source-supported name or neutral label",
+    "period": [],
+    "categories": [],
+    "description": "short factual summary grounded in the cited source",
+    "location": {
+      "display_name": "locality or broader region",
+      "precision": "site_polygon | site_point | locality_approximation | unknown",
+      "public_geometry": null,
+      "generalized": true
+    },
+    "verification": {
+      "status": "unreviewed | source_checked | independently_confirmed",
+      "notes": []
+    }
+  },
+  "allowed_category_values": [
+    "Tezaure monetare",
+    "Monede de aur",
+    "Monede de argint",
+    "Bijuterii și podoabe",
+    "Obiecte dacice",
+    "Obiecte romane",
+    "Obiecte medievale",
+    "unclassified"
+  ],
+  "location_precision_values": [
+    "site_polygon",
+    "site_point",
+    "locality_approximation",
+    "unknown"
+  ],
+  "verification_status_values": [
+    "unreviewed",
+    "source_checked",
+    "independently_confirmed"
+  ]
+}
