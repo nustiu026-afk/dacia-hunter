@@ -136,3 +136,37 @@ Mapire/Hungaricana reunește ridicări topografice militare și hărți cadastra
 - Prezentare documentară a colecțiilor Mapire: https://biblioteca-digitala.ro/reviste/Revista-Arhivei-Maramuresene/08_Revista-Arhivei-Maramuresene_08_2015.pdf
 - Ghid de comparare: https://maporia.ro/hungaricana/
 - Până la identificarea foilor efective pentru fiecare sat, nu atribuim un drum, hotar sau grup de gospodării unei epoci precise.
+
+
+## 13. Verificare suplimentară: foaia iozefină pg.216 și repertoriul numelor istorice
+
+### Foaia iozefină pg.216 (1769–1773)
+Fișa publică a foii pg.216 indică explicit:
+- **Kitid** = Chitid;
+- **Bosorod** = Boșorod, cu formele Bosoród și Bosendorf în coloanele de nume istorice;
+- unitatea administrativă este comitatul Hunyad.
+Sursa cartografică indică originalul din Österreichisches Staatsarchiv, Kriegsarchiv, B IX 715, ridicat între 1769 și 1773.
+- Fișă și imagine: https://commons.wikimedia.org/wiki/File:Josephinische_Landaufnahme_pg216.jpg
+- Această foaie oferă o dovadă cartografică directă pentru două sate ale comunei în secolul XVIII. Nu demonstrează singură limitele proprietăților sau vechimea unor drumuri.
+
+### Repertoriul istoric al localităților din Transilvania (date 1839–1966)
+Repertoriul lui Varga E. Árpád este util pentru că arată atât variantele de nume, cât și schimbările administrative:
+- **Boșorod:** Bosoród; numele Bosoros este indicat ca variantă în 1839; apare în comitatul Hunyad, plasa Kitidi.
+- **Chitid:** foaia iozefină pg.216 îl notează Kitid; repertoriul administrativ îl asociază plasei Kitidi.
+- **Luncani:** Lunkány; variantă în 1839 Lunkányu. Încadrările administrative menționează plasa Kitidi în 1839 și 1863, apoi alte reorganizări.
+- **Cioclovina:** Tsoklovina și Csoklovina în 1839; în aceeași perioadă apare în comitatul Hunyad, plasa Kitidi.
+- **Alun:** forma locală modernă apare în sursă ca Alunu pentru anii 1956 și 1966; atenție să nu fie confundat cu satul Alun din comuna Bunila.
+- **Bobaia:** apare ca Bobaia, în 1956 în raionul Hațeg și în 1966 în comuna Boșorod.
+- **Prihodiște:** forma Prihodiștea este indicată pentru 1956 și 1966; există și un alt Prihodiște în comuna Vața de Jos, care nu trebuie confundat cu satul din Boșorod.
+- Pentru **Târsa** și **Ursici** nu am identificat încă în această sursă o intrare suficient de clară; nu atribuim deocamdată forme maghiare istorice.
+- Repertoriu PDF: https://www.kia.hu/kiakonyvtar/konyvtar/erdely/erdstat/hnevtar.pdf
+- Pagina de căutare a repertoriului: https://varga.adatbank.ro/
+
+### Registre de stare civilă – dovadă de fond arhivistic la Chitid
+Catalogul Genealogica listează o serie „CHITID – Nașteri”, pentru anii **1895–1898**, cu referința **HD-F-00003-00973-151**, păstrată la Serviciul Județean al Arhivelor Naționale Hunedoara. La rubrica de observații sunt menționate explicit satele **Boșorod, Luncani, Bobaia, Cioclovina, Alun și Prihodiște**.
+- Fișa de catalog: https://genealogica.ro/surse/28-registre-de-stare-civila-transilvania
+- Înregistrarea arhivistică este un reper concret pentru solicitări către arhivă; accesul la registre și disponibilitatea copiilor trebuie confirmate direct cu SJAN Hunedoara.
+- Observație: această serie confirmă acoperirea administrativă a satelor enumerate pentru acel registru de nașteri; nu dovedește că toate registrele pentru toate satele și toate tipurile de acte s-au păstrat.
+
+### Concluzie de etapă
+Avem acum identificări istorice susținute pentru Boșorod, Chitid, Luncani și Cioclovina și o pistă arhivistică concretă la Chitid pentru registrele 1895–1898. Pentru Alun, Bobaia și Prihodiște există date de nomenclatură administrativă mai târzie. Pentru Târsa și Ursici, căutarea variantelor istorice continuă. Foile cadastrale de parcelă pentru cele nouă sate nu sunt încă identificate individual.
