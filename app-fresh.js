@@ -9,9 +9,9 @@ if (!window.L) {
   throw new Error('Leaflet nu s-a încărcat');
 }
 const romaniaBounds = L.latLngBounds(L.latLng(43.55,20.15),L.latLng(48.35,29.90));
-const map = L.map('map',{scrollWheelZoom:true,minZoom:6,maxZoom:18,maxBounds:romaniaBounds.pad(.08),maxBoundsViscosity:.75}).setView([45.85,24.97],7);
+const map = L.map('map',{scrollWheelZoom:true,minZoom:6,maxZoom:18,maxBounds:romaniaBounds.pad(.08),maxBoundsViscosity:.75}).setView([45.64,23.10],11);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-map.fitBounds(romaniaBounds,{padding:[8,8],maxZoom:7});
+// Deschide direct zona comunei Boșorod; utilizatorul poate micșora harta pentru context regional.
 const gpsStatus=document.getElementById('gpsStatus');
 let userMarker=null;
 let userAccuracy=null;
