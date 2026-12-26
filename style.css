@@ -8,3 +8,5 @@
 
 /* GPS pe telefon */
 .gps-status{font-size:11px;line-height:1.45;color:#245b82;background:#edf5fc;border:1px solid #d5e7f5;border-radius:9px;padding:9px 11px;margin:0 0 12px}
+
+.nearby-marker{color:#76539b}.button:disabled{opacity:.55;cursor:not-allowed}
