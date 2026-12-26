@@ -5,7 +5,36 @@ const romaniaBounds = L.latLngBounds(L.latLng(43.55,20.15),L.latLng(48.35,29.90)
 const map = L.map('map',{scrollWheelZoom:true,minZoom:6,maxZoom:18,maxBounds:romaniaBounds.pad(.08),maxBoundsViscosity:.75}).setView([45.85,24.97],7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.fitBounds(romaniaBounds,{padding:[8,8],maxZoom:7});
-document.getElementById('locateBtn').addEventListener('click',()=>map.fitBounds(romaniaBounds,{padding:[8,8],maxZoom:7}));
+const gpsStatus=document.getElementById('gpsStatus');
+let userMarker=null;
+let userAccuracy=null;
+document.getElementById('locateBtn').addEventListener('click',()=>{
+  if(!('geolocation' in navigator)){
+    gpsStatus.textContent='Acest browser nu oferă acces la GPS. Încearcă Chrome sau Safari pe telefon.';
+    return;
+  }
+  gpsStatus.textContent='Se caută poziția GPS… Acceptă solicitarea de localizare a telefonului.';
+  navigator.geolocation.getCurrentPosition(position=>{
+    const {latitude,longitude,accuracy}=position.coords;
+    const here=L.latLng(latitude,longitude);
+    if(userMarker) map.removeLayer(userMarker);
+    if(userAccuracy) map.removeLayer(userAccuracy);
+    userMarker=L.circleMarker(here,{radius:9,color:'#fff',weight:3,fillColor:'#2878d0',fillOpacity:1})
+      .bindPopup('Poziția telefonului tău<br>Precizie estimată: aproximativ '+Math.round(accuracy)+' m')
+      .addTo(map);
+    userAccuracy=L.circle(here,{radius:accuracy,color:'#2878d0',weight:1,fillColor:'#2878d0',fillOpacity:.10}).addTo(map);
+    map.setView(here,Math.max(13,map.getZoom()),{animate:true});
+    userMarker.openPopup();
+    gpsStatus.textContent='Poziția GPS este afișată. Precizie estimată: ±'+Math.round(accuracy)+' m. Aceasta este poziția telefonului, nu detectarea unei comori.';
+  },error=>{
+    const messages={
+      1:'Accesul la locație a fost refuzat. Permite localizarea pentru acest site din setările browserului.',
+      2:'Telefonul nu a putut determina poziția. Activează serviciile de localizare și încearcă din nou.',
+      3:'Căutarea poziției a expirat. Încearcă din nou într-un loc cu semnal GPS mai bun.'
+    };
+    gpsStatus.textContent=messages[error.code]||'Nu am putut obține poziția GPS. Verifică permisiunile telefonului.';
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+});
 
 const boxes=[...document.querySelectorAll('#categories input')];
 const status=document.getElementById('filterStatus');
