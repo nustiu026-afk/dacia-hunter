@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "dataset": {
     "name": "DACIA HUNTER — comuna Boșorod, județul Hunedoara",
-    "description": "Registru de situri și descoperiri documentate în RAN pentru comuna Boșorod. Acoperirea urmărește toate cele nouă sate; fișele sunt adăugate pe măsură ce sunt identificate și verificate. Toate localizările sunt generalizate la nivel de sat.",
+    "description": "Registru de situri și descoperiri documentate în RAN pentru comuna Boșorod. Înregistrările sunt adăugate pe măsură ce sunt identificate în surse; localizările publice sunt generalizate la nivel de sat, iar neconcordanțele din fișele-sursă sunt semnalate.",
     "generated_at": "2026-12-27T00:00:00Z",
     "county": "Hunedoara",
     "commune": "Boșorod",
@@ -302,9 +302,9 @@
           "Epoca bronzului, Latène"
         ],
         "categories": [
-          "Obiecte dacice"
+          "Situri și monumente"
         ],
-        "description": "RAN înregistrează o așezare cu materiale din epoca bronzului și perioada Latène la Ursici. Detaliile topografice sunt omise din interfață.",
+        "description": "RAN înregistrează la Ursici o așezare cu componente din epoca bronzului și perioada Latène. Localizarea este afișată numai la nivel de sat.",
         "location": {
           "display_name": "Ursici, comuna Boșorod, județul Hunedoara",
           "precision": "locality_approximation",
@@ -392,9 +392,9 @@
           "Epoca bronzului"
         ],
         "categories": [
-          "Tezaure monetare"
+          "Situri și monumente"
         ],
-        "description": "RAN înregistrează un tezaur din epoca bronzului asociat Peșterii Ponorâci, pe raza localității Cioclovina. Fișa nu este transformată într-un punct de căutare.",
+        "description": "RAN clasifică înregistrarea drept descoperire izolată/structură de cult și o datează în epoca bronzului. Nu este un tezaur monetar. Aplicația păstrează doar localitatea Cioclovina, fără punct de descoperire.",
         "location": {
           "display_name": "Cioclovina, comuna Boșorod, județul Hunedoara",
           "precision": "locality_approximation",
@@ -652,6 +652,159 @@
           "notes": [
             "Fișă RAN 88494.05.",
             "Localizarea este generalizată la nivel de sat."
+          ]
+        }
+      },
+      {
+        "id": "ran-88537-02",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88537.02",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88537.02",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea dacică de la Târsa – Dealul Grosului",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare dacică la Târsa. Fișa o încadrează în perioada Latène; amplasamentul nu este reprodus în aplicație.",
+        "location": {
+          "display_name": "Târsa, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa/înregistrarea identificată în rezultatele publice RAN pentru comuna Boșorod.",
+            "Localizarea este păstrată la nivel de localitate; nu sunt publicate coordonate sau amplasamente precise."
+          ]
+        }
+      },
+      {
+        "id": "ran-88494-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88494.01",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88494.01",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Fortificația liniară de la Cioclovina – Troianul",
+        "period": [
+          "Epoca romană (cronologia indicată de RAN)"
+        ],
+        "categories": [
+          "Situri și monumente"
+        ],
+        "description": "RAN o denumește fortificație liniară dacică, dar câmpul de cronologie al fișei indică epoca romană. Păstrăm această neconcordanță explicită și nu deducem o datare mai precisă.",
+        "location": {
+          "display_name": "Cioclovina, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa/înregistrarea identificată în rezultatele publice RAN pentru comuna Boșorod.",
+            "Localizarea este păstrată la nivel de localitate; nu sunt publicate coordonate sau amplasamente precise."
+          ]
+        }
+      },
+      {
+        "id": "ran-88494-06",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88494.06",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88494.06",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea paleolitică de la Cioclovina – Peștera de la Trecătoare",
+        "period": [
+          "Paleolitic"
+        ],
+        "categories": [
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare rupestră paleolitică la Cioclovina. Fișa este redată doar la nivelul satului, fără localizare precisă.",
+        "location": {
+          "display_name": "Cioclovina, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa/înregistrarea identificată în rezultatele publice RAN pentru comuna Boșorod.",
+            "Localizarea este păstrată la nivel de localitate; nu sunt publicate coordonate sau amplasamente precise."
+          ]
+        }
+      },
+      {
+        "id": "ran-88500-05",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88500.05",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88500.05",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea dacică de la Luncani – Porumb",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare de epocă dacică (Latène) pentru Luncani. Nu publicăm detalii de amplasament.",
+        "location": {
+          "display_name": "Luncani, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa/înregistrarea identificată în rezultatele publice RAN pentru comuna Boșorod.",
+            "Localizarea este păstrată la nivel de localitate; nu sunt publicate coordonate sau amplasamente precise."
+          ]
+        }
+      },
+      {
+        "id": "ran-88500-06",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88500.06",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88500.06",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea dacică de la Luncani – Vârful Secuiului",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare de epocă dacică (Latène) în evidența localității Luncani; descrierea RAN o raportează la teritoriul satului Târsa. În aplicație păstrăm această notă administrativă și nu publicăm amplasamentul.",
+        "location": {
+          "display_name": "Luncani (fișa RAN menționează teritoriul satului Târsa), comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa/înregistrarea identificată în rezultatele publice RAN pentru comuna Boșorod.",
+            "Localizarea este păstrată la nivel de localitate; nu sunt publicate coordonate sau amplasamente precise."
           ]
         }
       }
