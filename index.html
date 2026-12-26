@@ -12,13 +12,14 @@
   <header class="topbar">
     <div class="brand-mark">⌖</div>
     <div><h1>DACIA HUNTER</h1><p>Cercetare istorică asistată de AI</p></div>
-    <span class="status"><i></i> INTERFAȚĂ DEMO</span>
+    <span class="status"><i></i> BAZĂ DE CERCETARE</span>
   </header>
 
   <main class="layout">
     <section class="map-panel">
       <div class="section-heading"><div><span class="eyebrow">EXPLORARE</span><h2>Harta României</h2></div><button id="locateBtn" class="icon-btn" title="Încadrează România">◎</button></div>
-      <div class="map-wrap"><div id="map" aria-label="Hartă interactivă a României"></div><div class="map-note">Hartă actuală centrată pe România · Etichetele țărilor vecine pot apărea la margini. Zonele de cercetare vor apărea după conectarea surselor verificate.</div></div>
+      <div class="map-tools"><label class="search-box" for="recordSearch">Caută în înregistrările documentate</label><input id="recordSearch" type="search" placeholder="Nume, localitate, perioadă…" autocomplete="off"><span id="recordCount" class="record-count" aria-live="polite">Se încarcă registrul…</span></div>
+      <div class="map-wrap"><div id="map" aria-label="Hartă interactivă a României"></div><div class="map-note">Hartă actuală centrată pe România · Etichetele țărilor vecine pot apărea la margini. Marcajele apar numai pentru înregistrări documentate, cu localizare publică generalizată.</div></div>
       <div class="legend">
         <span><i class="dot green"></i> Dovezi documentate</span>
         <span><i class="dot amber"></i> Indiciii multiple</span>
@@ -49,7 +50,7 @@
         <div class="ai-row"><div class="ai-icon">✧</div><div><strong>Analiză automată</strong><p class="muted">Pregătit pentru conectarea surselor</p></div><span class="pill">NECONECTAT</span></div>
         <div class="task-list"><div>◷ <span>Scanare publicații și arhive publice</span></div><div>⌁ <span>Comparare hărți istorice și actuale</span></div><div>↗ <span>Reconstituire trasee istorice</span></div><div>▥ <span>Verificare surse și scoruri</span></div></div>
         <button class="button primary full" id="analyzeBtn">Verifică starea analizei</button>
-        <p id="analysisStatus" class="inline-status" aria-live="polite">Motorul AI nu este încă instalat. Acest site este prototipul interfeței.</p>
+        <p id="analysisStatus" class="inline-status" aria-live="polite">Verificarea registrului local este disponibilă. Analiza AI autonomă nu este încă conectată.</p>
       </section>
 
       <section class="card sources-card">
