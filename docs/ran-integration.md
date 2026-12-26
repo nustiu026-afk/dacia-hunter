@@ -14,7 +14,7 @@ Surse publice de pornire:
 
 Serverul cartografic oficial prezintă straturi pentru patrimoniul cultural și distinge între delimitări poligonale precise, puncte de amplasament și puncte convenționale asociate localităților atunci când poziția exactă nu este disponibilă. Prin urmare, aplicația trebuie să păstreze explicit precizia declarată de sursă.
 
-Nu presupunem că există un API public stabil pentru toate paginile RAN. Înainte de orice import automat trebuie verificat, pe documentația oficială și în interfața serviciului, formatul de export, câmpurile, licența/condițiile de reutilizare, limitele de acces și politica de actualizare. Nu folosim endpoint-uri neconfirmate ca dependențe de producție.
+Termenii RAN precizează că accesul și reutilizarea metadatelor sunt supuse licenței Creative Commons CC BY 4.0, dacă nu se specifică altfel. Atribuirea sursei este obligatorie în aplicație. Linkurile către alte surse pot avea condiții de copyright distincte, care trebuie respectate separat. RAN nu garantează acuratețea sau actualitatea conținutului.\n\nNu presupunem că există un API public stabil pentru toate paginile RAN. Înainte de orice import automat trebuie verificat, pe documentația oficială și în interfața serviciului, formatul de export, câmpurile, limitele de acces și politica de actualizare. Nu folosim endpoint-uri neconfirmate ca dependențe de producție. Pentru fiecare strat păstrăm separat data editării publicată de sursă, data verificării și data importului; acestea nu sunt interschimbabile.
 
 ## Reguli obligatorii pentru fiecare înregistrare
 
