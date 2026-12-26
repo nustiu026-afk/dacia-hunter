@@ -593,6 +593,67 @@
             "Localizarea este generalizată la nivel de sat."
           ]
         }
+      },
+      {
+        "id": "ran-88500-07",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88500.07",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88500.07",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea dacică de la Luncani – Vârful Străin",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare de epocă dacică în teritoriul administrativ al satului Luncani. Fișa este redată la nivel de localitate, fără amplasament precis.",
+        "location": {
+          "display_name": "Luncani, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88500.07.",
+            "Localizarea este generalizată la nivel de sat."
+          ]
+        }
+      },
+      {
+        "id": "ran-88494-05",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88494.05",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88494.05",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea Coțofeni de la Cioclovina – Vârful Țâfla",
+        "period": [
+          "Epoca bronzului, cultura Coțofeni"
+        ],
+        "categories": [
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare din epoca bronzului, atribuită culturii Coțofeni, la Cioclovina. Aplicația nu publică poziția exactă.",
+        "location": {
+          "display_name": "Cioclovina, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88494.05.",
+            "Localizarea este generalizată la nivel de sat."
+          ]
+        }
       }
     ]
   },
