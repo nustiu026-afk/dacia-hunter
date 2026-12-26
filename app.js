@@ -85,7 +85,7 @@ nearbyBtn.addEventListener('click',async()=>{
   if(!userPosition && window.DACIA_HUNTER_POSITION) userPosition=window.DACIA_HUNTER_POSITION;
   if(!userPosition){nearbyStatus.textContent='Mai întâi apasă butonul GPS ◎ și permite localizarea.';return;}
   nearbyBtn.disabled=true;
-  nearbyStatus.textContent='Caut în baza OpenStreetMap obiective istorice dintr-o rază de 10 km…';
+  nearbyStatus.textContent='Caut în baza OpenStreetMap obiective istorice dintr-o rază de maximum 3 km…';
   nearbyLayer.clearLayers();
   // Coarsen the location sent to the public query service to roughly 1 km.
   const lat=Math.round(userPosition.latitude*100)/100;
@@ -123,6 +123,7 @@ nearbyBtn.addEventListener('click',async()=>{
 const boxes=[...document.querySelectorAll('#categories input')];
 const status=document.getElementById('filterStatus');
 const count=document.getElementById('recordCount');
+const resultsList=document.getElementById('recordResults');
 const search=document.getElementById('recordSearch');
 const markerLayer=L.layerGroup().addTo(map);
 let records=[];
@@ -172,6 +173,21 @@ function render(){
   });
   count.textContent=records.length+' înregistrări în registru · '+filtered.length+' potrivite · '+mapped+' localizări publice pe hartă';
   status.textContent=chosen.length?chosen.length+' categorii active · '+filtered.length+' înregistrări găsite':'Nicio categorie selectată — activează cel puțin una.';
+  if(resultsList){
+    resultsList.innerHTML=filtered.length?filtered.map(record=>{
+      const source=record.source||{};
+      const url=source.url && /^https:\/\//i.test(source.url)?source.url:'https://ran.cimec.ro/';
+      const period=(record.period||[]).join(', ')||'Perioadă nespecificată';
+      const cats=categoriesOf(record).map(esc).join(' · ');
+      return '<article class="record-card"><h3>'+esc(record.title||'Înregistrare fără titlu')+'</h3>'+
+        '<p class="record-meta">'+esc(record.location?.display_name||'Localizare nespecificată')+' · '+esc(period)+'</p>'+
+        '<p>'+esc(record.description||'Descriere indisponibilă.')+'</p>'+
+        '<p class="record-categories">'+cats+'</p>'+
+        '<div class="record-source"><span>Sursă declarată: '+esc(source.name||'nespecificată')+(source.record_id?' · ID '+esc(source.record_id):'')+'</span>'+
+        '<a href="'+esc(url)+'" target="_blank" rel="noopener">Deschide sursa ↗</a></div>'+
+        '<small class="record-warning">Localizare la nivel de localitate; nu reprezintă un punct de descoperire. Verifică fișa originală a sursei.</small></article>';
+    }).join(''):'<p class="empty-records">Nu există înregistrări care să corespundă căutării și filtrelor selectate.</p>';
+  }
 }
 async function loadRecords(){
   try{
