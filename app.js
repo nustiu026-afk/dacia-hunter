@@ -1,6 +1,13 @@
 // DACIA HUNTER — hartă și registru documentar.
 // Aplicația afișează numai înregistrări prezente în data/records.example.json.
 // Nu generează descoperiri, coordonate sau probabilități.
+if (!window.L) {
+  const gps = document.getElementById('gpsStatus');
+  const nearby = document.getElementById('nearbyStatus');
+  if (gps) gps.textContent = 'Harta nu s-a încărcat. Verifică internetul și reîncarcă pagina.';
+  if (nearby) nearby.textContent = 'Lipsește biblioteca hărții (Leaflet); butoanele de localizare nu pot porni.';
+  throw new Error('Leaflet nu s-a încărcat');
+}
 const romaniaBounds = L.latLngBounds(L.latLng(43.55,20.15),L.latLng(48.35,29.90));
 const map = L.map('map',{scrollWheelZoom:true,minZoom:6,maxZoom:18,maxBounds:romaniaBounds.pad(.08),maxBoundsViscosity:.75}).setView([45.85,24.97],7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
@@ -13,12 +20,16 @@ const nearbyLayer=L.layerGroup().addTo(map);
 const nearbyBtn=document.getElementById('nearbyBtn');
 const nearbyStatus=document.getElementById('nearbyStatus');
 document.getElementById('locateBtn').addEventListener('click',()=>{
+  if(!window.isSecureContext){
+    gpsStatus.textContent='GPS-ul cere o conexiune securizată HTTPS. Deschide site-ul care începe cu https://.';
+    return;
+  }
   if(!('geolocation' in navigator)){
     gpsStatus.textContent='Acest browser nu oferă acces la GPS. Încearcă Chrome sau Safari pe telefon.';
     return;
   }
   gpsStatus.textContent='Se caută poziția GPS… Acceptă solicitarea de localizare a telefonului.';
-  navigator.geolocation.getCurrentPosition(position=>{
+  const onSuccess=position=>{
     const {latitude,longitude,accuracy}=position.coords;
     userPosition={latitude,longitude};
     nearbyBtn.disabled=false;
@@ -31,15 +42,24 @@ document.getElementById('locateBtn').addEventListener('click',()=>{
     userAccuracy=L.circle(here,{radius:accuracy,color:'#2878d0',weight:1,fillColor:'#2878d0',fillOpacity:.10}).addTo(map);
     map.setView(here,Math.max(13,map.getZoom()),{animate:true});
     userMarker.openPopup();
-    gpsStatus.textContent='Poziția GPS este afișată. Precizie estimată: ±'+Math.round(accuracy)+' m. Apasă butonul de mai jos pentru puncte istorice din apropiere.';
-  },error=>{
+    gpsStatus.textContent='GPS activ. Precizie estimată: ±'+Math.round(accuracy)+' m. Acum poți căuta obiective istorice din apropiere.';
+  };
+  const onError=error=>{
     const messages={
       1:'Accesul la locație a fost refuzat. Permite localizarea pentru acest site din setările browserului.',
       2:'Telefonul nu a putut determina poziția. Activează serviciile de localizare și încearcă din nou.',
       3:'Căutarea poziției a expirat. Încearcă din nou într-un loc cu semnal GPS mai bun.'
     };
     gpsStatus.textContent=messages[error.code]||'Nu am putut obține poziția GPS. Verifică permisiunile telefonului.';
-  },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+    if(error.code===3){
+      gpsStatus.textContent='GPS-ul precis a întârziat. Încerc o localizare alternativă…';
+      navigator.geolocation.getCurrentPosition(onSuccess,finalError=>{
+        const fallbackMessages={1:'Permisiunea GPS este blocată. Activează locația pentru acest site în setările browserului.',2:'Telefonul nu a găsit locația. Activează serviciile de localizare și încearcă afară.',3:'Localizarea a expirat din nou. Verifică GPS-ul telefonului și încearcă din nou.'};
+        gpsStatus.textContent=fallbackMessages[finalError.code]||'Localizarea nu a reușit. Verifică setările telefonului.';
+      },{enableHighAccuracy:false,timeout:30000,maximumAge:60000});
+    }
+  };
+  navigator.geolocation.getCurrentPosition(onSuccess,onError,{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
 });
 
 
