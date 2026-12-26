@@ -170,3 +170,54 @@ Catalogul Genealogica listează o serie „CHITID – Nașteri”, pentru anii *
 
 ### Concluzie de etapă
 Avem acum identificări istorice susținute pentru Boșorod, Chitid, Luncani și Cioclovina și o pistă arhivistică concretă la Chitid pentru registrele 1895–1898. Pentru Alun, Bobaia și Prihodiște există date de nomenclatură administrativă mai târzie. Pentru Târsa și Ursici, căutarea variantelor istorice continuă. Foile cadastrale de parcelă pentru cele nouă sate nu sunt încă identificate individual.
+
+
+## 14. Verificare extinsă a surselor cadastrale și a organizării satelor
+
+### Ce se poate afirma despre planurile cadastrale habsburgice
+Ghidul Magyar Nemzeti Levéltár precizează că ridicarea cadastrală începută după patenta din octombrie 1849 a produs hărți cadastrale și registre de proprietăți, iar hărțile și listele de case din colecția centrală pot fi căutate în Hungaricana după localitate. Baza arhivistică maghiară explică existența planurilor de ridicare, schițelor de proprietate și hărților cadastrale la scări mari (1:2880, 1:1440 și 1:720), dar avertizează că fondurile sale sunt preponderent pentru localitățile din Ungaria actuală; materialele pentru teritorii aflate astăzi în România sunt fragmentare.
+- Ghid oficial despre istoricul registrelor funciare: https://mnl.gov.hu/mnl/veml/torteneti_ingatlannyilvantartas_iratai
+- Baza de informații cadastrale și tipuri de planuri: https://aol.mnl.gov.hu/adatbazis/kataszteri-telekkonyvek/informacio
+- Vizualizator cadastral: https://maps.arcanum.com/hu/map/cadastral/
+- Hungaricana: https://maps.hungaricana.hu/hu/
+- Concluzie: căutarea online a fost efectuată după formele Boșorod/Bosorod/Bosoród/Bosendorf, Chitid/Kitid, Luncani/Lunkány, Cioclovina/Csoklovina, Prihodiște/Prihodest, Târsa/Tirsa, Ursici/Urszics, Bobaia și Alun/Alunu. În rezultatele indexate consultate nu a apărut o fișă de plan cadastral individual identificabilă fără echivoc pentru vreunul dintre cele nouă sate. Prin urmare, nu atribuim numere de planșă, ani sau scări cadastrale unor sate până la consultarea catalogului arhivistic ori confirmarea directă a arhivei.
+
+### Dovezi de arhivă pentru registrele de stare civilă
+Catalogul Genealogica indică o serie de registre de stare civilă pentru **Chitid – nașteri, 1895–1898**, cota HD-F-00003-00973-151, cu observații privind satele Boșorod, Luncani, Bobaia, Cioclovina, Alun și Prihodiște.
+- Fișă: https://genealogica.ro/surse/28-registre-de-stare-civila-transilvania
+
+O a doua fișă de catalog indică registre pentru **Barbura și Cîinelu de Sus, 1907–1912**, cotele HD-F-00003-00974-71 (căsătorii) și HD-F-00003-00974-73 (decese), ale căror observații enumeră satele Boșorod, Luncani, Bobaia, Alun, Cioclovina, Ursici, Prihodiște și Târsa. Aceasta este o pistă arhivistică distinctă, care trebuie clarificată cu SJAN Hunedoara: titlul fondului din catalog poate reflecta sediul administrativ/registratura, iar observațiile enumeră satele deservite.
+- Catalog: https://genealogica.ro/localitati/88118-barbura?activeTab=externe
+- Aceste cote sunt repere de solicitare, nu confirmă că registrele sunt integral digitizate sau că accesul este liber online.
+
+### Istoria administrativă a Platformei Luncanilor – corecție cronologică importantă
+Studiul Luciei Apolzan din Sargetia XIII (1977) precizează că până în 1932 Luncani era un cătun al satului Boșorod, în comuna Chitid; între 1932 și 1946 Luncani a fost comună independentă; din 1946 a trecut ca sat în comuna Boșorod. În 1956, subunitățile Alunu, Cioclovina, Prihodiște, Târsa și Urșici au fost declarate sate distincte, până atunci fiind considerate cătune ale așezării Luncani.
+- Studiu: https://biblioteca-digitala.ro/reviste/sargetia/13-Sargetia-Acta-Musei-Devensis-XIII-1977_493.pdf
+- Această cronologie este importantă pentru că planurile și registrele mai vechi pot fi indexate la **Chitid**, **Boșorod** sau **Luncani**, iar nu la fiecare dintre satele actuale separat.
+
+### Evidențe cadastrale românești – pistă ANCPI
+Ordinul ANCPI nr. 1519/2017 declară închise vechile evidențe de cadastru și publicitate imobiliară pentru sectorul cadastral nr. 1 al UAT Boșorod, ca urmare a finalizării lucrărilor sistematice și deschiderii noilor cărți funciare. Ordinul precizează că vechile evidențe se păstrează în arhiva biroului teritorial și pot fi consultate pentru istoric.
+- Referință: https://infodosar.ro/monitorul-oficial/agentia-nationala-de-cadastru-si-publicitate-imobiliara/87838-ordin-1519-2017
+- Această mențiune confirmă existența unei arhive de evidențe cadastrale anterioare pentru sectorul respectiv, dar nu identifică automat planuri din secolul XIX. Solicitarea trebuie făcută la OCPI Hunedoara/BCPI competent, cerând inventarul planurilor și cărților funciare vechi, cu indicarea perioadei istorice.
+
+### Cerere recomandată către SJAN Hunedoara și OCPI Hunedoara
+Pentru o cercetare completă, solicitarea trebuie să ceară:
+1. inventarele fondurilor de cadastru, carte funciară, hotărnicii, conscripții și hărți pentru fostul comitat Hunyad, plasa Kitidi și localitățile Boșorod, Chitid, Luncani, Bobaia, Alun/Alunu, Cioclovina, Prihodiște/Prihodest, Târsa/Tirsa și Ursici/Urszics;
+2. planurile cadastrale originale, schițele de ridicare și registrele de parcele pentru perioada aproximativă 1850–1918, indicând pentru fiecare document cota, anul, scara, numărul planșei și starea de conservare;
+3. registrele funciare și foile de proprietate pentru perioada 1850–1920, cu precizarea condițiilor de acces și a eventualelor restricții privind datele personale;
+4. evidențele cadastrale vechi păstrate de OCPI/BCPI pentru UAT Boșorod, inclusiv planuri parcelare și cărți funciare închise, solicitând confirmarea dacă există documente pre-1948;
+5. confirmarea fondurilor de stare civilă pentru anii 1817–1918 și a satelor deservite de fiecare registru.
+
+### Situația finală pe cele nouă sate – cadastru
+- **Boșorod:** identificată foaia iozefină pg.216 (1769–1773) și o referință privind închiderea evidențelor cadastrale vechi pentru sectorul 1 în 2017; nu este identificată încă o planșă cadastrală habsburgică individuală.
+- **Chitid:** identificată pe foaia iozefină pg.216 sub forma Kitid; există referință de registru de nașteri 1895–1898; plan cadastral individual neconfirmat.
+- **Luncani:** identificată pe foaia iozefină pg.233 sub forma Lunkany; documentele administrative pot fi indexate și sub fosta comună Luncani sau comuna Chitid; plan cadastral individual neconfirmat.
+- **Cioclovina:** identificată pe foaia iozefină pg.233 sub forma Csoklovina; registrele Chitid sunt o pistă pentru perioada 1895–1898; plan cadastral individual neconfirmat.
+- **Bobaia:** registrul Chitid 1895–1898 este o pistă; plan cadastral individual neconfirmat.
+- **Alun/Alunu:** registrul Chitid 1895–1898 este o pistă; plan cadastral individual neconfirmat.
+- **Prihodiște/Prihodest:** repertoriu istoric și registrul Chitid 1895–1898; plan cadastral individual neconfirmat.
+- **Târsa/Tirsa:** registrul Barbura/Cîinelu 1907–1912 enumeră satul deservit; plan cadastral individual neconfirmat.
+- **Ursici/Urszics:** registrul Barbura/Cîinelu 1907–1912 enumeră satul deservit; plan cadastral individual neconfirmat.
+
+### Rezumat metodologic
+Cercetarea online a identificat surse cartografice militare din secolul XVIII, forme istorice de nume, schimbări administrative și cote concrete de registre de stare civilă. Nu a identificat încă planurile cadastrale de parcelă pentru cele nouă sate. Pasul corect este consultarea inventarelor SJAN Hunedoara și OCPI Hunedoara, apoi fotografierea/scanarea planurilor cu respectarea regulilor instituției. Orice hartă obținută va fi descrisă cu proveniență, cotă, an, scară și nivel de certitudine.
