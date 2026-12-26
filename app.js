@@ -16,6 +16,16 @@ const gpsStatus=document.getElementById('gpsStatus');
 let userMarker=null;
 let userAccuracy=null;
 let userPosition=null;
+window.DACIA_HUNTER_SHOW_POSITION=coords=>{
+  userPosition={latitude:coords.latitude,longitude:coords.longitude};
+  const here=L.latLng(coords.latitude,coords.longitude);
+  if(userMarker) map.removeLayer(userMarker);
+  if(userAccuracy) map.removeLayer(userAccuracy);
+  userMarker=L.circleMarker(here,{radius:9,color:'#fff',weight:3,fillColor:'#2878d0',fillOpacity:1}).bindPopup('Poziția telefonului tău<br>Precizie estimată: aproximativ '+Math.round(coords.accuracy)+' m').addTo(map);
+  userAccuracy=L.circle(here,{radius:coords.accuracy,color:'#2878d0',weight:1,fillColor:'#2878d0',fillOpacity:.10}).addTo(map);
+  map.setView(here,Math.max(13,map.getZoom()),{animate:true});
+  userMarker.openPopup();
+};
 const nearbyLayer=L.layerGroup().addTo(map);
 const nearbyBtn=document.getElementById('nearbyBtn');
 const nearbyStatus=document.getElementById('nearbyStatus');
