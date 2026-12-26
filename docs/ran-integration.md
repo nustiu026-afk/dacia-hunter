@@ -45,3 +45,22 @@ Categoriile vizibile în interfață (tezaure, monede, bijuterii, obiecte dacice
 ## Limitări ale versiunii GitHub Pages
 
 GitHub Pages poate servi fișiere statice, dar nu rulează singur un proces AI sau un serviciu permanent de sincronizare. O actualizare periodică va necesita un proces programat (de exemplu GitHub Actions, în limitele planului) și o sursă care permite automatizarea. Cheile secrete, dacă vor fi necesare, nu se pun niciodată în fișierele publice ale site-ului.
+
+
+## Observații verificate în interfața publică RAN (27.12.2026)
+
+Interfața publică `https://ran.cimec.ro/` prezintă un tabel de rezultate cu câmpuri precum Cod RAN, denumire, categorie, tip, județ, localitate, componente ale sitului, cronologie și ultima modificare. Codul RAN deschide o fișă individuală care poate include localizare, reper, categorie/tip, descriere, observații, componente, cercetări și bibliografie.
+
+Aceste observații confirmă că există pagini HTML publice structurate și identificatori de înregistrare. Ele NU confirmă existența unui export complet sau a unui API public stabil. Numărul total afișat în interfață se poate schimba; nu îl folosim ca valoare fixă în aplicație.
+
+### Decizie tehnică pentru următorul pas
+
+- Nu facem scraping în masă doar pe baza faptului că paginile sunt publice.
+- Solicităm/identificăm mai întâi o metodă oficială de export sau acces programatic și condițiile aferente.
+- Dacă nu există un export oficial, evaluăm cu INP/CIMEC dacă este permisă o preluare limitată, cu ritm redus și atribuire, înainte de a automatiza cererile.
+- Prima probă va folosi numai câteva fișe publice ne-sensibile, verificate manual, și nu va publica descrieri care dezvăluie localizări precise ale siturilor vulnerabile.
+- Pentru fiecare fișă se păstrează Codul RAN ca identificator extern și URL-ul paginii-sursă; data ultimei modificări din fișă rămâne distinctă de data importului.
+
+## Atribuire
+
+Pentru metadatele RAN reutilizate în condițiile CC BY 4.0, interfața DACIA HUNTER va afișa vizibil „Sursa: Repertoriul Arheologic Național (RAN), Institutul Național al Patrimoniului” și un link către fișa originală. Orice material extern (imagini, publicații, documente) va fi evaluat separat după condițiile proprii.
