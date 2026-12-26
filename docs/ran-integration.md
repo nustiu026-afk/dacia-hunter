@@ -73,3 +73,14 @@ Pentru metadatele RAN reutilizate în condițiile CC BY 4.0, interfața DACIA HU
 Interfața oficială a Serverului Cartografic publică acum lista straturilor tematice, inclusiv „RAN - puncte”, „RAN - poligoane”, „Limes România”, „Cronica cercetărilor arheologice”, „Tumuli funerari” și „Localități din România”. Pagina are și o secțiune de actualizare a datelor pe straturi, cu diferențiere între ultima editare cunoscută a sursei și momentul verificării. Acest lucru este util pentru viitorul panou de prospețime a datelor.
 
 Totuși, pagina publică de descriere nu documentează în sine un endpoint de export sau o schemă API reutilizabilă. În consecință, nu conectăm încă automat straturile la aplicație și nu copiem coordonate de situri din interfața cartografică. Următorul pas tehnic rămâne identificarea unei interfețe oficiale documentate ori obținerea acordului INP/CIMEC pentru acces programatic. Referință: https://map.cimec.ro/Mapserver/
+
+
+## Strat auxiliar: obiective istorice OpenStreetMap în apropierea utilizatorului
+
+Interfața poate solicita, la apăsarea explicită a utilizatorului, obiective etichetate public în OpenStreetMap în jurul poziției GPS: situri arheologice, castele/fortificații, ruine și monumente istorice. Interogarea este locală (rază de 10 km), nu descarcă baza întregii țări și folosește un centru rotunjit la aproximativ 1 km înainte de transmiterea către serviciul public Overpass. Geometriile sunt afișate ca zone aproximative, nu ca puncte exacte.
+
+Acest strat este orientativ și comunitar: completitudinea și clasificarea depind de contribuțiile OpenStreetMap. Nu reprezintă inventarul oficial RAN, nu confirmă existența unor obiecte îngropate și nu trebuie prezentat ca probabilitate de comoară. Atribuirea OpenStreetMap și licența ODbL trebuie păstrate. Interogările se fac numai la cererea utilizatorului, una câte una, deoarece serviciile Overpass sunt partajate și au limite de utilizare.
+
+Referințe:
+- https://wiki.openstreetmap.org/wiki/Overpass_API
+- https://www.openstreetmap.org/copyright
