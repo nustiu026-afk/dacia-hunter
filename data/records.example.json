@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "dataset": {
     "name": "DACIA HUNTER — comuna Boșorod, județul Hunedoara",
-    "description": "Registru inițial de situri și descoperiri documentate în RAN pentru comuna Boșorod. Acoperirea include satele comunei; lipsa unei fișe pentru un sat nu înseamnă lipsa patrimoniului. Toate localizările sunt generalizate la nivel de sat.",
+    "description": "Registru de situri și descoperiri documentate în RAN pentru comuna Boșorod. Acoperirea urmărește toate cele nouă sate; fișele sunt adăugate pe măsură ce sunt identificate și verificate. Toate localizările sunt generalizate la nivel de sat.",
     "generated_at": "2026-12-27T00:00:00Z",
     "county": "Hunedoara",
     "commune": "Boșorod",
@@ -406,6 +406,191 @@
           "notes": [
             "Înregistrare identificată în rezultatele publice RAN pentru comuna Boșorod.",
             "Localizarea este păstrată la nivel de sat; nu se publică coordonate sau amplasamente sensibile."
+          ]
+        }
+      },
+      {
+        "id": "ran-88476-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88476.01",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88476.01",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaurul monetar de la Bobaia",
+        "period": [
+          "Epoca greco-romană, secolele I–II"
+        ],
+        "categories": [
+          "Tezaure monetare"
+        ],
+        "description": "RAN înregistrează un tezaur monetar atribuit epocii greco-romane, datat în secolele I–II, la Bobaia. În aplicație este afișat numai satul, nu locul descoperirii.",
+        "location": {
+          "display_name": "Bobaia, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă identificată în RAN, cod 88476.01.",
+            "Localizarea este generalizată la nivel de sat."
+          ]
+        }
+      },
+      {
+        "id": "ran-88467-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88467.01",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88467.01",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea de la Alun – Terasa Dacica 1",
+        "period": [
+          "Eneolitic târziu, cultura Coțofeni",
+          "Latène, secolele II–I î.Hr."
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "Fișa RAN consemnează componente eneolitice târzii și o așezare dacică, identificate prin cercetări arheologice preventive. Localizarea este păstrată la nivelul satului Alun.",
+        "location": {
+          "display_name": "Alun, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88467.01; cercetări preventive menționate în 2015, 2017, 2018 și 2019.",
+            "Nu se publică amplasamentul exact."
+          ]
+        }
+      },
+      {
+        "id": "ran-88519-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88519.01",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88519.01",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Situl arheologic de la Prihodiște – Școală",
+        "period": [
+          "Epoca romană"
+        ],
+        "categories": [
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează la Prihodiște un sit cu structură de cult, încadrat în epoca romană. Aplicația păstrează localizarea la nivel de sat.",
+        "location": {
+          "display_name": "Prihodiște, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88519.01.",
+            "Localizarea este generalizată la nivel de sat."
+          ]
+        }
+      },
+      {
+        "id": "ran-88537-05",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88537.05",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88537.05",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea dacică de la Târsa – Târsa-Luncanilor",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare de epocă dacică în satul Târsa. Descrierea și poziția exactă nu sunt reproduse în interfața publică a aplicației.",
+        "location": {
+          "display_name": "Târsa, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88537.05.",
+            "Localizarea este generalizată la nivel de sat."
+          ]
+        }
+      },
+      {
+        "id": "ran-88537-04",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88537.04",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88537.04",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Movilele de epocă dacică de la Târsa – La Pășune",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN consemnează descoperiri funerare de tip tumul, atribuite perioadei dacice, în satul Târsa. Aplicația nu indică amplasamente sau coordonate.",
+        "location": {
+          "display_name": "Târsa, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88537.04.",
+            "Localizarea este generalizată la nivel de sat."
+          ]
+        }
+      },
+      {
+        "id": "ran-88528-02",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "88528.02",
+          "url": "https://ran.cimec.ro/sel.asp?codran=88528.02",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Așezarea dacică de la Ursici – Grădina lui Muntean",
+        "period": [
+          "Latène"
+        ],
+        "categories": [
+          "Obiecte dacice",
+          "Situri și monumente"
+        ],
+        "description": "RAN înregistrează o așezare de epocă dacică la Ursici. În aplicație este indicată doar localitatea, fără punct de descoperire.",
+        "location": {
+          "display_name": "Ursici, comuna Boșorod, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișă RAN 88528.02.",
+            "Localizarea este generalizată la nivel de sat."
           ]
         }
       }
