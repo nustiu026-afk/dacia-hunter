@@ -117,3 +117,22 @@ Catalogul genealogica indică fonduri de registre de stare civilă pentru Chitid
 2. Notarea titlului original al fiecărei foi, anului, scării și numărului de planșă.
 3. Verificarea seriilor cadastrale și a registrelor funciare la SJAN Hunedoara, inclusiv sub vechea comună Luncani și sub plasa Kitidi.
 4. Confirmarea exactă a acoperirii registrelor de stare civilă pentru fiecare sat; fișa Chitid este doar un punct de pornire.
+
+
+## 10. Studiu arheologic verificat: depozitul de la Cioclovina
+Ioan Emodi, „Noi date privind depozitul de la Cioclovina”, *SCIVA*, tomul 29, nr. 4, octombrie–decembrie 1978, p. 481–495.
+- Text integral: https://biblioteca-digitala.ro/reviste/sciva/dl.asp?filename=00.SCIVA_29_4.pdf
+- Studiul spune că depozitul a fost descoperit în 1953 și că lotul recuperat ulterior a dus totalul estimat de autor, în 1978, la aproximativ 7.500 de piese. Este cifra raportată în articol, nu o verificare a inventarului muzeal actual.
+- Referința se publică la nivelul satului Cioclovina, fără coordonate sau indicații de acces către peșteri ori depozite.
+
+## 11. Confirmarea administrativă a celor nouă sate
+Strategia de Dezvoltare a Județului Hunedoara 2021–2030, aprobată prin Hotărârea Consiliului Județean Hunedoara nr. 60 din 24 februarie 2023, enumeră satele comunei Boșorod: Boșorod, Chitid, Bobaia, Alunu, Cioclovina, Luncani, Prihodiște, Târsa și Ursici.
+- Document oficial: https://www.cjhunedoara.ro/documente/2023/Hotarari/06%20HOTARARI%2048-61%2024%20FEBRUARIE%202023%20IP/HCJH%2060_Redacted.pdf
+- În documente istorice pot apărea grafii diferite, precum Alunu/Alun, Prihodiște/Prihodiste și Târsa/Tirsa.
+
+## 12. Metodă de comparare a hărților istorice
+Mapire/Hungaricana reunește ridicări topografice militare și hărți cadastrale ale fostului Imperiu Habsburgic. Pentru comparație se selectează separat Prima ridicare (Transilvania, 1769–1773), a doua (1806–1869) și a treia (1869–1887), apoi se verifică fiecare foaie pe baza legendei și a scării.
+- Portal: https://mapire.eu/
+- Prezentare documentară a colecțiilor Mapire: https://biblioteca-digitala.ro/reviste/Revista-Arhivei-Maramuresene/08_Revista-Arhivei-Maramuresene_08_2015.pdf
+- Ghid de comparare: https://maporia.ro/hungaricana/
+- Până la identificarea foilor efective pentru fiecare sat, nu atribuim un drum, hotar sau grup de gospodării unei epoci precise.
