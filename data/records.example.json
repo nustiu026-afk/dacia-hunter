@@ -1,53 +1,20 @@
 {
   "schema_version": "1.0.0",
   "dataset": {
-    "name": "DACIA HUNTER — registru documentar RAN",
-    "description": "Selecție inițială de descoperiri menționate în paginile publice ale Repertoriului Arheologic Național (RAN). Înregistrările sunt rezumate, atribuite sursei și localizate numai la nivel de localitate/județ; nu includ coordonate. Verificați întotdeauna fișa RAN originală. Atribuire: RAN / Institutul Național al Patrimoniului.",
+    "name": "DACIA HUNTER — registru documentar pentru județul Hunedoara",
+    "description": "Selecție inițială de fișe individuale consultate în Repertoriul Arheologic Național (RAN), limitată la județul Hunedoara. Localizările sunt generalizate la nivel de localitate; nu sunt publicate coordonate sau trasee sensibile. Verificați întotdeauna fișa originală.",
     "generated_at": "2026-12-27T00:00:00Z",
+    "county": "Hunedoara",
     "records": [
       {
-        "id": "ran-40447-01",
+        "id": "ran-88109-06",
         "source": {
           "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "40447.01",
-          "url": "https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=1&Otip=1&codran=RAN%3A&nr=550",
-          "published_or_updated_at": "2009-05-11",
+          "record_id": "88109.06",
+          "url": "https://ran.cimec.ro/sel.asp?descript=baita-baita-hunedoara-tezaurul-monetar-de-la-baita-cod-sit-ran-88109.06",
           "retrieved_at": "2026-12-27"
         },
-        "title": "Tezaurul monetar dacic de la Săcele",
-        "period": [
-          "Latène",
-          "Epoca dacică"
-        ],
-        "categories": [
-          "Tezaure monetare",
-          "Obiecte dacice"
-        ],
-        "description": "RAN înregistrează un tezaur monetar atribuit perioadei Latène, la Săcele, județul Brașov. Înregistrarea publică nu este folosită pentru a indica un punct de căutare.",
-        "location": {
-          "display_name": "Săcele, județul Brașov",
-          "precision": "locality_approximation",
-          "public_geometry": null,
-          "generalized": true
-        },
-        "verification": {
-          "status": "source_checked",
-          "notes": [
-            "Titlul, tipul și cronologia sunt preluate din rezultatul public RAN.",
-            "Coordonatele și amplasamentul detaliat nu sunt afișate."
-          ]
-        }
-      },
-      {
-        "id": "ran-115129-04",
-        "source": {
-          "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "115129.04",
-          "url": "https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=1&Otip=1&codran=RAN%3A&nr=550",
-          "published_or_updated_at": "2008-12-18",
-          "retrieved_at": "2026-12-27"
-        },
-        "title": "Tezaur monetar roman imperial de la Dâmbău",
+        "title": "Tezaurul monetar de la Băița",
         "period": [
           "Epoca romană"
         ],
@@ -55,9 +22,9 @@
           "Tezaure monetare",
           "Obiecte romane"
         ],
-        "description": "RAN menționează un tezaur monetar roman imperial în localitatea Dâmbău, județul Mureș.",
+        "description": "Fișa RAN descrie un tezaur de monede republicane emise până la Augustus, descoperit pe teritoriul localității Băița. Nu este indicat un punct public de descoperire.",
         "location": {
-          "display_name": "Dâmbău, județul Mureș",
+          "display_name": "Băița, județul Hunedoara",
           "precision": "locality_approximation",
           "public_geometry": null,
           "generalized": true
@@ -65,66 +32,30 @@
         "verification": {
           "status": "source_checked",
           "notes": [
-            "Înregistrare identificată în rezultatul public RAN.",
-            "Nu se publică un punct geografic al descoperirii."
+            "Fișa RAN individuală consultată; codul și descrierea corespund.",
+            "Localizarea este păstrată la nivel de localitate."
           ]
         }
       },
       {
-        "id": "ran-85975-01",
+        "id": "ran-88056-03",
         "source": {
           "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "85975.01",
-          "url": "https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=1&Otip=1&codran=RAN%3A&nr=550",
-          "published_or_updated_at": "2008-04-16",
+          "record_id": "88056.03",
+          "url": "https://ran.cimec.ro/sel.asp?descript=bacia-bacia-hunedoara-tezaurul-monetar-roman-de-la-bacia-cod-sit-ran-88056.03",
           "retrieved_at": "2026-12-27"
         },
-        "title": "Tezaur de monede și podoabe de la Valea Strâmbă",
+        "title": "Tezaurul monetar roman de la Băcia",
         "period": [
-          "Epoca romană",
-          "Secolele III–IV"
-        ],
-        "categories": [
-          "Tezaure monetare",
-          "Bijuterii și podoabe",
-          "Obiecte romane"
-        ],
-        "description": "RAN consemnează un tezaur alcătuit din monede și podoabe, încadrat în epoca romană, în localitatea Valea Strâmbă, județul Harghita.",
-        "location": {
-          "display_name": "Valea Strâmbă, județul Harghita",
-          "precision": "locality_approximation",
-          "public_geometry": null,
-          "generalized": true
-        },
-        "verification": {
-          "status": "source_checked",
-          "notes": [
-            "Componentele și cronologia sunt rezumate din rezultatul public RAN.",
-            "Fără coordonate sau detalii de amplasament."
-          ]
-        }
-      },
-      {
-        "id": "ran-115398-07",
-        "source": {
-          "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "115398.07",
-          "url": "https://ran.cimec.ro/sel.asp?Oloc=1&Omod=1&codran=51029.27&nr=72",
-          "published_or_updated_at": "2012-07-18",
-          "retrieved_at": "2026-12-27"
-        },
-        "title": "Tezaur monetar de la Band",
-        "period": [
-          "Epoca romană",
-          "Secolul III"
+          "Epoca romană"
         ],
         "categories": [
           "Tezaure monetare",
           "Obiecte romane"
         ],
-        "description": "RAN înregistrează un tezaur monetar roman în zona localității Band, județul Mureș.",
+        "description": "Fișa RAN menționează 14 denari romani republicani descoperiți pe teritoriul localității Băcia. În aplicație este afișată doar localitatea, nu un punct de căutare.",
         "location": {
-          "display_name": "Band, județul Mureș",
+          "display_name": "Băcia, județul Hunedoara",
           "precision": "locality_approximation",
           "public_geometry": null,
           "generalized": true
@@ -132,32 +63,93 @@
         "verification": {
           "status": "source_checked",
           "notes": [
-            "Înregistrare publică RAN, actualizată în 2012.",
-            "Descrierea detaliată a locului nu este reprodusă."
+            "Fișa RAN individuală consultată; numărul și tipul monedelor sunt preluate din descriere.",
+            "Fără coordonate publicate în registrul aplicației."
           ]
         }
       },
       {
-        "id": "ran-163770-01",
+        "id": "ran-88118-01",
         "source": {
           "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "163770.01",
-          "url": "https://ran.cimec.ro/sel.asp?Ocat=2&descript=caciulatesti-dobresti-dolj-situl-arheologic-de-la-caciulatesti-la-gura-izvoarelor-cod-sit-ran-72114.02&nr=947",
-          "published_or_updated_at": "2021-05-18",
+          "record_id": "88118.01",
+          "url": "https://ran.cimec.ro/sel.asp?descript=barbura-baita-hunedoara-tezaurul-roman-de-la-barbura-cod-sit-ran-88118.01",
           "retrieved_at": "2026-12-27"
         },
-        "title": "Tezaur monetar medieval de la Valea Mare",
+        "title": "Tezaurul roman de la Barbura",
+        "period": [
+          "Epoca romană"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte romane"
+        ],
+        "description": "RAN consemnează un tezaur monetar de 83 de piese, descoperit în 1915 într-un loc neprecizat din hotarul localității Barbura. Nu se publică un punct exact.",
+        "location": {
+          "display_name": "Barbura, comuna Băița, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa RAN individuală consultată; data descoperirii și numărul pieselor sunt menționate explicit.",
+            "RAN precizează că locul nu este precizat; aplicația nu îl estimează."
+          ]
+        }
+      },
+      {
+        "id": "ran-87754-04",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "87754.04",
+          "url": "https://ran.cimec.ro/sel.asp?descript=baia-de-cris-baia-de-cris-hunedoara-tezaurul-monetar-de-la-baia-de-cris-gura-voinii-cod-sit-ran-87754.04",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaurul monetar de la Baia de Criș – Gura Voinii",
+        "period": [
+          "Epoca greco-romană"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Monede de argint",
+          "Obiecte romane"
+        ],
+        "description": "Fișa RAN menționează drahme emise la Dyrrhachium și Apollonia, precum și denari romani republicani. RAN precizează că localizarea arheologică este aproximativă; aplicația afișează numai localitatea.",
+        "location": {
+          "display_name": "Baia de Criș, județul Hunedoara",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Fișa RAN individuală consultată; tipurile de monede sunt preluate din descriere.",
+            "Nu sunt afișate coordonate sau puncte de descoperire."
+          ]
+        }
+      },
+      {
+        "id": "ran-90976-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "90976.01",
+          "url": "https://ran.cimec.ro/sel.asp?descript=unciuc-rau-de-mori-hunedoara-biserica-ortodoxa-medievala-de-la-unciuc-cod-sit-ran-90976.01",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Biserica ortodoxă medievală de la Unciuc",
         "period": [
           "Epoca medievală",
-          "Secolul al XVI-lea"
+          "Secolele XV–XVI"
         ],
         "categories": [
-          "Tezaure monetare",
-          "Obiecte medievale"
+          "Situri și monumente"
         ],
-        "description": "RAN consemnează un tezaur monetar medieval, datat în secolul al XVI-lea, în localitatea Valea Mare, județul Vaslui.",
+        "description": "RAN înregistrează o biserică ortodoxă medievală la Unciuc, datată în secolele XV–XVI. Fișa precizează că monumentul nu a fost studiat printr-o săpătură arheologică sistematică veche.",
         "location": {
-          "display_name": "Valea Mare, județul Vaslui",
+          "display_name": "Unciuc, comuna Râu de Mori, județul Hunedoara",
           "precision": "locality_approximation",
           "public_geometry": null,
           "generalized": true
@@ -165,65 +157,31 @@
         "verification": {
           "status": "source_checked",
           "notes": [
-            "Titlul și cronologia sunt preluate din rezultatul public RAN.",
-            "Nu este indicat un punct de descoperire."
+            "Fișa RAN individuală consultată; denumirea, localitatea și cronologia corespund.",
+            "Poziția este generalizată la nivel de localitate."
           ]
         }
       },
       {
-        "id": "ran-55455-08",
+        "id": "ran-91241-08",
         "source": {
           "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "55455.08",
-          "url": "https://ran.cimec.ro/sel.asp?Ocat=1&Otip=1&imgid=32968&nr=539",
-          "published_or_updated_at": "2020-04-13",
+          "record_id": "91241.08",
+          "url": "https://ran.cimec.ro/sel.asp?descript=santamaria-orlea-santamaria-orlea-hunedoara-drumul-roman-de-la-santamaria-orlea-drumul-lui-traian-cod-sit-ran-91241.08",
           "retrieved_at": "2026-12-27"
         },
-        "title": "Descoperire monetară medievală la Huedin",
-        "period": [
-          "Epoca medievală",
-          "Secolele XV–XVII"
-        ],
-        "categories": [
-          "Tezaure monetare",
-          "Obiecte medievale"
-        ],
-        "description": "RAN înregistrează o descoperire monetară medievală în localitatea Huedin, județul Cluj.",
-        "location": {
-          "display_name": "Huedin, județul Cluj",
-          "precision": "locality_approximation",
-          "public_geometry": null,
-          "generalized": true
-        },
-        "verification": {
-          "status": "source_checked",
-          "notes": [
-            "Înregistrare publică RAN.",
-            "Nu este publicată aici o localizare punctuală."
-          ]
-        }
-      },
-      {
-        "id": "ran-111015-01",
-        "source": {
-          "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "111015.01",
-          "url": "https://ran.cimec.ro/sel.asp?Oloc=2&imgid=ran2901&nr=923",
-          "published_or_updated_at": "2018-07-26",
-          "retrieved_at": "2026-12-27"
-        },
-        "title": "Tezaur monetar de la Butoiești",
+        "title": "Drumul roman de la Sântămăria-Orlea – Drumul lui Traian",
         "period": [
           "Epoca romană",
-          "Secolele II–III"
+          "Secolul II d.Hr."
         ],
         "categories": [
-          "Tezaure monetare",
+          "Situri și monumente",
           "Obiecte romane"
         ],
-        "description": "RAN menționează un tezaur monetar roman în localitatea Butoiești, județul Mehedinți.",
+        "description": "RAN documentează un sector al unui drum roman în zona Sântămăria-Orlea, cu o lungime reperată de aproximativ 8,1 km pe aliniamentul descris în fișă. Aplicația nu reproduce traseul exact și nu indică puncte de acces.",
         "location": {
-          "display_name": "Butoiești, județul Mehedinți",
+          "display_name": "Sântămăria-Orlea, județul Hunedoara",
           "precision": "locality_approximation",
           "public_geometry": null,
           "generalized": true
@@ -231,72 +189,8 @@
         "verification": {
           "status": "source_checked",
           "notes": [
-            "Înregistrare identificată în rezultatul public RAN.",
-            "Detaliile topografice ale descoperirii sunt omise."
-          ]
-        }
-      },
-      {
-        "id": "ran-51029-21",
-        "source": {
-          "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "51029.21",
-          "url": "https://ran.cimec.ro/sel.asp?Oloc=2&descript=hateg-adamclisi-constanta-asezarea-latene-de-la-hateg-cod-sit-ran-60918.02&nr=1237",
-          "published_or_updated_at": "2020-09-21",
-          "retrieved_at": "2026-12-27"
-        },
-        "title": "Tezaur monetar medieval de la Caransebeș",
-        "period": [
-          "Epoca medievală"
-        ],
-        "categories": [
-          "Tezaure monetare",
-          "Obiecte medievale"
-        ],
-        "description": "RAN consemnează un tezaur monetar medieval în municipiul Caransebeș, județul Caraș-Severin.",
-        "location": {
-          "display_name": "Caransebeș, județul Caraș-Severin",
-          "precision": "locality_approximation",
-          "public_geometry": null,
-          "generalized": true
-        },
-        "verification": {
-          "status": "source_checked",
-          "notes": [
-            "Înregistrare publică RAN.",
-            "Nu este afișat un punct de descoperire."
-          ]
-        }
-      },
-      {
-        "id": "ran-159623-47",
-        "source": {
-          "name": "Repertoriul Arheologic Național (RAN)",
-          "record_id": "159623.47",
-          "url": "https://ran.cimec.ro/sel.asp?Ojud=2&Omod=1&nr=8",
-          "published_or_updated_at": "2020-11-03",
-          "retrieved_at": "2026-12-27"
-        },
-        "title": "Tezaur monetar otoman de la Tulcea",
-        "period": [
-          "Epoca medievală"
-        ],
-        "categories": [
-          "Tezaure monetare",
-          "Obiecte medievale"
-        ],
-        "description": "RAN înregistrează un tezaur monetar otoman în municipiul Tulcea, județul Tulcea.",
-        "location": {
-          "display_name": "Tulcea, județul Tulcea",
-          "precision": "locality_approximation",
-          "public_geometry": null,
-          "generalized": true
-        },
-        "verification": {
-          "status": "source_checked",
-          "notes": [
-            "Înregistrare publică RAN.",
-            "Localizarea este generalizată la nivel de localitate."
+            "Fișa RAN individuală consultată; cronologia și încadrarea ca drum roman sunt confirmate.",
+            "Traseul este omis din harta aplicației; se afișează numai localitatea."
           ]
         }
       }
@@ -309,7 +203,7 @@
       "record_id": "original source identifier, when available",
       "url": "direct source record URL, when available",
       "published_or_updated_at": null,
-      "retrieved_at": "ISO-8601 timestamp"
+      "retrieved_at": "ISO-8601 date"
     },
     "title": "source-supported name or neutral label",
     "period": [],
@@ -317,7 +211,7 @@
     "description": "short factual summary grounded in the cited source",
     "location": {
       "display_name": "locality or broader region",
-      "precision": "site_polygon | site_point | locality_approximation | unknown",
+      "precision": "locality_approximation",
       "public_geometry": null,
       "generalized": true
     },
@@ -334,6 +228,7 @@
     "Obiecte dacice",
     "Obiecte romane",
     "Obiecte medievale",
+    "Situri și monumente",
     "unclassified"
   ],
   "location_precision_values": [
