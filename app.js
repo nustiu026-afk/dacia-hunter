@@ -19,7 +19,7 @@ let userPosition=null;
 const nearbyLayer=L.layerGroup().addTo(map);
 const nearbyBtn=document.getElementById('nearbyBtn');
 const nearbyStatus=document.getElementById('nearbyStatus');
-document.getElementById('locateBtn').addEventListener('click',()=>{
+if (!window.__DACIA_GPS_HANDLER_INSTALLED__) document.getElementById('locateBtn').addEventListener('click',()=>{
   if(!window.isSecureContext){
     gpsStatus.textContent='GPS-ul cere o conexiune securizată HTTPS. Deschide site-ul care începe cu https://.';
     return;
@@ -72,6 +72,7 @@ function classifyHistoric(tags){
   return 'Obiectiv istoric';
 }
 nearbyBtn.addEventListener('click',async()=>{
+  if(!userPosition && window.DACIA_HUNTER_POSITION) userPosition=window.DACIA_HUNTER_POSITION;
   if(!userPosition){nearbyStatus.textContent='Mai întâi apasă butonul GPS ◎ și permite localizarea.';return;}
   nearbyBtn.disabled=true;
   nearbyStatus.textContent='Caut în baza OpenStreetMap obiective istorice dintr-o rază de 10 km…';
