@@ -90,7 +90,7 @@ nearbyBtn.addEventListener('click',async()=>{
   // Coarsen the location sent to the public query service to roughly 1 km.
   const lat=Math.round(userPosition.latitude*100)/100;
   const lon=Math.round(userPosition.longitude*100)/100;
-  const query='[out:json][timeout:25];(node(around:10000,'+lat+','+lon+')["historic"~"^(archaeological_site|castle|ruins|fort|monument)$"];way(around:10000,'+lat+','+lon+')["historic"~"^(archaeological_site|castle|ruins|fort|monument)$"];relation(around:10000,'+lat+','+lon+')["historic"~"^(archaeological_site|castle|ruins|fort|monument)$"];);out center tags;';
+  const query='[out:json][timeout:25];(node(around:3000,'+lat+','+lon+')["historic"~"^(archaeological_site|castle|ruins|fort|monument)$"];way(around:3000,'+lat+','+lon+')["historic"~"^(archaeological_site|castle|ruins|fort|monument)$"];relation(around:3000,'+lat+','+lon+')["historic"~"^(archaeological_site|castle|ruins|fort|monument)$"];);out center tags;';
   try{
     const response=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({data:query})});
     if(!response.ok) throw new Error('Serviciul de hartă a răspuns cu '+response.status);
@@ -113,8 +113,8 @@ nearbyBtn.addEventListener('click',async()=>{
       nearbyLayer.addLayer(marker);
     });
     nearbyStatus.textContent=elements.length
-      ?'Au fost găsite '+elements.length+' obiective istorice cartografiate în raza de 10 km. Pe hartă sunt grupate și deplasate la o precizie aproximativă de 1 km. Datele OSM pot fi incomplete.'
-      :'Nu au fost găsite obiective istorice cartografiate în raza de 10 km. Asta nu înseamnă că zona nu are istorie.';
+      ?'Au fost găsite '+elements.length+' obiective istorice cartografiate în raza de 3 km. Pe hartă sunt grupate și deplasate la o precizie aproximativă de 1 km. Datele OSM pot fi incomplete.'
+      :'Nu au fost găsite obiective istorice cartografiate în raza de 3 km. Asta nu înseamnă că zona nu are istorie.';
   }catch(error){
     nearbyStatus.textContent='Căutarea nu a reușit: '+error.message+'. Încearcă din nou mai târziu; serviciul public poate fi aglomerat.';
   }finally{nearbyBtn.disabled=false;}
