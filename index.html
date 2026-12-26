@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#15352d" />
+  <title>DACIA HUNTER — Cercetare istorică</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">⌖</div>
+    <div><h1>DACIA HUNTER</h1><p>Cercetare istorică asistată de AI</p></div>
+    <span class="status"><i></i> INTERFAȚĂ DEMO</span>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel">
+      <div class="section-heading"><div><span class="eyebrow">EXPLORARE</span><h2>Harta României</h2></div><button id="locateBtn" class="icon-btn" title="Încadrează România">◎</button></div>
+      <div class="map-wrap"><div id="map" aria-label="Hartă interactivă a României"></div><div class="map-note">Hartă geografică actuală · Zonele de cercetare vor apărea după conectarea surselor verificate.</div></div>
+      <div class="legend">
+        <span><i class="dot green"></i> Dovezi documentate</span>
+        <span><i class="dot amber"></i> Indiciii multiple</span>
+        <span><i class="dot yellow"></i> Date limitate</span>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="card">
+        <span class="eyebrow">FILTRARE</span><h2>Ce te interesează?</h2>
+        <p class="muted">Poți selecta una sau mai multe categorii.</p>
+        <div id="categories" class="categories">
+          <label><input type="checkbox" value="Tezaure monetare" checked><span>🏺</span> Tezaure monetare</label>
+          <label><input type="checkbox" value="Monede de aur" checked><span>🟡</span> Monede de aur</label>
+          <label><input type="checkbox" value="Monede de argint" checked><span>⚪</span> Monede de argint</label>
+          <label><input type="checkbox" value="Bijuterii și podoabe" checked><span>💍</span> Bijuterii și podoabe</label>
+          <label><input type="checkbox" value="Obiecte dacice" checked><span>🛡️</span> Obiecte dacice</label>
+          <label><input type="checkbox" value="Obiecte romane" checked><span>🏛️</span> Obiecte romane</label>
+          <label><input type="checkbox" value="Obiecte medievale" checked><span>⚔️</span> Obiecte medievale</label>
+        </div>
+        <div class="button-row"><button class="button secondary" id="allBtn">Toate</button><button class="button secondary" id="noneBtn">Niciuna</button></div>
+        <button class="button primary full" id="applyBtn">Aplică filtrele</button>
+        <p id="filterStatus" class="inline-status" aria-live="polite">7 categorii selectate</p>
+      </section>
+
+      <section class="card ai-card">
+        <span class="eyebrow">MOTOR DE CERCETARE</span><h2>Asistent AI</h2>
+        <div class="ai-row"><div class="ai-icon">✧</div><div><strong>Analiză automată</strong><p class="muted">Pregătit pentru conectarea surselor</p></div><span class="pill">NECONECTAT</span></div>
+        <div class="task-list"><div>◷ <span>Scanare publicații și arhive publice</span></div><div>⌁ <span>Comparare hărți istorice și actuale</span></div><div>↗ <span>Reconstituire trasee istorice</span></div><div>▥ <span>Verificare surse și scoruri</span></div></div>
+        <button class="button primary full" id="analyzeBtn">Verifică starea analizei</button>
+        <p id="analysisStatus" class="inline-status" aria-live="polite">Motorul AI nu este încă instalat. Acest site este prototipul interfeței.</p>
+      </section>
+
+      <section class="card sources-card">
+        <span class="eyebrow">SURSE DOCUMENTARE</span><h2>Baze de date publice</h2>
+        <p class="muted">Am identificat sursele oficiale care vor alimenta cercetarea. Deschiderea lor este disponibilă acum; importul și sincronizarea automată necesită motorul server.</p>
+        <div class="source-list">
+          <a class="source-link" href="https://ran.cimec.ro/sel.asp" target="_blank" rel="noopener"><span><strong>RAN</strong><small>Repertoriul Arheologic Național</small></span><b>Deschide ↗</b></a>
+          <a class="source-link" href="https://map.cimec.ro/Mapserver/" target="_blank" rel="noopener"><span><strong>Harta patrimoniului</strong><small>Straturi cartografice și hărți istorice</small></span><b>Deschide ↗</b></a>
+          <a class="source-link" href="https://acera.cimec.ro/" target="_blank" rel="noopener"><span><strong>ACERA</strong><small>Cercetări arheologice autorizate</small></span><b>Deschide ↗</b></a>
+          <a class="source-link" href="https://cronica.cimec.ro/" target="_blank" rel="noopener"><span><strong>Cronica cercetărilor</strong><small>Rapoarte arheologice publicate</small></span><b>Deschide ↗</b></a>
+          <a class="source-link" href="https://rarindex.cimec.ro/" target="_blank" rel="noopener"><span><strong>RAR</strong><small>Repertoriul Arheologic al României</small></span><b>Deschide ↗</b></a>
+          <a class="source-link" href="https://biblioteca-digitala.ro/" target="_blank" rel="noopener"><span><strong>ProEuropeana</strong><small>Publicații muzeale și documente digitale</small></span><b>Deschide ↗</b></a>
+        </div>
+        <p class="source-footnote">Sursele sunt publice, dar nu toate oferă API sau export automat. Aplicația va respecta condițiile de acces și va păstra proveniența fiecărei înregistrări.</p>
+      </section>
+
+      <section class="card results-card">
+        <span class="eyebrow">REZULTATE</span><h2>Raport de cercetare</h2>
+        <div class="metric"><span>Scor de interes istoric</span><strong>— / 100</strong></div>
+        <div class="metric"><span>Surse verificate</span><strong>—</strong></div>
+        <div class="metric"><span>Trasee analizate</span><strong>—</strong></div>
+        <div class="metric"><span>Probabilitate statistică</span><strong>Nevalidată</strong></div>
+        <p class="disclaimer">Nu afișăm procente inventate. O probabilitate poate fi publicată numai după validarea modelului pe date istorice reale. Harta nu indică locuri de săpături sau coordonate ale siturilor vulnerabile.</p>
+      </section>
+    </aside>
+  </main>
+  <footer>DACIA HUNTER · Prototip inițial · Datele cartografice sunt furnizate de OpenStreetMap.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
