@@ -1,10 +1,306 @@
 {
   "schema_version": "1.0.0",
   "dataset": {
-    "name": "DACIA HUNTER — registru de cercetare",
-    "description": "Structură demonstrativă goală. Nu conține descoperiri sau coordonate inventate.",
-    "generated_at": null,
-    "records": []
+    "name": "DACIA HUNTER — registru documentar RAN",
+    "description": "Selecție inițială de descoperiri menționate în paginile publice ale Repertoriului Arheologic Național (RAN). Înregistrările sunt rezumate, atribuite sursei și localizate numai la nivel de localitate/județ; nu includ coordonate. Verificați întotdeauna fișa RAN originală. Atribuire: RAN / Institutul Național al Patrimoniului.",
+    "generated_at": "2026-12-27T00:00:00Z",
+    "records": [
+      {
+        "id": "ran-40447-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "40447.01",
+          "url": "https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=1&Otip=1&codran=RAN%3A&nr=550",
+          "published_or_updated_at": "2009-05-11",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaurul monetar dacic de la Săcele",
+        "period": [
+          "Latène",
+          "Epoca dacică"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte dacice"
+        ],
+        "description": "RAN înregistrează un tezaur monetar atribuit perioadei Latène, la Săcele, județul Brașov. Înregistrarea publică nu este folosită pentru a indica un punct de căutare.",
+        "location": {
+          "display_name": "Săcele, județul Brașov",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Titlul, tipul și cronologia sunt preluate din rezultatul public RAN.",
+            "Coordonatele și amplasamentul detaliat nu sunt afișate."
+          ]
+        }
+      },
+      {
+        "id": "ran-115129-04",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "115129.04",
+          "url": "https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=1&Otip=1&codran=RAN%3A&nr=550",
+          "published_or_updated_at": "2008-12-18",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur monetar roman imperial de la Dâmbău",
+        "period": [
+          "Epoca romană"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte romane"
+        ],
+        "description": "RAN menționează un tezaur monetar roman imperial în localitatea Dâmbău, județul Mureș.",
+        "location": {
+          "display_name": "Dâmbău, județul Mureș",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Înregistrare identificată în rezultatul public RAN.",
+            "Nu se publică un punct geografic al descoperirii."
+          ]
+        }
+      },
+      {
+        "id": "ran-85975-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "85975.01",
+          "url": "https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=1&Otip=1&codran=RAN%3A&nr=550",
+          "published_or_updated_at": "2008-04-16",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur de monede și podoabe de la Valea Strâmbă",
+        "period": [
+          "Epoca romană",
+          "Secolele III–IV"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Bijuterii și podoabe",
+          "Obiecte romane"
+        ],
+        "description": "RAN consemnează un tezaur alcătuit din monede și podoabe, încadrat în epoca romană, în localitatea Valea Strâmbă, județul Harghita.",
+        "location": {
+          "display_name": "Valea Strâmbă, județul Harghita",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Componentele și cronologia sunt rezumate din rezultatul public RAN.",
+            "Fără coordonate sau detalii de amplasament."
+          ]
+        }
+      },
+      {
+        "id": "ran-115398-07",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "115398.07",
+          "url": "https://ran.cimec.ro/sel.asp?Oloc=1&Omod=1&codran=51029.27&nr=72",
+          "published_or_updated_at": "2012-07-18",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur monetar de la Band",
+        "period": [
+          "Epoca romană",
+          "Secolul III"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte romane"
+        ],
+        "description": "RAN înregistrează un tezaur monetar roman în zona localității Band, județul Mureș.",
+        "location": {
+          "display_name": "Band, județul Mureș",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Înregistrare publică RAN, actualizată în 2012.",
+            "Descrierea detaliată a locului nu este reprodusă."
+          ]
+        }
+      },
+      {
+        "id": "ran-163770-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "163770.01",
+          "url": "https://ran.cimec.ro/sel.asp?Ocat=2&descript=caciulatesti-dobresti-dolj-situl-arheologic-de-la-caciulatesti-la-gura-izvoarelor-cod-sit-ran-72114.02&nr=947",
+          "published_or_updated_at": "2021-05-18",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur monetar medieval de la Valea Mare",
+        "period": [
+          "Epoca medievală",
+          "Secolul al XVI-lea"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte medievale"
+        ],
+        "description": "RAN consemnează un tezaur monetar medieval, datat în secolul al XVI-lea, în localitatea Valea Mare, județul Vaslui.",
+        "location": {
+          "display_name": "Valea Mare, județul Vaslui",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Titlul și cronologia sunt preluate din rezultatul public RAN.",
+            "Nu este indicat un punct de descoperire."
+          ]
+        }
+      },
+      {
+        "id": "ran-55455-08",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "55455.08",
+          "url": "https://ran.cimec.ro/sel.asp?Ocat=1&Otip=1&imgid=32968&nr=539",
+          "published_or_updated_at": "2020-04-13",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Descoperire monetară medievală la Huedin",
+        "period": [
+          "Epoca medievală",
+          "Secolele XV–XVII"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte medievale"
+        ],
+        "description": "RAN înregistrează o descoperire monetară medievală în localitatea Huedin, județul Cluj.",
+        "location": {
+          "display_name": "Huedin, județul Cluj",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Înregistrare publică RAN.",
+            "Nu este publicată aici o localizare punctuală."
+          ]
+        }
+      },
+      {
+        "id": "ran-111015-01",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "111015.01",
+          "url": "https://ran.cimec.ro/sel.asp?Oloc=2&imgid=ran2901&nr=923",
+          "published_or_updated_at": "2018-07-26",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur monetar de la Butoiești",
+        "period": [
+          "Epoca romană",
+          "Secolele II–III"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte romane"
+        ],
+        "description": "RAN menționează un tezaur monetar roman în localitatea Butoiești, județul Mehedinți.",
+        "location": {
+          "display_name": "Butoiești, județul Mehedinți",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Înregistrare identificată în rezultatul public RAN.",
+            "Detaliile topografice ale descoperirii sunt omise."
+          ]
+        }
+      },
+      {
+        "id": "ran-51029-21",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "51029.21",
+          "url": "https://ran.cimec.ro/sel.asp?Oloc=2&descript=hateg-adamclisi-constanta-asezarea-latene-de-la-hateg-cod-sit-ran-60918.02&nr=1237",
+          "published_or_updated_at": "2020-09-21",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur monetar medieval de la Caransebeș",
+        "period": [
+          "Epoca medievală"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte medievale"
+        ],
+        "description": "RAN consemnează un tezaur monetar medieval în municipiul Caransebeș, județul Caraș-Severin.",
+        "location": {
+          "display_name": "Caransebeș, județul Caraș-Severin",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Înregistrare publică RAN.",
+            "Nu este afișat un punct de descoperire."
+          ]
+        }
+      },
+      {
+        "id": "ran-159623-47",
+        "source": {
+          "name": "Repertoriul Arheologic Național (RAN)",
+          "record_id": "159623.47",
+          "url": "https://ran.cimec.ro/sel.asp?Ojud=2&Omod=1&nr=8",
+          "published_or_updated_at": "2020-11-03",
+          "retrieved_at": "2026-12-27"
+        },
+        "title": "Tezaur monetar otoman de la Tulcea",
+        "period": [
+          "Epoca medievală"
+        ],
+        "categories": [
+          "Tezaure monetare",
+          "Obiecte medievale"
+        ],
+        "description": "RAN înregistrează un tezaur monetar otoman în municipiul Tulcea, județul Tulcea.",
+        "location": {
+          "display_name": "Tulcea, județul Tulcea",
+          "precision": "locality_approximation",
+          "public_geometry": null,
+          "generalized": true
+        },
+        "verification": {
+          "status": "source_checked",
+          "notes": [
+            "Înregistrare publică RAN.",
+            "Localizarea este generalizată la nivel de localitate."
+          ]
+        }
+      }
+    ]
   },
   "record_contract": {
     "id": "stable internal identifier",
