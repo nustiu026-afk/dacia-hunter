@@ -34,7 +34,7 @@ Registrul public al aplicației conține acum 26 de fișe RAN, pentru toate cele
 - Ursici – fișele 88528.01 și .02: https://ran.cimec.ro/sel.asp?Ocat=2&Ojud=1&Oloc=1&Omod=2&campsel=jud&clst=1&crsl=2&csel=2&jud=23&layers=&lpag=100&nr=9
 - Chitid – fișele 88485.01 și .02: https://ran.cimec.ro/sel.asp?Lang=RO&Ocat=1&Ojud=2&Oloc=2&campsel=jud&clst=1&crsl=2&csel=2&jud=23&layers=&lpag=100&nr=8
 - Cioclovina – fișele 88494.01, .05, .06, .08: https://ran.cimec.ro/sel.asp?Lang=RO&Ojud=1&Oloc=1&campsel=jud&clst=1&crsl=2&csel=2&jud=23&layers=&lpag=100&nr=3
-- Bobaia – fișa 88476.01: https://ran.cimec.ro/sel.asp?Ocat=1&Otip=1&codran=
+- Bobaia – fișa 88476.01: https://ran.cimec.ro/sel.asp?codran=88476.01
 - Alun – fișa 88467.01: https://ran.cimec.ro/sel.asp?codran=88467.01
 - Prihodiște – fișa 88519.01: https://ran.cimec.ro/sel.asp?Ocat=1&Otip=1&codran=
 
