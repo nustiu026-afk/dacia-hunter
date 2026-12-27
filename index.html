@@ -1,137 +1,54 @@
 <!doctype html>
 <html lang="ro">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#15352d" />
-  <title>DACIA HUNTER — Cercetare istorică</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="style.css?v=roads-lab-1" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15352d">
+<title>Drumuri dispărute · Boșorod</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css?v=lost-roads-only-20261227">
 </head>
-<body>
-  <header class="topbar">
-    <div class="brand-mark">⌖</div>
-    <div><h1>DACIA HUNTER</h1><p>Hartă istorică · comuna Boșorod</p></div>
-    
-  </header>
-
-  <main class="layout">
-    <section class="map-panel">
-      <div class="section-heading"><div><span class="eyebrow">HARTA PRINCIPALĂ</span><h2>Boșorod și cele nouă sate</h2></div><button id="locateBtn" class="button primary gps-button" type="button">◎ Pornește GPS-ul meu</button></div>
-      <div class="map-tools"><label class="search-box" for="recordSearch">Caută un sat, deal sau sit istoric</label><input id="recordSearch" type="search" placeholder="Ex.: Dealul Pleșa, Târsa, dacică…" autocomplete="off"><span id="recordCount" class="record-count" aria-live="polite">Se încarcă registrul…</span><div class="gps-actions"><p id="gpsStatus" class="gps-status" aria-live="polite">Apasă GPS pentru a-ți vedea poziția pe hartă.</p><button id="nearbyBtn" class="button secondary" disabled>Obiective apropiate</button></div><p id="nearbyStatus" class="inline-status" aria-live="polite">Afișează obiective istorice cartografiate în apropiere. Nu detectează obiecte îngropate.</p></div>
-      <section class="road-history-tools" aria-label="Compararea drumurilor istorice">
-        <div><strong>Drumuri vechi · comparație cu prezentul</strong><p>Deschide harta istorică suprapusă peste o hartă modernă. Poți compara drumurile, potecile, trecerile și legăturile dintre sate.</p></div>
-        <div class="button-row">
-          <a class="button primary" href="https://maps.arcanum.com/ro/synchron/firstsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=142&right-layers=here-aerial" target="_blank" rel="noopener">1769–1773 ↔ azi</a>
-          <a class="button secondary" href="https://maps.arcanum.com/ro/synchron/secondsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=54&right-layers=here-aerial" target="_blank" rel="noopener">1819–1869 ↔ azi</a>
-        </div>
-        <small>Hărțile se deschid în Mapire/Arcanum, cu vederea orientată aproximativ spre Boșorod și comparație cu imaginea modernă. Traseele istorice trebuie citite ca aproximări, nu ca drumuri măsurate la GPS.</small>
-      </section>
-      <section class="road-lab" aria-label="Laboratorul drumurilor istorice">
-  <div class="road-lab-head"><span class="eyebrow">CERCETARE PRINCIPALĂ</span><h2>Drumuri vechi și poteci dispărute</h2>
-  <p>Compară hărțile istorice cu terenul de azi pentru toate cele nouă sate. Deschide harta veche, apoi pregătește dosarul pentru analiza AI.</p></div>
-  <div class="road-map-links">
-    <a class="road-map-link" href="https://maps.arcanum.com/ro/synchron/firstsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=142&right-layers=here-aerial" target="_blank" rel="noopener"><b>1769–1773</b><span>Prima ridicare iozefină ↔ imagine actuală</span></a>
-    <a class="road-map-link" href="https://maps.arcanum.com/ro/synchron/secondsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=54&right-layers=here-aerial" target="_blank" rel="noopener"><b>1819–1869</b><span>A doua ridicare militară ↔ imagine actuală</span></a>
-    <a class="road-map-link" href="https://www.openstreetmap.org/#map=12/45.64/23.10" target="_blank" rel="noopener"><b>Harta de azi</b><span>Drumuri și poteci cartografiate în prezent</span></a>
-    <a class="road-map-link" href="https://geo-spatial.org/initiative/eharta/" target="_blank" rel="noopener"><b>eHarta</b><span>Alte hărți istorice georeferențiate</span></a>
-  </div>
-  <div class="road-lab-actions">
-    <button class="button secondary" id="showOsmPathsBtn" type="button">Arată potecile existente azi</button>
-    <button class="button primary" id="prepareRoadAiBtn" type="button">Pregătește analiza AI a drumurilor</button>
-  </div>
-  <p id="roadLabStatus" class="inline-status" aria-live="polite">Potecile actuale pot fi afișate pe hartă. Drumurile dispărute se identifică prin compararea hărților istorice, nu din GPS.</p>
-  <label class="search-box" for="roadAiOutput">Dosar de analiză pentru ChatGPT</label>
-  <textarea id="roadAiOutput" rows="5" readonly placeholder="Apasă «Pregătește analiza AI» pentru a crea instrucțiunile de cercetare."></textarea>
-  <button class="button secondary full" id="copyRoadAiBtn" type="button" disabled>Copiază dosarul pentru AI</button>
-  <p class="road-lab-note">Important: site-ul static nu poate trimite singur hărțile către un model AI și nu poate citi automat toate colecțiile online. Pentru scanare vizuală, hărțile trebuie deschise și imaginile/decupajele încărcate în ChatGPT. Nu vom desena trasee istorice fără dovezi cartografice.</p>
+<body class="roads-only">
+<header class="topbar"><div class="brand-mark">⌖</div><div><h1>DRUMURI DISPĂRUTE</h1><p>Cercetare cartografică · comuna Boșorod, Hunedoara</p></div></header>
+<main class="roads-main">
+<section class="road-intro">
+<span class="eyebrow">UN SINGUR SCOP</span>
+<h2>Reconstituirea drumurilor și potecilor vechi</h2>
+<p>Doar comuna Boșorod și cele nouă sate ale sale. Comparăm hărți istorice cu harta actuală pentru a identifica trasee dispărute, abandonate sau mutate. Nu afișăm situri arheologice, tezaure, GPS sau obiective fără legătură cu drumurile.</p>
 </section>
-      <div class="map-wrap"><div id="map" aria-label="Hartă interactivă a comunei Boșorod și împrejurimilor"></div><div class="map-note">Poziția GPS este afișată doar pe telefonul tău. Marcajele sunt generalizate.</div></div><details class="records-drawer"><summary>Înregistrări documentate</summary><div id="recordResults" class="record-results" aria-live="polite"><p class="empty-records">Se încarcă înregistrările documentate…</p></div></details>
-      <div class="legend">
-        <span><i class="dot green"></i> Dovezi documentate</span>
-        <span><i class="dot amber"></i> Indiciii multiple</span>
-        <span><i class="dot yellow"></i> Date limitate</span><span><i class="dot" style="background:#8b6bb1"></i> Patrimoniu cartografiat</span>
-      </div>
-    </section>
-
-    <aside class="side-panel" aria-hidden="true">
-      <section class="card">
-        <span class="eyebrow">FILTRARE</span><h2>Ce te interesează?</h2>
-        <p class="muted">Poți selecta una sau mai multe categorii.</p>
-        <div id="categories" class="categories">
-          <label><input type="checkbox" value="Tezaure monetare" checked><span>🏺</span> Tezaure monetare</label>
-          <label><input type="checkbox" value="Monede de aur" checked><span>🟡</span> Monede de aur</label>
-          <label><input type="checkbox" value="Monede de argint" checked><span>⚪</span> Monede de argint</label>
-          <label><input type="checkbox" value="Bijuterii și podoabe" checked><span>💍</span> Bijuterii și podoabe</label>
-          <label><input type="checkbox" value="Obiecte dacice" checked><span>🛡️</span> Obiecte dacice</label>
-          <label><input type="checkbox" value="Obiecte romane" checked><span>🏛️</span> Obiecte romane</label>
-          <label><input type="checkbox" value="Obiecte medievale" checked><span>⚔️</span> Obiecte medievale</label>
-          <label><input type="checkbox" value="Situri și monumente" checked><span>🏛️</span> Situri și monumente</label>
-        </div>
-        <div class="button-row"><button class="button secondary" id="allBtn">Toate</button><button class="button secondary" id="noneBtn">Niciuna</button></div>
-        <button class="button primary full" id="applyBtn">Aplică filtrele</button>
-        <p id="filterStatus" class="inline-status" aria-live="polite">7 categorii selectate</p>
-      </section>
-
-      <section class="card ai-card scanner-card">
-        <span class="eyebrow">CERCETARE CARTOGRAFICĂ</span><h2>Reconstituirea drumurilor vechi</h2>
-        <p class="muted">Scopul este să urmărim pe unde se circula între Boșorod, Chitid, Bobaia, Luncani, Ursici, Cioclovina, Alun, Prihodiște și Târsa și să comparăm traseele vechi cu drumurile de azi.</p>
-        <div class="scanner-legend"><strong>Metodă:</strong> pornim de la harta iozefină (1769–1773), apoi verificăm traseele pe hărțile militare din secolul al XIX-lea și pe harta actuală. Un drum va fi desenat direct în aplicație numai după ce traseul poate fi urmărit pe o sursă cartografică; unde harta este neclară, va apărea ca traseu aproximativ sau ipoteză.</div>
-        <p class="inline-status">Nu inventăm drumuri și nu presupunem că o potecă veche duce la o descoperire. Comparația arată mobilitatea istorică dintre sate, nu locuri de săpături.</p>
-        <hr class="scanner-divider">
-        <label class="search-box" for="aiQuestion">Întrebare pentru analiza AI</label>
-        <textarea id="aiQuestion" rows="2" placeholder="Ex.: Compară dovezile dacice și romane din satele comunei Boșorod."></textarea>
-        <button class="button secondary full" id="prepareAiBtn" type="button">Pregătește dosarul pentru ChatGPT</button>
-        <p id="aiPackStatus" class="inline-status" aria-live="polite">Analiza generativă se face în ChatGPT, după copiere; nu rulează automat pe site.</p>
-        <textarea id="aiPromptOutput" rows="7" readonly placeholder="Dosarul pregătit va apărea aici…"></textarea>
-        <div class="button-row"><button class="button secondary" id="copyAiBtn" type="button" disabled>Copiază dosarul</button><a class="button secondary" id="openAiBtn" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-disabled="true">Deschide ChatGPT ↗</a></div>
-        <p class="source-footnote">Nu sunt publicate coordonate precise ale siturilor vulnerabile. Pentru orice cercetare de teren sunt necesare respectarea proprietății, a regimului de protecție și autorizațiile legale.</p>
-      </section>
-
-      <section class="card sources-card">
-        <span class="eyebrow">SURSE DOCUMENTARE</span><h2>Baze de date publice</h2>
-        <p class="muted">Am identificat sursele oficiale care vor alimenta cercetarea. Deschiderea lor este disponibilă acum; importul și sincronizarea automată necesită motorul server.</p>
-        <div class="source-list">
-          <a class="source-link" href="https://ran.cimec.ro/sel.asp" target="_blank" rel="noopener"><span><strong>RAN</strong><small>Repertoriul Arheologic Național</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://map.cimec.ro/Mapserver/" target="_blank" rel="noopener"><span><strong>Harta patrimoniului</strong><small>Straturi cartografice și hărți istorice</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://acera.cimec.ro/" target="_blank" rel="noopener"><span><strong>ACERA</strong><small>Cercetări arheologice autorizate</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://cronica.cimec.ro/" target="_blank" rel="noopener"><span><strong>Cronica cercetărilor</strong><small>Rapoarte arheologice publicate</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://rarindex.cimec.ro/" target="_blank" rel="noopener"><span><strong>RAR</strong><small>Repertoriul Arheologic al României</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://biblioteca-digitala.ro/" target="_blank" rel="noopener"><span><strong>ProEuropeana</strong><small>Publicații muzeale și documente digitale</small></span><b>Deschide ↗</b></a>
-        </div>
-        <p class="source-footnote">Sursele sunt publice, dar nu toate oferă API sau export automat. Aplicația va respecta condițiile de acces și va păstra proveniența fiecărei înregistrări.</p>
-      </section>
-
-
-      <section class="card history-card">
-        <span class="eyebrow">DOSAR ISTORIC · BOȘOROD</span><h2>Hărți și documente vechi</h2>
-        <p class="muted">Cercetare pentru toate cele nouă sate. Documentele sunt prezentate cu sursa și limitele verificării.</p>
-        <div class="source-list">
-          <a class="source-link" href="https://github.com/nustiu026-afk/dacia-hunter/blob/main/docs/cercetare-istorica-bosorod-1700-1800.md" target="_blank" rel="noopener"><span><strong>Cercetarea istorică</strong><small>Hărți 1769–1773, toponime, registre și cadastru</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://github.com/nustiu026-afk/dacia-hunter/blob/main/docs/completare-administrativa-bosorod-1947.md" target="_blank" rel="noopener"><span><strong>Documentul din 1947</strong><small>Desființarea comunei rurale Luncani</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://github.com/nustiu026-afk/dacia-hunter/blob/main/docs/registru-ran-validare-bosorod-2026-12-27.md" target="_blank" rel="noopener"><span><strong>Registru RAN – 26 de fișe</strong><small>Verificări, corecții și limitele datelor</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://mapire.eu/en/map/europe-18century-firstsurvey/" target="_blank" rel="noopener"><span><strong>Harta iozefină</strong><small>Transilvania, 1769–1773</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://geo-spatial.org/initiative/eharta/" target="_blank" rel="noopener"><span><strong>eHarta</strong><small>Hărți istorice georeferențiate</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://cronica.cimec.ro/Public/cca_pdf/cronica-cercetarilor-arheologice-campania_2023.pdf#page=86" target="_blank" rel="noopener"><span><strong>Raport arheologic 2023</strong><small>Piatra Roșie · cod RAN 88500.02</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://cronica.cimec.ro/Public/Detalii.php?k=6685" target="_blank" rel="noopener"><span><strong>Raport arheologic 2021</strong><small>Piatra Roșie · cercetare sistematică</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://cronica.cimec.ro/Public/Detalii.php?d=Luncani-Bo%C8%99orod-Hunedoara-Piatra-Ro%C8%99ie-Cetatea-dacic%C4%83--2022&k=6906" target="_blank" rel="noopener"><span><strong>Raport arheologic 2022</strong><small>Piatra Roșie · cercetare sistematică</small></span><b>Deschide ↗</b></a>
-          <a class="source-link" href="https://ran.cimec.ro/sel.asp?Lang=EN&Ocat=2&Ojud=2&Oloc=1&Omod=1&Otip=2&codran=94624.05&nr=178" target="_blank" rel="noopener"><span><strong>Fișă RAN Boșorod</strong><small>Fortificație dacică · Valea Stupăriei</small></span><b>Deschide ↗</b></a>
-        </div>
-        <p class="source-footnote">Nu toate planurile cadastrale istorice au fost găsite online. Nu afișăm coordonate precise ale siturilor vulnerabile și nu sugerăm săpături.</p>
-      </section>
-\n      <section class="card results-card">
-        <span class="eyebrow">REZULTATE</span><h2>Raport de cercetare</h2>
-        <div class="metric"><span>Scor de interes istoric</span><strong>— / 100</strong></div>
-        <div class="metric"><span>Surse verificate</span><strong>—</strong></div>
-        <div class="metric"><span>Trasee analizate</span><strong>—</strong></div>
-        <div class="metric"><span>Probabilitate statistică</span><strong>Nevalidată</strong></div>
-        <p class="disclaimer">Nu afișăm procente inventate. O probabilitate poate fi publicată numai după validarea modelului pe date istorice reale. Harta nu indică locuri de săpături sau coordonate ale siturilor vulnerabile.</p>
-      </section>
-    </aside>
-  </main>
-  <footer>DACIA HUNTER · Zonă principală de cercetare: comuna Boșorod, județul Hunedoara · Date cartografice OpenStreetMap.</footer>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="gps.js?v=20261227-standalone"></script>
-  <script src="app-fresh.js?v=roads-lab-1"></script>
-</body>
-</html>
+<section class="road-lab road-lab-standalone">
+<div class="road-lab-head"><span class="eyebrow">HĂRȚI ISTORICE</span><h2>Compară trecutul cu prezentul</h2><p>Deschide hărțile centrate pe zona Boșorod. Caută aliniamente de drum, poteci, trecători și legături între sate.</p></div>
+<div class="road-map-links">
+<a class="road-map-link" href="https://maps.arcanum.com/ro/synchron/firstsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=142&right-layers=here-aerial" target="_blank" rel="noopener"><b>1769–1773</b><span>Prima ridicare militară · comparație cu imaginea actuală</span></a>
+<a class="road-map-link" href="https://maps.arcanum.com/ro/synchron/secondsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=54&right-layers=here-aerial" target="_blank" rel="noopener"><b>1819–1869</b><span>A doua ridicare militară · comparație cu imaginea actuală</span></a>
+<a class="road-map-link" href="https://geo-spatial.org/initiative/eharta/" target="_blank" rel="noopener"><b>eHarta</b><span>Planuri istorice românești georeferențiate</span></a>
+<a class="road-map-link" href="https://map.cimec.ro/" target="_blank" rel="noopener"><b>CIMEC</b><span>Hărți militare și straturi cartografice istorice</span></a>
+</div>
+<div class="road-map-links road-map-links-single">
+<a class="road-map-link" href="https://www.openstreetmap.org/#map=12/45.64/23.10" target="_blank" rel="noopener"><b>Harta actuală</b><span>Rețeaua de drumuri de azi pentru comparație</span></a>
+<a class="road-map-link" href="https://maps.hungaricana.hu/hu/" target="_blank" rel="noopener"><b>Hungaricana</b><span>Planuri cadastrale istorice</span></a>
+</div>
+</section>
+<section class="road-evidence">
+<span class="eyebrow">TRASEE CANDIDATE · DOVEZI DOCUMENTARE</span>
+<h2>Ce am identificat până acum</h2>
+<article class="road-evidence-card"><h3>1. Valea Alunului – Poiana Omului</h3><p>Lucia Apolzan (1981) descrie un drum vechi pe Valea Alunului / Valea Stângului până la Poiana Omului, folosit pentru transportul manganului cu care trase de boi spre Hunedoara. Autoarea menționează că pe aceeași arteră a fost trasat ulterior un drum forestier.</p><p><strong>Stadiu:</strong> aliniament istoric documentat; segmentul dispărut nu este încă delimitat.</p><a href="https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42" target="_blank" rel="noopener">Studiul Lucia Apolzan, pagina tipărită 476 ↗</a></article>
+<article class="road-evidence-card"><h3>2. Blidaru – Prihodiște – Poiana Omului</h3><p>O descriere a potecilor istorice din Munții Orăștiei plasează Prihodiște la intersecția unui vechi drum de plai între Blidaru și Poiana Omului cu traseul din Valea Alunului.</p><p><strong>Stadiu:</strong> coridor istoric menționat; geometria exactă și datarea nu sunt confirmate.</p><a href="https://muntii-nostri.ro/article/drumetie-pe-potecile-istoriei-muntii-orastiei/" target="_blank" rel="noopener">Descrierea traseului ↗</a></article>
+<article class="road-evidence-card"><h3>3. Alun – Prihodiște – Târsa</h3><p>Presa locală consemnează în 1998 refacerea cu balast a drumului după inundații.</p><p><strong>Stadiu:</strong> drum documentat în 1998; nu este demonstrat că a dispărut.</p><a href="https://www.bibliotecadeva.ro/periodice/cuvintulliber/1998/07/Cuvintul_Liber_1998_2187.pdf#page=1" target="_blank" rel="noopener">Cuvântul liber, 1998 ↗</a></article>
+<article class="road-evidence-card"><h3>4. Luncani – Cioclovina</h3><p>Menționat în presa locală din 1998 ca drum refăcut după inundații.</p><p><strong>Stadiu:</strong> existență documentată în 1998; dispariția nu este confirmată.</p><a href="https://www.bibliotecadeva.ro/periodice/cuvintulliber/1998/07/Cuvintul_Liber_1998_2187.pdf#page=1" target="_blank" rel="noopener">Cuvântul liber, 1998 ↗</a></article>
+<article class="road-evidence-card"><h3>5. Accesul spre Ursici</h3><p>În 1998 era discutată deschiderea unui drum pietruit spre Ursici; în 1999 accesul era descris ca realizându-se pe poteci.</p><p><strong>Stadiu:</strong> indiciu de schimbare a accesului; traseul vechi trebuie identificat pe hărți.</p><a href="https://www.bibliotecadeva.ro/periodice/cuvintulliber/1999/04/Cuvintul_Liber_1999_2364.pdf#page=4" target="_blank" rel="noopener">Cuvântul liber, 1999 ↗</a></article>
+<article class="road-evidence-card"><h3>6. Târsa – Valea Surpării</h3><p>Registrul Arheologic Național înregistrează aici „Drumul de epocă romană”, cod 88537.07. Fișa publică nu oferă o geometrie completă a traseului.</p><p><strong>Stadiu:</strong> drum roman atestat; traseul exact nu poate fi trasat din fișa publică.</p><a href="https://ran.cimec.ro/sel.asp?descript=tarsa-bosorod-hunedoara-drumul-de-epoca-romana-de-la-tarsa-valea-surparii-cod-sit-ran-88537.07&lang=EN" target="_blank" rel="noopener">Fișa RAN 88537.07 ↗</a></article>
+</section>
+<section class="road-map-section"><div class="road-lab-head"><span class="eyebrow">HARTA DE LUCRU</span><h2>Reper documentar: Poiana Omului</h2><p>Marcajul indică reperul public al poienii, nu traseul drumului vechi. Liniile istorice vor fi adăugate numai după georeferențiere și verificarea foilor originale.</p></div><div id="map" aria-label="Hartă de lucru pentru drumurile istorice din Boșorod"></div><p class="road-map-caption">Hartă de bază © OpenStreetMap · punct orientativ Poiana Omului · fără trasee istorice inventate.</p></section>
+<section class="road-ai">
+<span class="eyebrow">ASISTENT DE CERCETARE</span><h2>Pregătește analiza hărților cu AI</h2>
+<p>Site-ul nu scanează singur arhivele și nu are un motor AI conectat. Butonul pregătește instrucțiunile pentru analiza capturilor de hartă încărcate în ChatGPT.</p>
+<button class="button primary" id="prepareRoadAiBtn" type="button">Pregătește analiza AI a drumurilor</button>
+<textarea id="roadAiOutput" rows="8" readonly placeholder="Instrucțiunile de analiză vor apărea aici…"></textarea>
+<button class="button secondary full" id="copyRoadAiBtn" type="button" disabled>Copiază instrucțiunile</button>
+<p id="roadLabStatus" class="inline-status" aria-live="polite">Se cercetează exclusiv drumurile vechi și dispărute din comuna Boșorod.</p>
+</section>
+<footer>DRUMURI DISPĂRUTE · comuna Boșorod, Hunedoara · Cercetare documentară, fără trasee inventate.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="roads-only.js?v=1"></script>
+</body></html>
