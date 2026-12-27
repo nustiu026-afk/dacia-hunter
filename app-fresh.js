@@ -283,11 +283,12 @@ function runDocumentaryScan(){
   const q=(scannerInput.value||'').trim().toLocaleLowerCase('ro');
   const tokens=q.match(/[a-zăâîșț0-9]{3,}/gi)||[];
   const stop=new Set(['unde','sunt','este','sau','care','caut','cauta','găsesc','gasesc','comuna','satul','satele','istoric','istorice','urme','ceva','vreau','despre']);
-  const terms=[...new Set(tokens.filter(t=>!stop.has(t)))];
+  const aliases={comori:'tezaur',comoara:'tezaur',comoară:'tezaur',monede:'tezaur',moneda:'tezaur',monedă:'tezaur',aur:'tezaur'};
+  const terms=[...new Set(tokens.filter(t=>!stop.has(t)).map(t=>aliases[t]||t))];
   const scored=records.map(record=>{
     const cats=categoriesOf(record);
     const text=searchableText(record);
-    const direct=(record.title||'').toLocaleLowerCase('ro').includes('tezaur') || cats.includes('Tezaure monetare');
+    const direct=(record.title||'').toLocaleLowerCase('ro').includes('tezaur monetar') || cats.includes('Tezaure monetare');
     const site=/așezare|fortificație|sit arheologic|villa rustica|movile|drum roman/i.test(record.title||'');
     const matched=terms.filter(t=>text.includes(t));
     const relevance=matched.length*4+(direct?3:0)+(site?1:0);
