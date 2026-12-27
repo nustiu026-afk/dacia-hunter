@@ -21,3 +21,18 @@
 .ai-card #aiPromptOutput{min-height:170px;font-size:10px}
 .ai-card .button-row{margin-top:9px}
 .ai-card a[aria-disabled="true"]{opacity:.55;pointer-events:none}
+
+/* Scaner de indicii istorice */
+.scanner-card input[type="search"]{width:100%;margin:7px 0 11px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfb;font:13px inherit;color:var(--ink)}
+.scanner-results{display:grid;gap:9px;margin:13px 0}
+.scanner-result{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdfb}
+.scanner-result-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.scanner-rank{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#e5f1e9;color:var(--forest);font-size:11px;font-weight:800}
+.scanner-kind{font-size:10px;font-weight:800;color:#6b765f}
+.scanner-result h3{font-size:13px;line-height:1.4;margin:3px 0 6px;color:var(--forest)}
+.scanner-result p{font-size:11px;line-height:1.5;margin:5px 0;color:#58675f}
+.scanner-result .scanner-village{color:var(--forest)}
+.scanner-result .scanner-meta{font-size:10px;color:var(--muted)}
+.scanner-result a{font-size:11px;font-weight:800;color:#236b4c;text-decoration:none}
+.scanner-legend{font-size:10px;line-height:1.55;color:var(--muted);background:#f4f7f4;padding:10px;border-radius:9px}
+.scanner-divider{border:0;border-top:1px solid var(--line);margin:16px 0}
