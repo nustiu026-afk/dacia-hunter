@@ -27,6 +27,25 @@
         </div>
         <small>Hărțile se deschid în Mapire/Arcanum, cu vederea orientată aproximativ spre Boșorod și comparație cu imaginea modernă. Traseele istorice trebuie citite ca aproximări, nu ca drumuri măsurate la GPS.</small>
       </section>
+      <section class="road-lab" aria-label="Laboratorul drumurilor istorice">
+  <div class="road-lab-head"><span class="eyebrow">CERCETARE PRINCIPALĂ</span><h2>Drumuri vechi și poteci dispărute</h2>
+  <p>Compară hărțile istorice cu terenul de azi pentru toate cele nouă sate. Deschide harta veche, apoi pregătește dosarul pentru analiza AI.</p></div>
+  <div class="road-map-links">
+    <a class="road-map-link" href="https://maps.arcanum.com/ro/synchron/firstsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=142&right-layers=here-aerial" target="_blank" rel="noopener"><b>1769–1773</b><span>Prima ridicare iozefină ↔ imagine actuală</span></a>
+    <a class="road-map-link" href="https://maps.arcanum.com/ro/synchron/secondsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=54&right-layers=here-aerial" target="_blank" rel="noopener"><b>1819–1869</b><span>A doua ridicare militară ↔ imagine actuală</span></a>
+    <a class="road-map-link" href="https://www.openstreetmap.org/#map=12/45.64/23.10" target="_blank" rel="noopener"><b>Harta de azi</b><span>Drumuri și poteci cartografiate în prezent</span></a>
+    <a class="road-map-link" href="https://geo-spatial.org/initiative/eharta/" target="_blank" rel="noopener"><b>eHarta</b><span>Alte hărți istorice georeferențiate</span></a>
+  </div>
+  <div class="road-lab-actions">
+    <button class="button secondary" id="showOsmPathsBtn" type="button">Arată potecile existente azi</button>
+    <button class="button primary" id="prepareRoadAiBtn" type="button">Pregătește analiza AI a drumurilor</button>
+  </div>
+  <p id="roadLabStatus" class="inline-status" aria-live="polite">Potecile actuale pot fi afișate pe hartă. Drumurile dispărute se identifică prin compararea hărților istorice, nu din GPS.</p>
+  <label class="search-box" for="roadAiOutput">Dosar de analiză pentru ChatGPT</label>
+  <textarea id="roadAiOutput" rows="5" readonly placeholder="Apasă «Pregătește analiza AI» pentru a crea instrucțiunile de cercetare."></textarea>
+  <button class="button secondary full" id="copyRoadAiBtn" type="button" disabled>Copiază dosarul pentru AI</button>
+  <p class="road-lab-note">Important: site-ul static nu poate trimite singur hărțile către un model AI și nu poate citi automat toate colecțiile online. Pentru scanare vizuală, hărțile trebuie deschise și imaginile/decupajele încărcate în ChatGPT. Nu vom desena trasee istorice fără dovezi cartografice.</p>
+</section>
       <div class="map-wrap"><div id="map" aria-label="Hartă interactivă a comunei Boșorod și împrejurimilor"></div><div class="map-note">Poziția GPS este afișată doar pe telefonul tău. Marcajele sunt generalizate.</div></div><details class="records-drawer"><summary>Înregistrări documentate</summary><div id="recordResults" class="record-results" aria-live="polite"><p class="empty-records">Se încarcă înregistrările documentate…</p></div></details>
       <div class="legend">
         <span><i class="dot green"></i> Dovezi documentate</span>
