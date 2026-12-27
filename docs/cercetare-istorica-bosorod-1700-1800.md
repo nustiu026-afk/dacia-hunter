@@ -406,3 +406,19 @@ Figura 16 este descrisă ca plan general între vârfurile Pietrosu și Leurdana
 - Un drum intră în stratul „dispărut confirmat” doar dacă se poate demonstra cartografic prezența lui într-o ediție veche și absența/întreruperea lui în edițiile ulterioare și în rețeaua actuală.
 
 Surse cartografice de descărcare și suprapunere: eHarta (https://geo-spatial.org/initiative/eharta/), PDT GeoTIFF Stereo70 (https://geo-spatial.org/vechi/download/planurile-directoare-de-tragere), CIMEC (https://map.cimec.ro/), colecțiile descrise de Culturalia (https://cimec.ro/culturalia/).
+
+
+## 9. Convenții cartografice pentru identificarea drumurilor
+
+- Planurile Directoare de Tragere 1:20.000 au fost publicate în mai multe ediții până în 1959; o parte din conținutul edițiilor timpurii provine din surse anterioare, iar după 1924 multe foi au fost actualizate pe baza fotogramelor aeriene. Prin urmare, anul tipăririi nu este automat anul tuturor informațiilor reprezentate.
+- La citirea foilor trebuie separate: șosele/drumuri carosabile, drumuri naturale sau vicinale, drumuri de exploatare/forestiere, drumuri de iarnă și poteci. Clasificarea exactă și semnele se verifică în legenda ediției respective; nu se transferă automat legenda unei hărți moderne pe o foaie habsburgică.
+- Atlasul oficial de semne convenționale pentru hărțile topografice este publicat de Agenția de Informații Geospațiale a Apărării: https://geomil.ro/maps/45 (link „Atlas de semne convenționale”).
+- Agenția publică și grilele spațiale pentru foile 1:25.000, cu nomenclatură și ediție, utile pentru identificarea exactă a foilor care acoperă comuna: https://geomil.ro/maps/67 și https://geomil.ro/maps/70.
+- Sursa tehnică privind PDT, scara 1:20.000, structura foilor, georeferențierea Stereo70 și actualizările pe baza fotografiilor aeriene: https://geo-spatial.org/vechi/download/planurile-directoare-de-tragere.
+
+### Procedură de interpretare pentru fiecare drum candidat
+1. Identific simbolul drumului pe foaia istorică și notez clasa lui (șosea, drum natural, forestier, potecă etc.).
+2. Urmăresc continuitatea pe foile vecine; verific dacă traseul intră/iese din marginea foii și nu îl întrerup artificial.
+3. Compar cu ediția următoare și notez dacă a fost păstrat, mutat, reclasificat sau eliminat.
+4. Compar cu ortofotoplanul și rețeaua actuală. O linie care nu mai apare pe hartă nu este automat dispărută: poate fi sub pădure, poate fi simplificată cartografic sau poate fi înlocuită de o rută nouă.
+5. Public geometria numai după georeferențiere și digitizare din raster, cu câmpuri pentru foaie, ediție, scară, clasa drumului, sursa, încrederea și motivul clasificării ca dispărut.
