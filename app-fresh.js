@@ -314,3 +314,53 @@ if(scannerBtn) scannerBtn.addEventListener('click',runDocumentaryScan);
 if(scannerInput) scannerInput.addEventListener('keydown',e=>{if(e.key==='Enter')runDocumentaryScan();});
 
 loadRecords();
+
+
+// Laboratorul drumurilor istorice: afișează numai poteci actuale din OpenStreetMap
+// și pregătește un dosar de analiză AI fără a pretinde scanare automată.
+(function initRoadResearch(){
+  const status=document.getElementById('roadLabStatus');
+  const showBtn=document.getElementById('showOsmPathsBtn');
+  const prepareBtn=document.getElementById('prepareRoadAiBtn');
+  const output=document.getElementById('roadAiOutput');
+  const copyBtn=document.getElementById('copyRoadAiBtn');
+  if(!status||!showBtn||!prepareBtn||!output||!copyBtn) return;
+  let pathsLayer=null;
+  showBtn.addEventListener('click',async()=>{
+    showBtn.disabled=true;
+    status.textContent='Caut drumuri de pământ, poteci și trasee pietonale cartografiate azi…';
+    try{
+      const bbox='45.55,22.98,45.74,23.25';
+      const q='[out:json][timeout:35];(way["highway"~"^(track|path|footway|bridleway|steps)$"]('+bbox+'););out geom tags;';
+      const response=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({data:q})});
+      if(!response.ok) throw new Error('Serviciul OpenStreetMap a răspuns cu '+response.status);
+      const data=await response.json();
+      if(pathsLayer) map.removeLayer(pathsLayer);
+      pathsLayer=L.layerGroup();
+      let drawn=0;
+      (data.elements||[]).forEach(item=>{
+        if(!Array.isArray(item.geometry)||item.geometry.length<2) return;
+        const pts=item.geometry.map(p=>[p.lat,p.lon]);
+        const tags=item.tags||{};
+        const kind=tags.highway==='track'?'Drum de pământ / exploatare':tags.highway==='bridleway'?'Traseu ecvestru':tags.highway==='footway'?'Potecă pietonală':tags.highway==='steps'?'Trepte':'Potecă';
+        const line=L.polyline(pts,{color:tags.highway==='track'?'#a56b32':'#2878a0',weight:3,opacity:.8,dashArray:tags.highway==='path'?'5 5':null});
+        const safeName=esc(tags.name||'Fără nume în OpenStreetMap');
+        line.bindPopup('<strong>'+safeName+'</strong><p>'+kind+'</p><p>Traseu cartografiat în prezent. Nu dovedește vechimea istorică.</p><a href="https://www.openstreetmap.org/way/'+item.id+'" target="_blank" rel="noopener">Sursa OSM ↗</a>');
+        pathsLayer.addLayer(line); drawn++;
+      });
+      pathsLayer.addTo(map);
+      status.textContent='Au fost desenate '+drawn+' segmente actuale de drum/potecă din OpenStreetMap în zona de cercetare. Absența unui segment din OSM nu dovedește că drumul a dispărut.';
+    }catch(error){status.textContent='Nu am putut încărca potecile actuale: '+error.message+'. Încearcă mai târziu.';}
+    finally{showBtn.disabled=false;}
+  });
+  prepareBtn.addEventListener('click',()=>{
+    const villages='Boșorod, Chitid, Bobaia, Luncani, Ursici, Cioclovina, Alun, Prihodiște și Târsa';
+    output.value='Ești un cercetător de cartografie istorică. Analizează numai hărțile și imaginile pe care ți le voi atașa pentru comuna Boșorod, Hunedoara, incluzând satele: '+villages+'.\\n\\nOBIECTIV: identifică și compară drumuri și poteci din hărțile istorice (în special ridicarea iozefină 1769–1773 și a doua ridicare 1819–1869) cu drumurile și potecile actuale. Caută trasee care au dispărut, au fost abandonate, acoperite, mutate sau transformate în drumuri forestiere/poteci.\\n\\nPENTRU FIECARE TRASEU: dă un ID; sat(e) conectate; perioada hărții; descrierea traseului prin repere cartografice vizibile; dacă apare și pe harta următoare/actuală; statut (confirmat pe hartă, probabil, neclar); ce segment pare dispărut; sursa și pagina/foaia dacă se vede. Nu inventa coordonate, denumiri, drumuri sau legături. Dacă nu se poate georeferenția sigur, spune asta.\\n\\nDISTINGE clar: drum dacic/roman numai dacă există sursă istorică/arheologică explicită; drum medieval numai dacă există document sau hartă databilă; drum vechi fără datare; potecă pastorală; traseu modern. O linie veche pe hartă nu dovedește automat că este dacică.\\n\\nREZULTAT: tabel cu traseele, apoi o listă de segmente care merită verificate cartografic în continuare. Propune geometrie aproximativă doar când imaginea permite, marcând incertitudinea. Nu recomanda săpături și nu indica amplasamente vulnerabile. Citează fiecare afirmație la imaginea/foaia furnizată. Dacă lipsesc hărți pentru un sat, menționează explicit.\\n\\nÎncep prin a atașa capturi lizibile din fiecare hartă istorică, cu legenda și numărul foii vizibile.';
+    copyBtn.disabled=false;
+    status.textContent='Dosarul de analiză este pregătit. Deschide hărțile de mai sus, atașează capturile în ChatGPT și copiază instrucțiunile.';
+  });
+  copyBtn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(output.value);status.textContent='Dosarul a fost copiat. Îl poți lipi în ChatGPT.';}
+    catch(e){output.focus();output.select();status.textContent='Selectează textul din casetă și copiază-l manual.';}
+  });
+})();
