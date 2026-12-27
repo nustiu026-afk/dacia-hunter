@@ -42,3 +42,17 @@
 
 /* Interfață simplificată: harta este centrul aplicației */
 .layout{display:block;max-width:1500px;margin:12px auto;padding:0 12px}.map-panel{padding:14px;border-radius:14px}.section-heading{margin-bottom:10px}.section-heading h2{font-size:18px}.map-tools{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;margin-bottom:8px}.map-tools .search-box{grid-column:1/-1}.map-tools input{grid-column:1/-1}.map-tools .gps-actions{display:flex;align-items:center;gap:8px;grid-column:1/-1}.gps-actions .gps-status{flex:1;margin:0;padding:7px 9px}.gps-actions .button{white-space:nowrap}.map-tools #nearbyStatus{margin:0}.road-history-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;padding:8px 10px}.road-history-tools>div:first-child{display:none}.road-history-tools .button-row{margin:0;flex:1}.road-history-tools .button{padding:9px 11px}.road-history-tools small{flex-basis:100%}.map-wrap #map{height:72vh;min-height:440px;max-height:820px;border-radius:12px}.map-note{font-size:10px;padding:7px 9px}.legend{padding:9px 2px 0;gap:10px;font-size:10px}.side-panel{display:none!important}.records-drawer{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.records-drawer summary{cursor:pointer;color:var(--forest);font-size:12px;font-weight:800;padding:7px 2px}.records-drawer .record-results{max-height:260px;overflow:auto;margin:8px 0}.record-card{padding:9px 10px}.record-card p{margin:3px 0}.topbar{height:60px;padding:0 15px}.brand-mark{width:36px;height:36px;font-size:24px}.topbar h1{font-size:16px}.topbar p{font-size:10px}.map-tools .record-count{font-size:10px}@media(max-width:600px){.layout{margin:7px auto;padding:0 7px}.map-panel{padding:9px}.section-heading{align-items:flex-start;gap:8px}.section-heading h2{font-size:16px}.gps-button{padding:9px 10px;font-size:11px}.map-wrap #map{height:67vh;min-height:380px}.road-history-tools .button{min-width:0;font-size:11px}.legend{gap:7px}.map-note{left:7px;right:7px;bottom:7px}}
+
+/* Laboratorul vizibil de cercetare a drumurilor */
+.road-lab{margin:12px 0 16px;padding:14px;border:1px solid #d5e2d9;border-radius:13px;background:#f8fbf8}
+.road-lab h2{font-size:18px;margin:4px 0 6px;color:var(--forest)}
+.road-lab-head p,.road-lab-note{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 10px}
+.road-map-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.road-map-link{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:var(--ink)}
+.road-map-link b{font-size:12px;color:var(--forest)}
+.road-map-link span{font-size:10px;line-height:1.35;color:var(--muted)}
+.road-lab-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.road-lab-actions .button{flex:1}
+.road-lab textarea{display:block;width:100%;margin:6px 0 8px;padding:10px;border:1px solid var(--line);border-radius:9px;font:11px/1.5 ui-monospace,monospace;background:#fff;color:var(--ink);resize:vertical}
+.road-lab-note{padding:9px;background:#fff;border-radius:8px;margin-top:9px}
+@media(max-width:600px){.road-map-links{grid-template-columns:1fr 1fr}.road-lab{padding:10px}.road-lab-actions{display:grid;grid-template-columns:1fr}.road-lab-actions .button{width:100%}}
