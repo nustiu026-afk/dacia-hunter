@@ -73,3 +73,11 @@
 .roads-only .road-ai textarea{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font:11px/1.5 ui-monospace,monospace}
 .roads-only footer{text-align:center;padding:18px 0 28px}
 @media(max-width:600px){.roads-only .roads-main{padding:0 8px;margin:8px auto}.roads-only .road-intro,.roads-only .road-evidence,.roads-only .road-map-section,.roads-only .road-ai{padding:13px}.roads-only #map{height:380px}.roads-only .road-intro h2,.roads-only .road-evidence h2,.roads-only .road-map-section h2,.roads-only .road-ai h2{font-size:18px}}
+
+/* Moduri satelit 2D / relief satelitar 3D */
+.roads-only .map-mode-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.roads-only .map-mode-controls .button{min-width:112px}
+.roads-only #map{height:560px;min-height:380px;border-radius:12px;overflow:hidden}
+.roads-only .maplibregl-ctrl-attrib{font-size:9px}
+.roads-only .maplibregl-popup-content{font:12px/1.5 system-ui,sans-serif;border-radius:9px}
+@media(max-width:600px){.roads-only #map{height:62vh;min-height:400px}.roads-only .map-mode-controls .button{flex:1}}
