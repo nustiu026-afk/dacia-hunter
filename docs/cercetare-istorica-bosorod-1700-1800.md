@@ -252,3 +252,52 @@ Registrul Arheologic Național include înregistrarea 88537.07 „Drumul de epoc
 ### E. Starea georeferențierii și reguli pentru stratul GIS
 La această verificare nu au fost descărcate și georeferențiate efectiv foile cartografice istorice pentru coridoarele de mai sus. Prin urmare, nu există încă o linie GIS verificată pentru niciun drum dispărut. Pentru a crea o geometrie publicabilă trebuie: (1) identificată foaia și ediția exactă; (2) georeferențiată pe puncte de control stabile; (3) digitizată linia drumului vechi; (4) comparată cu ortofotoplan și rețeaua rutieră actuală; (5) consemnate abaterile și incertitudinea.
 Serviciile OGC eHarta au un endpoint actualizat la 22 ianuarie 2026: https://services.geo-spatial.org/geoserver (nu vechiul endpoint geo-spatial.org/geoserver). Catalog și descriere: https://geo-spatial.org/initiative/eharta/
+
+
+## 5. Dosar de trasee – extragere documentară și controlul geometriei (27 decembrie 2026)
+
+### 5.1. Coridorul de culme Blidaru – Târsa – Prihodiște – Poiana Omului – Valea Streiului
+
+Sursa Morar Daniel, „Călător prin Țara Luncanilor”, publicată la 13 mai 2022 în *Munții Noștri*, descrie explicit un vechi drum antic de culme care venea dinspre sud, de la Cetatea Costești-Blidaru, trecea pe la Târsa și continua spre SV prin Poiana Omului până în Valea Streiului. Articolul plasează la Prihodiște intersecția acestui coridor cu drumul care urca dinspre Cetatea Roșie pe Valea Alunului și cobora spre Valea Grădiștei. Poiana Omului este descrisă ca nod între drumul de culme și cel venit de la Blidaru prin Târsa.
+
+Sursa: https://www.muntii-nostri.ro/article/calator-prin-tara-luncanilor/ (consultată; pasajele despre Poiana Omului și Prihodiște).
+
+O a doua sursă, „Grădiștea de Munte – Cetatea Piatra Roșie – intersecție BR”, oferă o descriere topografică mult mai detaliată a traseului actual: urcare pe muchia Prihodiștii spre vechea școală din Prihodiște; de aici pe drumuri forestiere peste Dâlma Frasinului spre Poiana Omului; apoi spre vest, prin pășune și pădure, până la gospodăriile din Alun. Sursa precizează că poteca nemarcată care urcă din Valea Alunului întâlnește traseul lângă popasul de la Piatra Roșie. Aceasta ajută la identificarea reperelor și a coridorului actual, dar nu dovedește că traseul turistic modern reproduce integral drumul vechi.
+
+Sursa: https://muntii-nostri.ro/trail/gradistea-de-munte-cetatea-piatra-rosie-intersecti/ (consultată; indicații de orientare și descriere, în special segmentele Prihodiște–Poiana Omului–Alun).
+
+**Geometrie publicabilă în acest stadiu:** coridor topologic cu noduri ordonate, nu o polilinie istorică georeferențiată. Nu se desenează o linie precisă până când foile istorice și traseul actual nu sunt comparate pe raster. Nu se atribuie o precizie procentuală.
+
+### 5.2. Drumul cărbunelui – Valea Alunului / Valea Stângului – Poiana Omului
+
+Lucia Apolzan, „Aspecte etnografice de pe Platforma Luncanilor”, *Sargetia* XV (1981), pagina tipărită 476, descrie un drum vechi care urca pe Valea Alunului (Stângului) și ducea direct la Poiana Omului. Autoarea consemnează transportul manganului produs la Poiana Omului cu căruțe trase de boi spre Hunedoara și estimează vechimea acelui transport la 80–100 de ani față de momentul cercetării. În același pasaj sunt descrise grupurile de mori de la Gura Tisii și potecile care plecau de acolo spre Târsa și grupurile de case din Alun.
+
+Sursa: https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42
+
+**Interpretare:** dovadă textuală directă a existenței drumului de transport, dar nu dovadă că tot traseul a dispărut. Traseul forestier ulterior poate suprapune, devia sau înlocui porțiuni ale drumului vechi. Sunt necesare comparații cu foile topografice și ortofotoplanurile.
+
+### 5.3. Accesul către Ursici și cronologia schimbării
+
+*Cuvântul liber*, 25–26 iulie 1998, consemnează refacerea cu balast a drumurilor Alun–Prihodiște–Târsa și Luncani–Cioclovina și menționează tratative pentru deschiderea unui drum pietruit spre Ursici. În relatarea din 6 aprilie 1999, Ursici și Prihodiște sunt descrise ca accesibile numai pe poteci; pentru Ursici, pâinea era transportată cu măgarul. Articolul din 12 septembrie 2006 afirmă retrospectiv că în jurul anului 2001 nu exista drum spre Ursici, iar accesul se făcea pe poteci prin pădure sau văi.
+
+Surse: 
+- https://www.bibliotecadeva.ro/periodice/cuvintulliber/1998/07/Cuvintul_Liber_1998_2187.pdf#page=1
+- https://www.bibliotecadeva.ro/periodice/cuvintulliber/1999/04/Cuvintul_Liber_1999_2364.pdf#page=4
+- https://www.bibliotecadeva.ro/periodice/cuvintulliber/2006/09/Cuvintul_Liber_2006_4377.pdf#page=6
+
+**Interpretare:** sursele confirmă starea accesului, nu traseul exact al potecii. Pentru Ursici trebuie căutate ramificațiile în hărțile militare, cadastrale și silvice; nu se trasează o potecă între puncte doar pe baza relatărilor.
+
+### 5.4. Drumul de epocă romană Târsa – Valea Surpării
+
+RAN înregistrează obiectivul 88537.07 ca „Drumul de epocă romană de la Târsa – Valea Surpării”, categorie cale de comunicație, tip drum, cronologie epoca romană. Fișa indexată public nu oferă în text o descriere suficientă pentru a reconstitui o axă liniară. În această cercetare, înregistrarea rămâne un reper documentar, nu o geometrie de drum.
+
+Sursa: https://ran.cimec.ro/sel.asp?descript=tarsa-bosorod-hunedoara-drumul-de-epoca-romana-de-la-tarsa-valea-surparii-cod-sit-ran-88537.07&lang=EN
+
+### 5.5. Starea actuală a extragerii cartografice
+
+- Ridicarea iozefină: foile 216 și 233 sunt identificate prin toponime; nu a fost încă demonstrată citirea și georeferențierea drumurilor din fiecare raster.
+- Ridicarea a doua: colecția este disponibilă prin Mapire; foile locale exacte și aliniamentele nu sunt încă inventariate complet.
+- eHarta: colecția pune la dispoziție foi scanate, georeferențiate, GeoTIFF și servicii WMS/WMTS. Catalogul de straturi trebuie verificat în aplicația publică înainte de a declara că suprapunerea funcționează în pagina proiectului.
+- Nu există încă în repository o geometrie istorică validată ca GeoJSON. Orice linie schematică între sate ar fi o reprezentare înșelătoare și nu este publicată ca traseu istoric.
+
+Referință eHarta: https://geo-spatial.org/initiative/eharta/ și https://geo-spatial.org/vechi/download/planurile-directoare-de-tragere?lang=en
