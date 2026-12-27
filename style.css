@@ -102,3 +102,12 @@ body.roads-only > .topbar{height:60px;min-height:60px;background:#15352d;color:#
 body.roads-only > .topbar .brand-mark{flex:0 0 36px;width:36px;height:36px;border:1px solid #86b69e;border-radius:13px;display:grid;place-items:center;font-size:24px;line-height:1;color:#c8e7d2}
 body.roads-only > .topbar h1{font-size:16px;letter-spacing:1.6px;margin:0;font-weight:800;color:#fff}
 body.roads-only > .topbar p{font-size:10px;color:#c8e7d2;margin:3px 0 0}
+
+/* MapLibre GL – hartă 2D/3D cu relief DEM */
+.roads-only #map{position:relative;height:390px;min-height:300px;max-height:430px;overflow:hidden;background:#dce5df}
+.roads-only #map .maplibregl-canvas{outline:none}
+.roads-only #map .maplibregl-ctrl-group{border-radius:9px;overflow:hidden;box-shadow:0 1px 6px #0003}
+.roads-only #map .maplibregl-ctrl-attrib{font-size:9px}
+.roads-only #map .maplibregl-popup-content{font:12px/1.5 system-ui,sans-serif;border-radius:9px}
+.roads-only .map-mode-controls button[aria-pressed="true"]{background:#15352d;color:#fff}
+@media(max-width:600px){.roads-only #map{height:340px;min-height:300px;max-height:380px}}
