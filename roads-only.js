@@ -107,7 +107,8 @@
  map.on('load',()=>{
   map.addSource('documented-road-corridors',{type:'geojson',data:{type:'FeatureCollection',features:routeFeatures}});
   map.addLayer({id:'documented-road-casing',type:'line',source:'documented-road-corridors',paint:{'line-color':'#17231e','line-width':6,'line-opacity':0.45,'line-dasharray':[2,1.4]},layout:{'line-join':'round','line-cap':'round'}});
-  map.addLayer({id:'documented-road-lines',type:'line',source:'documented-road-corridors',paint:{'line-color':['match',['get','kind'],'historical','#e34b35','#d6a52e'],'line-width':4,'line-opacity':0.95,'line-dasharray':[2,1.4]},layout:{'line-join':'round','line-cap':'round'}});
+  map.addLayer({id:'documented-road-lines',type:'line',source:'documented-road-corridors',paint:{'line-color':['match',['get','kind'],'historical','#ff3b30','#ffd43b'],'line-width':6,'line-opacity':1,'line-dasharray':[2,1.2]},layout:{'line-join':'round','line-cap':'round'}});
+  map.fitBounds([[23.06,45.575],[23.22,45.715]],{padding:42,maxZoom:10.8,duration:0});
   map.on('click','documented-road-lines',e=>{
    const f=e.features&&e.features[0];if(!f)return;const p=f.properties;
    new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<strong>'+p.name+'</strong><br>'+p.status+'<br><em>Încredere: '+p.confidence+'</em><br><a href="'+p.url+'" target="_blank" rel="noopener">Sursa documentară ↗</a>').addTo(map);
