@@ -14,3 +14,10 @@
 
 /* Registrul documentar vizibil */
 .record-results{display:grid;gap:9px;margin:12px 0 16px}.record-card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fbfdfb}.record-card h3{font-size:13px;line-height:1.4;margin:0 0 5px;color:var(--forest)}.record-card p{font-size:11px;line-height:1.5;margin:5px 0;color:#58675f}.record-card .record-meta{font-weight:700;color:#45584e}.record-card .record-categories{color:#236b4c}.record-source{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:10px;color:var(--muted)}.record-source a{color:#236b4c;font-weight:800;text-decoration:none}.record-source a:hover{text-decoration:underline}.record-warning{display:block;color:#78857e;font-size:9px;line-height:1.45;margin-top:7px}.empty-records{font-size:11px;color:var(--muted);padding:10px 2px}
+
+/* AI research handoff panel */
+.ai-card textarea{display:block;width:100%;margin:7px 0 11px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfb;color:var(--ink);font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;min-height:74px}
+.ai-card textarea:focus{outline:2px solid #268b6133;border-color:#6d9d83}
+.ai-card #aiPromptOutput{min-height:170px;font-size:10px}
+.ai-card .button-row{margin-top:9px}
+.ai-card a[aria-disabled="true"]{opacity:.55;pointer-events:none}
