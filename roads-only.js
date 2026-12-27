@@ -28,6 +28,17 @@ const map=new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:true,showCompass:true}),'top-right');
 map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
 
+const settlements=[
+ {name:'Boșorod',lat:45.6837,lon:23.0910},
+ {name:'Chitid',lat:45.70534,lon:23.06693},
+ {name:'Bobaia',lat:45.67934,lon:23.11469},
+ {name:'Luncani',lat:45.62005,lon:23.12099},
+ {name:'Ursici',lat:45.60501,lon:23.09071},
+ {name:'Cioclovina',lat:45.58674,lon:23.13694},
+ {name:'Alun',lat:45.60855,lon:23.15970},
+ {name:'Prihodiște',lat:45.61959,lon:23.20702},
+ {name:'Târsa',lat:45.63293,lon:23.15729}
+];
 const roadData={type:'FeatureCollection',features:[]};
 map.on('load',()=>{
  map.addSource('historic-roads',{type:'geojson',data:roadData});
@@ -36,6 +47,14 @@ map.on('load',()=>{
  map.addSource('reference-point',{type:'geojson',data:{type:'Feature',geometry:{type:'Point',coordinates:center},properties:{name:'Poiana Omului',note:'Reper documentar; nu reprezintă traseul drumului.'}}});
  map.addLayer({id:'reference-point',type:'circle',source:'reference-point',paint:{'circle-radius':7,'circle-color':'#d18b36','circle-stroke-color':'#fff','circle-stroke-width':2}});
  map.addLayer({id:'reference-point-label',type:'symbol',source:'reference-point',layout:{'text-field':'Poiana Omului','text-offset':[0,1.35],'text-size':12,'text-font':['Open Sans Bold','Arial Unicode MS Bold']},paint:{'text-color':'#fff','text-halo-color':'#25352d','text-halo-width':2}});
+ const settlementFeatures={type:'FeatureCollection',features:settlements.map(s=>({type:'Feature',geometry:{type:'Point',coordinates:[s.lon,s.lat]},properties:{name:s.name}}))};
+ map.addSource('settlements',{type:'geojson',data:settlementFeatures});
+ map.addLayer({id:'settlements',type:'circle',source:'settlements',paint:{'circle-radius':5,'circle-color':'#f4e5a1','circle-stroke-color':'#26372f','circle-stroke-width':1.5}});
+ map.addLayer({id:'settlement-labels',type:'symbol',source:'settlements',layout:{'text-field':['get','name'],'text-offset':[0,1.1],'text-size':11,'text-font':['Open Sans Semibold','Arial Unicode MS Bold']},paint:{'text-color':'#fff','text-halo-color':'#26372f','text-halo-width':2}});
+ map.on('click','settlements',e=>{const p=e.features[0].properties;new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<strong>'+p.name+'</strong><br>Reper de localitate. Nu reprezintă un drum istoric.').addTo(map);});
+ map.on('mouseenter','settlements',()=>map.getCanvas().style.cursor='pointer');
+ map.on('mouseleave','settlements',()=>map.getCanvas().style.cursor='');
+
  map.on('click','reference-point',()=>new maplibregl.Popup().setLngLat(center).setHTML('<strong>Poiana Omului</strong><br>Reper documentar pentru vechiul drum de transport al manganului. Nu reprezintă geometria drumului.').addTo(map));
 });
 
