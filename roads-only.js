@@ -92,25 +92,15 @@
  });
  if(copy&&output)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);if(labStatus)labStatus.textContent='Instrucțiunile au fost copiate.';}catch(e){output.focus();output.select();if(labStatus)labStatus.textContent='Selectează textul și copiază manual.';}});
 
- // Strat cartografic istoric: prima ridicare militara habsburgica (1769–1773).
- // Afiseaza rasterul original georeferentiat Mapire; nu inventeaza coordonate vectoriale.
- let firstSurveyVisible=false;
+ // Arcanum/Mapire nu expune in mod fiabil dalele istorice catre clienti externi;
+ // nu desenam o suprapunere falsa. Comenzile din index deschid vizualizatorul sincronizat
+ // cu ortofotografia/satelitul, pentru comparatie cartografica.
  const firstSurveyButton=document.getElementById('firstSurveyToggle');
  if(firstSurveyButton){
   firstSurveyButton.addEventListener('click',()=>{
-   if(!map.isStyleLoaded())return;
-   if(!map.getSource('first-survey-1769')){
-    map.addSource('first-survey-1769',{type:'raster',tiles:['https://tiles.arcanum.com/mercator/europe-18century-firstsurvey/{z}/{x}/{y}'],tileSize:256,attribution:'Harta iozefina 1769–1773 © Arcanum / Österreichisches Staatsarchiv'});
-    map.addLayer({id:'first-survey-1769-layer',type:'raster',source:'first-survey-1769',paint:{'raster-opacity':0.82}});
-   }
-   firstSurveyVisible=!firstSurveyVisible;
-   map.setLayoutProperty('first-survey-1769-layer','visibility',firstSurveyVisible?'visible':'none');
-   firstSurveyButton.textContent=firstSurveyVisible?'Ascunde harta 1769–1773':'Arată drumurile de pe harta 1769–1773';
-   if(status)status.textContent=firstSurveyVisible?'Suprapunere: ridicarea iozefina 1769–1773. Compara simbolurile originale de drum si poteca cu satelitul.':'Hartă satelitară; suprapunerea istorică este ascunsă.';
+   window.open('https://maps.arcanum.com/ro/synchron/firstsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=142&right-layers=here-aerial','_blank','noopener');
   });
  }
- // Nu se deseneaza coridoarele schematice vechi: geometria lor nu a fost digitizata
- // dintr-o foaie georeferentiata si ar induce in eroare.
 
  map.on('load',()=>{map.resize();});
  window.addEventListener('resize',()=>map.resize());
