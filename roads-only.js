@@ -47,6 +47,11 @@
  const poiana=document.createElement('div');
  poiana.style.cssText='width:14px;height:14px;border:2px solid white;border-radius:50%;background:#a56b32;box-shadow:0 1px 7px #0009';
  new maplibregl.Marker({element:poiana}).setLngLat([23.19693,45.59317]).setPopup(new maplibregl.Popup({offset:12}).setHTML('<strong>Poiana Omului</strong><br>Reper documentar; nu reprezintă traseul drumului.')).addTo(map);
+
+ const studyPoint=document.createElement('div');
+ studyPoint.style.cssText='width:16px;height:16px;border:3px solid #fff;border-radius:50%;background:#1677e8;box-shadow:0 0 0 5px #1677e855';
+ new maplibregl.Marker({element:studyPoint}).setLngLat([23.113282,45.639408]).setPopup(new maplibregl.Popup({offset:14}).setText('45.639408, 23.113282 · punct verificat — fără confirmare arhivistică directă')).addTo(map);
+
  let gpsMarker=null;
  const locateBtn=document.getElementById('locateBtn');
  if(locateBtn)locateBtn.addEventListener('click',()=>{
