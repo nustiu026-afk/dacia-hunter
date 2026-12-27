@@ -281,7 +281,7 @@ const scannerResults=document.getElementById('scannerResults');
 function runDocumentaryScan(){
   if(!records.length){scannerStatus.textContent='Registrul nu este încărcat. Reîncarcă pagina și încearcă din nou.';return;}
   const q=(scannerInput.value||'').trim().toLocaleLowerCase('ro');
-  const tokens=q.match(/[\\p{L}\\p{N}]{3,}/gu)||[];
+  const tokens=q.match(/[a-zăâîșț0-9]{3,}/gi)||[];
   const stop=new Set(['unde','sunt','este','sau','care','caut','cauta','găsesc','gasesc','comuna','satul','satele','istoric','istorice','urme','ceva','vreau','despre']);
   const terms=[...new Set(tokens.filter(t=>!stop.has(t)))];
   const scored=records.map(record=>{
@@ -305,7 +305,7 @@ function runDocumentaryScan(){
     const r=item.record,src=r.source||{};
     const village=(r.location?.display_name||'Localitate nespecificată').split(',')[0];
     const kind=item.direct?'Indiciu direct în registru':item.site?'Sit documentat':'Context istoric';
-    const url=src.url&&/^https:\\/\\//i.test(src.url)?src.url:'https://ran.cimec.ro/';
+    const url=src.url&&src.url.startsWith('https://')?src.url:'https://ran.cimec.ro/';
     return '<article class="scanner-result"><div class="scanner-result-top"><span class="scanner-rank">'+(i+1)+'</span><span class="scanner-kind">'+esc(kind)+'</span></div><h3>'+esc(r.title)+'</h3><p class="scanner-village">Localitate: <strong>'+esc(village)+'</strong></p><p>'+esc(r.description||'Fără descriere.')+'</p><p class="scanner-meta">'+esc((r.period||[]).join(', '))+' · RAN '+esc(src.record_id||'—')+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Verifică fișa-sursă ↗</a></article>';
   }).join('');
 }
