@@ -92,30 +92,25 @@
  });
  if(copy&&output)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);if(labStatus)labStatus.textContent='Instrucțiunile au fost copiate.';}catch(e){output.focus();output.select();if(labStatus)labStatus.textContent='Selectează textul și copiază manual.';}});
 
- // Trasee candidate documentate: linii orientative, nu trasări cadastrale.
- // Geometria urmează coridoarele descrise în sursele publice; segmentele
- // fără puncte intermediare verificabile sunt marcate schematic și cu încredere redusă.
- const routeFeatures=[
-  {type:'Feature',properties:{name:'Luncani – Valea Alunului – Prihodiște',status:'Drum forestier actual pe coridorul documentat; nu este declarat dispărut.',confidence:'coridor documentat; geometrie schematică, neverificată pe raster',source:'Munții Noștri, traseul 22MN06',url:'https://www.muntii-nostri.ro/trail/luncani-valea-alunului-prihodiste/',kind:'documented'},geometry:{type:'LineString',coordinates:[[23.12099,45.62005],[23.132,45.616],[23.145,45.612],[23.15970,45.60855],[23.174,45.614],[23.190,45.618],[23.20702,45.61959]]}},
-  {type:'Feature',properties:{name:'Prihodiște – Dâlma Frasinului – Poiana Omului',status:'Coridor de culme descris; traseul actual urmează parțial drumuri forestiere.',confidence:'repere documentate; geometrie schematică, neverificată pe raster',source:'Munții Noștri, traseele 22MN05 și Costești–Porumbelu Mare',url:'https://www.muntii-nostri.ro/trail/gradistea-de-munte-cetatea-piatra-rosie-intersecti/',kind:'documented'},geometry:{type:'LineString',coordinates:[[23.20702,45.61959],[23.205,45.615],[23.202,45.610],[23.199,45.605],[23.19693,45.59317]]}},
-  {type:'Feature',properties:{name:'Poiana Omului – Alun',status:'Potecă/drumeag prin pășune și pădure descris; nu este demonstrat că este integral dispărut.',confidence:'coridor descris; geometrie schematică, neverificată pe raster',source:'Munții Noștri, traseul 22MN05',url:'https://www.muntii-nostri.ro/trail/gradistea-de-munte-cetatea-piatra-rosie-intersecti/',kind:'documented'},geometry:{type:'LineString',coordinates:[[23.19693,45.59317],[23.190,45.596],[23.181,45.600],[23.171,45.604],[23.15970,45.60855]]}},
-  {type:'Feature',properties:{name:'Valea Alunului – Poiana Omului (drum vechi de transport)',status:'Drum vechi relatat de Lucia Apolzan; porțiunea păstrată/dispărută nu este încă delimitată. Linia este doar coridor orientativ.',confidence:'existența drumului este documentată; linia este schematică, nu digitizată',source:'Lucia Apolzan, Sargetia XV (1981), p. 476',url:'https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42',kind:'historical'}}
- ];
- // Ultimul coridor are aceeași vale ca drumul forestier modern; nu îl desenăm
- // ca traseu exact până când foaia istorică nu permite digitizarea.
- routeFeatures[3].geometry={type:'LineString',coordinates:[[23.15970,45.60855],[23.166,45.605],[23.174,45.601],[23.183,45.597],[23.19693,45.59317]]};
- map.on('load',()=>{
-  map.addSource('documented-road-corridors',{type:'geojson',data:{type:'FeatureCollection',features:routeFeatures}});
-  map.addLayer({id:'documented-road-casing',type:'line',source:'documented-road-corridors',paint:{'line-color':'#17231e','line-width':6,'line-opacity':0.45,'line-dasharray':[2,1.4]},layout:{'line-join':'round','line-cap':'round'}});
-  map.addLayer({id:'documented-road-lines',type:'line',source:'documented-road-corridors',paint:{'line-color':['match',['get','kind'],'historical','#ff3b30','#ffd43b'],'line-width':6,'line-opacity':1,'line-dasharray':[2,1.2]},layout:{'line-join':'round','line-cap':'round'}});
-  map.fitBounds([[23.06,45.575],[23.22,45.715]],{padding:42,maxZoom:10.8,duration:0});
-  map.on('click','documented-road-lines',e=>{
-   const f=e.features&&e.features[0];if(!f)return;const p=f.properties;
-   new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<strong>'+p.name+'</strong><br>'+p.status+'<br><em>Încredere: '+p.confidence+'</em><br><a href="'+p.url+'" target="_blank" rel="noopener">Sursa documentară ↗</a>').addTo(map);
+ // Strat cartografic istoric: prima ridicare militara habsburgica (1769–1773).
+ // Afiseaza rasterul original georeferentiat Mapire; nu inventeaza coordonate vectoriale.
+ let firstSurveyVisible=false;
+ const firstSurveyButton=document.getElementById('firstSurveyToggle');
+ if(firstSurveyButton){
+  firstSurveyButton.addEventListener('click',()=>{
+   if(!map.isStyleLoaded())return;
+   if(!map.getSource('first-survey-1769')){
+    map.addSource('first-survey-1769',{type:'raster',tiles:['https://tiles.arcanum.com/mercator/europe-18century-firstsurvey/{z}/{x}/{y}'],tileSize:256,attribution:'Harta iozefina 1769–1773 © Arcanum / Österreichisches Staatsarchiv'});
+    map.addLayer({id:'first-survey-1769-layer',type:'raster',source:'first-survey-1769',paint:{'raster-opacity':0.82}});
+   }
+   firstSurveyVisible=!firstSurveyVisible;
+   map.setLayoutProperty('first-survey-1769-layer','visibility',firstSurveyVisible?'visible':'none');
+   firstSurveyButton.textContent=firstSurveyVisible?'Ascunde harta 1769–1773':'Arată drumurile de pe harta 1769–1773';
+   if(status)status.textContent=firstSurveyVisible?'Suprapunere: ridicarea iozefina 1769–1773. Compara simbolurile originale de drum si poteca cu satelitul.':'Hartă satelitară; suprapunerea istorică este ascunsă.';
   });
-  map.on('mouseenter','documented-road-lines',()=>map.getCanvas().style.cursor='pointer');
-  map.on('mouseleave','documented-road-lines',()=>map.getCanvas().style.cursor='');
- });
+ }
+ // Nu se deseneaza coridoarele schematice vechi: geometria lor nu a fost digitizata
+ // dintr-o foaie georeferentiata si ar induce in eroare.
 
  map.on('load',()=>{map.resize();});
  window.addEventListener('resize',()=>map.resize());
