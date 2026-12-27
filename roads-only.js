@@ -68,7 +68,7 @@ async function loadHistoricalLayers(){
   const response=await fetch(ehartaCapabilities);
   if(!response.ok) throw new Error('HTTP '+response.status);
   const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
-  const nodes=[...xml.querySelectorAll('Layer Layer[queryable], Capability > Layer > Layer')];
+  const nodes=[...xml.querySelectorAll('Layer')];
   const unique=new Map();
   for(const node of nodes){
    const name=node.querySelector(':scope > Name')?.textContent?.trim();
