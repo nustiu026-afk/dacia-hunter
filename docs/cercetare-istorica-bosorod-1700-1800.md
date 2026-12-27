@@ -301,3 +301,27 @@ Sursa: https://ran.cimec.ro/sel.asp?descript=tarsa-bosorod-hunedoara-drumul-de-e
 - Nu există încă în repository o geometrie istorică validată ca GeoJSON. Orice linie schematică între sate ar fi o reprezentare înșelătoare și nu este publicată ca traseu istoric.
 
 Referință eHarta: https://geo-spatial.org/initiative/eharta/ și https://geo-spatial.org/vechi/download/planurile-directoare-de-tragere?lang=en
+
+
+## 6. Verificare cartografică punctuală – foaia iozefină 233 (27 decembrie 2026)
+
+### Ce este verificat direct
+- Fișierul Commons „Josephinische Landaufnahme pg233.jpg” identifică explicit foaia ca parte a ridicării iozefine a Transilvaniei din **1769–1773**, provenită din Österreichisches Staatsarchiv, Kriegsarchiv, fond B IX 715.
+- În tabelul de identificare al foii sunt transcrise numele **Csoklovina = Cioclovina** și **Lunkany = Luncani**. Aceasta confirmă acoperirea cartografică/nomenclatura, nu existența sau traseul unui drum anume.
+- Scanul original este disponibil la rezoluție mare (8.433 × 5.559 px) pe pagina Commons. Pentru trasarea drumurilor trebuie inspectată imaginea cartografică propriu-zisă, nu doar metadatele și tabelul de nume.
+- Sursa: https://commons.wikimedia.org/wiki/File:Josephinische_Landaufnahme_pg233.jpg
+
+### Ce NU este încă verificat
+- Nu a fost încă digitizată nicio linie de drum din foaia 233.
+- Nu este demonstrat, doar din indexul foii, că vreun drum de pe ea a dispărut ulterior.
+- Coordonatele liniilor candidate deja afișate în aplicație nu provin din digitizarea scanului istoric. Ele sunt geometrie schematică de coridor și nu trebuie prezentate drept rezultat al comparației cartografice.
+
+### Surse cartografice pentru comparația temporală
+- Ridicarea iozefină 1769–1773: https://maps.arcanum.com/ro/map/firstsurvey-transylvania/
+- A doua ridicare militară habsburgică: https://maps.arcanum.com/ro/map/secondsurvey-transylvania/
+- eHarta publică planuri directoare de tragere și alte colecții georeferențiate, inclusiv servicii WMS/WMTS: https://geo-spatial.org/initiative/eharta/
+- Planurile Directoare de Tragere sunt o colecție de hărți topografice 1:20.000 realizate în intervalul 1916–1959; sunt o sursă ulterioară, utilă pentru verificarea persistenței sau dispariției unor aliniamente, nu trebuie confundate cu hărțile din secolul XVIII.
+- Descrierea colecției și a serviciilor: https://cimec.ro/culturalia/ și https://geo-spatial.org/vechi/download/planurile-directoare-de-tragere
+
+### Regulă de publicare
+Până la digitizarea efectivă a unei linii pe cel puțin o foaie istorică și compararea ei cu o ediție ulterioară și cu rețeaua actuală, segmentul rămâne „coridor ipotetic” și nu intră în stratul „drum dispărut confirmat”.
