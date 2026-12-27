@@ -102,6 +102,37 @@
   });
  }
 
+
+ // Trasee istorice candidate afisate DIRECT peste satelit.
+ // Geometria este de coridor orientativ din descrieri publicate, NU digitizare GIS
+ // a foilor 1769-1773; stilul intrerupt pastreaza vizibila incertitudinea.
+ const historicCorridors = {
+  type:'FeatureCollection',
+  features:[
+   {type:'Feature',properties:{name:'Târsa – Prihodiște – Poiana Omului',status:'coridor documentat; geometrie aproximativă'},geometry:{type:'LineString',coordinates:[
+    [23.15729,45.63293],[23.1690,45.6300],[23.1810,45.6260],[23.1940,45.6210],[23.20702,45.61959],
+    [23.2070,45.6120],[23.2040,45.6030],[23.19693,45.59317]
+   ]}},
+   {type:'Feature',properties:{name:'Poiana Omului – Alun',status:'legătură descrisă; geometrie aproximativă'},geometry:{type:'LineString',coordinates:[
+    [23.19693,45.59317],[23.1880,45.5960],[23.1780,45.6010],[23.1680,45.6050],[23.15970,45.60855]
+   ]}},
+   {type:'Feature',properties:{name:'Valea Alunului – Poiana Omului',status:'drum vechi descris de Lucia Apolzan; traseu exact neconfirmat'},geometry:{type:'LineString',coordinates:[
+    [23.15970,45.60855],[23.1680,45.6040],[23.1770,45.6000],[23.1860,45.5960],[23.19693,45.59317]
+   ]}}
+  ]
+ };
+ map.on('load',()=>{
+  map.addSource('historic-corridors',{type:'geojson',data:historicCorridors});
+  map.addLayer({id:'historic-corridors-casing',type:'line',source:'historic-corridors',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff4d6','line-width':7,'line-opacity':0.9}});
+  map.addLayer({id:'historic-corridors-line',type:'line',source:'historic-corridors',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#e34b32','line-width':4,'line-dasharray':[2,1.4],'line-opacity':0.98}});
+  map.on('click','historic-corridors-line',e=>{
+   const f=e.features&&e.features[0]; if(!f)return;
+   new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<strong>'+f.properties.name+'</strong><br>'+f.properties.status).addTo(map);
+  });
+  map.on('mouseenter','historic-corridors-line',()=>map.getCanvas().style.cursor='pointer');
+  map.on('mouseleave','historic-corridors-line',()=>map.getCanvas().style.cursor='');
+ });
+
  map.on('load',()=>{map.resize();});
  window.addEventListener('resize',()=>map.resize());
  setTimeout(()=>map.resize(),350);
