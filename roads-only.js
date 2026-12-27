@@ -58,6 +58,46 @@ map.on('load',()=>{
  map.on('click','reference-point',()=>new maplibregl.Popup().setLngLat(center).setHTML('<strong>Poiana Omului</strong><br>Reper documentar pentru vechiul drum de transport al manganului. Nu reprezintă geometria drumului.').addTo(map));
 });
 
+
+const layerSelect=document.getElementById('historicalLayerSelect');
+const layerStatus=document.getElementById('historicalLayerStatus');
+const ehartaCapabilities='https://services.geo-spatial.org/geoserver/eharta/ows?service=WMS&version=1.1.1&request=GetCapabilities';
+let activeHistoricalLayer=null;
+async function loadHistoricalLayers(){
+ try{
+  const response=await fetch(ehartaCapabilities);
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
+  const nodes=[...xml.querySelectorAll('Layer Layer[queryable], Capability > Layer > Layer')];
+  const unique=new Map();
+  for(const node of nodes){
+   const name=node.querySelector(':scope > Name')?.textContent?.trim();
+   const title=node.querySelector(':scope > Title')?.textContent?.trim();
+   if(name && title && !unique.has(name)) unique.set(name,title);
+  }
+  layerSelect.innerHTML='<option value="">Alege o hartă istorică…</option>';
+  [...unique.entries()].forEach(([name,title])=>{
+   const option=document.createElement('option');option.value=name;option.textContent=title+' ('+name+')';layerSelect.appendChild(option);
+  });
+  layerStatus.textContent=unique.size?'Catalog încărcat: '+unique.size+' straturi disponibile. Alege o colecție pentru suprapunere.':'Catalogul nu a returnat straturi WMS.';
+ }catch(error){
+  layerSelect.innerHTML='<option value="">Catalog indisponibil din browser</option>';
+  layerStatus.textContent='Nu am putut citi catalogul automat (posibilă restricție CORS). Deschide eHarta în fereastră separată pentru a selecta foile.';
+ }
+}
+function setHistoricalLayer(name){
+ if(activeHistoricalLayer && map.getLayer('historical-overlay')) map.removeLayer('historical-overlay');
+ if(activeHistoricalLayer && map.getSource('historical-overlay')) map.removeSource('historical-overlay');
+ activeHistoricalLayer=name||null;
+ if(!name)return;
+ const url='https://services.geo-spatial.org/geoserver/eharta/wms?service=WMS&version=1.1.1&request=GetMap&layers='+encodeURIComponent(name)+'&styles=&format=image/png&transparent=true&srs=EPSG:3857&width=256&height=256&bbox={bbox-epsg-3857}';
+ map.addSource('historical-overlay',{type:'raster',tiles:[url],tileSize:256,attribution:'Hărți istorice georeferențiate © eHarta / geo-spatial.org'});
+ map.addLayer({id:'historical-overlay',type:'raster',source:'historical-overlay',paint:{'raster-opacity':0.76}});
+ layerStatus.textContent='Strat istoric selectat: '+name+'. Dacă nu apare, verifică disponibilitatea serviciului WMS.';
+}
+layerSelect.addEventListener('change',()=>setHistoricalLayer(layerSelect.value));
+loadHistoricalLayers();
+
 const b2=document.getElementById('satellite2dBtn');
 const b3=document.getElementById('satellite3dBtn');
 function setMode(mode){
