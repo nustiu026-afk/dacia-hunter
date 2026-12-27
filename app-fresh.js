@@ -198,12 +198,12 @@ async function loadRecords(){
     count.textContent=records.length+' înregistrări încărcate';
     render();
     if(records.length===0){
-      document.getElementById('analysisStatus').textContent='Registrul funcționează, dar este încă gol. Nu afișăm marcaje până la importul unor înregistrări verificate din surse oficiale.';
+      const analysisStatus=document.getElementById('analysisStatus'); if(analysisStatus) analysisStatus.textContent='Registrul funcționează, dar este încă gol.';
     }
   }catch(error){
     loadError=true;
     count.textContent='Registrul nu a putut fi încărcat';
-    document.getElementById('analysisStatus').textContent='Eroare la citirea registrului local. Verifică dacă fișierul data/records.example.json este publicat.';
+    const analysisStatus=document.getElementById('analysisStatus'); if(analysisStatus) analysisStatus.textContent='Eroare la citirea registrului local. Verifică fișierul de date.';
     console.error(error);
   }
 }
@@ -213,7 +213,8 @@ document.getElementById('allBtn').addEventListener('click',()=>{boxes.forEach(bo
 document.getElementById('noneBtn').addEventListener('click',()=>{boxes.forEach(box=>box.checked=false);render();});
 document.getElementById('applyBtn').addEventListener('click',render);
 search.addEventListener('input',render);
-document.getElementById('analyzeBtn').addEventListener('click',()=>{
+const analyzeBtn=document.getElementById('analyzeBtn');
+if(analyzeBtn) analyzeBtn.addEventListener('click',()=>{
   const mapped=markerLayer.getLayers().length;
   document.getElementById('analysisStatus').textContent=loadError
     ?'Analiza oprită: registrul de date nu s-a încărcat.'
