@@ -19,6 +19,14 @@
     <section class="map-panel">
       <div class="section-heading"><div><span class="eyebrow">EXPLORARE</span><h2>Comuna Boșorod, Hunedoara</h2></div><button id="locateBtn" class="button primary gps-button" type="button">◎ Pornește GPS-ul meu</button></div>
       <div class="map-tools"><label class="search-box" for="recordSearch">Caută în înregistrările documentate</label><input id="recordSearch" type="search" placeholder="Nume, localitate, perioadă…" autocomplete="off"><span id="recordCount" class="record-count" aria-live="polite">Se încarcă registrul…</span><p id="gpsStatus" class="gps-status" aria-live="polite">Apasă ◎ pentru poziția GPS, apoi caută patrimoniul istoric din apropiere.</p><button id="nearbyBtn" class="button primary full" disabled>Caută patrimoniu istoric lângă mine</button><p id="nearbyStatus" class="inline-status" aria-live="polite">Căutarea folosește OpenStreetMap și transmite serverului doar o poziție aproximativă. Nu identifică obiecte îngropate.</p></div>
+      <section class="road-history-tools" aria-label="Compararea drumurilor istorice">
+        <div><strong>Drumuri vechi · comparație cu prezentul</strong><p>Deschide harta istorică suprapusă peste o hartă modernă. Poți compara drumurile, potecile, trecerile și legăturile dintre sate.</p></div>
+        <div class="button-row">
+          <a class="button primary" href="https://maps.arcanum.com/ro/synchron/firstsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=142&right-layers=here-aerial" target="_blank" rel="noopener">1769–1773 ↔ azi</a>
+          <a class="button secondary" href="https://maps.arcanum.com/ro/synchron/secondsurvey-transylvania/?bbox=2557000%2C5693000%2C2590000%2C5730000&map-list=1&layers=54&right-layers=here-aerial" target="_blank" rel="noopener">1819–1869 ↔ azi</a>
+        </div>
+        <small>Hărțile se deschid în Mapire/Arcanum, cu vederea orientată aproximativ spre Boșorod și comparație cu imaginea modernă. Traseele istorice trebuie citite ca aproximări, nu ca drumuri măsurate la GPS.</small>
+      </section>
       <div id="recordResults" class="record-results" aria-live="polite"><p class="empty-records">Se încarcă înregistrările documentate…</p></div>
       <div class="map-wrap"><div id="map" aria-label="Hartă interactivă a comunei Boșorod și împrejurimilor"></div><div class="map-note">Poziția ta GPS este afișată doar pe telefonul tău. Marcajele istorice apar numai pentru înregistrări documentate și localizări publice generalizate.</div></div>
       <div class="legend">
@@ -48,14 +56,10 @@
       </section>
 
       <section class="card ai-card scanner-card">
-        <span class="eyebrow">MOTOR DE CERCETARE</span><h2>Scaner de indicii istorice</h2>
-        <p class="muted">Scanare locală a celor 26 de fișe documentate. Compară localități, perioade și tipuri de descoperiri; nu detectează obiecte îngropate și nu calculează probabilități de comori.</p>
-        <label class="search-box" for="treasureQuestion">Ce fel de urme cauți?</label>
-        <input id="treasureQuestion" type="search" placeholder="Ex.: tezaure, monede, locuire dacică, roman…" autocomplete="off">
-        <button class="button primary full" id="runScannerBtn" type="button">⌕ Pornește scanarea documentară</button>
-        <p id="scannerStatus" class="inline-status" aria-live="polite">Pregătit. Scanarea folosește numai registrul local și nu trimite poziția GPS nicăieri.</p>
-        <div id="scannerResults" class="scanner-results" aria-live="polite"><p class="empty-records">Apasă „Pornește scanarea” pentru a vedea indiciile documentare.</p></div>
-        <div class="scanner-legend"><strong>Cum citești rezultatul:</strong> „indiciu direct” înseamnă că registrul numește explicit o descoperire de tip tezaur; „sit documentat” înseamnă așezare, fortificație sau alt sit; „context” înseamnă alte înregistrări relevante. Ordinea este relevanță documentară, nu șansă de a găsi ceva.</div>
+        <span class="eyebrow">CERCETARE CARTOGRAFICĂ</span><h2>Reconstituirea drumurilor vechi</h2>
+        <p class="muted">Scopul este să urmărim pe unde se circula între Boșorod, Chitid, Bobaia, Luncani, Ursici, Cioclovina, Alun, Prihodiște și Târsa și să comparăm traseele vechi cu drumurile de azi.</p>
+        <div class="scanner-legend"><strong>Metodă:</strong> pornim de la harta iozefină (1769–1773), apoi verificăm traseele pe hărțile militare din secolul al XIX-lea și pe harta actuală. Un drum va fi desenat direct în aplicație numai după ce traseul poate fi urmărit pe o sursă cartografică; unde harta este neclară, va apărea ca traseu aproximativ sau ipoteză.</div>
+        <p class="inline-status">Nu inventăm drumuri și nu presupunem că o potecă veche duce la o descoperire. Comparația arată mobilitatea istorică dintre sate, nu locuri de săpături.</p>
         <hr class="scanner-divider">
         <label class="search-box" for="aiQuestion">Întrebare pentru analiza AI</label>
         <textarea id="aiQuestion" rows="2" placeholder="Ex.: Compară dovezile dacice și romane din satele comunei Boșorod."></textarea>
