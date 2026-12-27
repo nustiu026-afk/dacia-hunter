@@ -374,3 +374,35 @@ Această secțiune adaugă trasee care au suport documentar explicit. Ele sunt p
 5. Târsa – Valea Surpării (drumul RAN).
 
 Pentru fiecare, se caută simbolul de drum/potecă și continuitatea lui pe Ridicarea iozefină, a doua/a treia ridicare, planurile cadastrale și Planurile Directoare de Tragere. O geometrie se publică numai după identificarea punctelor de control și trasarea efectivă pe raster; descrierile textuale rămân separat ca dovadă de existență și funcție.
+
+
+## 8. Comparație cartografică și trasee suplimentare din studiul de teren Târsa–Poiana Omului (2013)
+
+Sursa: Eugen S. Teodor, Aurora Pețan, Alexandru Berzovan, „Cercetări periegetice pe Platforma Luncani. I. Târsa și Poiana Omului”, *ESTuar*, nr. 1, aprilie 2013. PDF: https://www.esteo.ro/pdf/Luncani1_Tarsa_text.pdf
+
+### 8.1. Material cartografic folosit de autori
+Autorii precizează metodologia cartografică: suportul cel mai folosit a fost harta DTM din anii 1980, scara 1:25.000; alternativ au folosit Planurile Directoare de Tragere (PDT), scara 1:20.000, din ediții interbelice și primele două decenii postbelice, reproiectate Stereo 70; au verificat pe ortofotoplanuri ANCPI 1:5.000, ediția 2007. Menționează că PDT au densitate mai mare de toponime, dar unele foi vechi sunt greu de citit din cauza suprapunerilor de linii (PDF, p. 2; text extras la https://www.esteo.ro/pdf/Luncani1_Tarsa_text.pdf#page=2).
+
+Această metodologie confirmă că pentru reconstrucția rețelei vechi trebuie comparate cel puțin trei momente: PDT (interbelic/postbelic), DTM 1980 și ortofotoplanurile moderne; hărțile iozefine și ridicările habsburgice sunt utile pentru vechimea mai mare, dar nu pot înlocui planurile detaliate din secolele XIX–XX.
+
+### 8.2. Nodul Poiana Omului – rețea de drumuri de plai
+Autorii descriu explicit Poiana Omului ca o intersecție de drumuri. Dinspre vest ajung drumurile dinspre Ponorici, Piatra Roșie și satul Alun. Spre est pleacă drumul spre Chicera Izvorului, apoi pe spinarea munților peste Culmea Rudelor spre creasta Șureanului. Spre NNE pleacă drumul spre Prihodiște; acolo întâlnește ruta venită dinspre Blidaru peste Târsa, care continuă spre apa Grădiștei, în dreptul Grădiștea Muncelului (PDF, pp. 4–6; https://www.esteo.ro/pdf/Luncani1_Tarsa_text.pdf#page=2).
+
+Legenda figurii 2 este deosebit de relevantă: planul general Poiana Omului are drumurile de plai desenate cu roșu; este vectorizat după DTM, iar o prelungire nordică în pădure este reprezentată cu linie subțire din cauza incertitudinii de citire. Aceasta este o probă publicată că există o rețea cartată în jurul poienii, nu doar o descriere turistică. Figura trebuie digitizată din scanul articolului înainte de a copia geometria în aplicație.
+
+### 8.3. Dealul Plopi – drum de munte
+Autorii identifică un drum de munte care urmează coama Dealului Plopi, între văile Ohaba/Ponor și Ponorici, și îl descriu ca încă practicabil la data cercetării; îl consideră o alternativă de acces spre Poiana Omului (PDF, p. 5). Nu se clasifică drept dispărut, dar trebuie comparat cu hărțile PDT și DTM pentru a vedea dacă aliniamentul este vechi și dacă existau ramificații dispărute.
+
+### 8.4. Târsa – Vârful Secuilor – Blidaru – Piatra Roșie – Poiana Omului
+Autorii descriu accesul pe plaiul Târsa și o intersecție majoră de drumuri în zona castrului de marș: dinspre vest vine drumul principal al plaiului de la Vârful Secuilor; la aproximativ 115 m vest de castru ajunge calea de la Blidaru; din colțul sud-vestic pornește un drumeag spre Piatra Roșie; dinspre est/nord-est se continuă spre Poiana Omului. Pentru legătura Blidaru–Târsa, studiul identifică o axă de comunicație NE–SV peste zona Vârful Pietrosu/Leurdana (PDF, pp. 27–29; https://www.esteo.ro/pdf/Luncani1_Tarsa_text.pdf#page=2).
+
+Figura 16 este descrisă ca plan general între vârfurile Pietrosu și Leurdana, cu cote după DTM și drumul de plai/obiectivele după ortofotoplan; liniile întrerupte sunt trasee vizibile în ortofotoplan, dar negăsite pe teren. Aceste linii întrerupte sunt piste foarte importante pentru verificarea drumurilor abandonate, însă trebuie preluate din figura originală, nu reconstituite prin coordonate aproximative.
+
+### 8.5. Ce înseamnă pentru harta proiectului
+- Nu se mai folosesc ca trasee „istorice” liniile schematice generate doar din coordonate de sate și repere.
+- Se digitizează separat liniile roșii din figura 2 (Poiana Omului) și drumul de plai din figura 16 (Pietrosu–Leurdana/Târsa), după georeferențierea imaginilor publicate.
+- Se confruntă aceste linii cu PDT 1:20.000, DTM 1:25.000 și ortofotoplanul ANCPI, apoi cu harta actuală/satelit.
+- Liniile întrerupte din figura 16 care sunt vizibile pe ortofoto dar nu au fost găsite pe teren se marchează ca „aliniament observat pe ortofoto, neconfirmat la sol”, nu ca drum dispărut cert.
+- Un drum intră în stratul „dispărut confirmat” doar dacă se poate demonstra cartografic prezența lui într-o ediție veche și absența/întreruperea lui în edițiile ulterioare și în rețeaua actuală.
+
+Surse cartografice de descărcare și suprapunere: eHarta (https://geo-spatial.org/initiative/eharta/), PDT GeoTIFF Stereo70 (https://geo-spatial.org/vechi/download/planurile-directoare-de-tragere), CIMEC (https://map.cimec.ro/), colecțiile descrise de Culturalia (https://cimec.ro/culturalia/).
