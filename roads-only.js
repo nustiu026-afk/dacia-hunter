@@ -1,9 +1,58 @@
-// Interfață dedicată exclusiv cercetării drumurilor istorice din comuna Boșorod.
-const map=L.map('map',{scrollWheelZoom:true}).setView([45.59317,23.19693],12);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
-L.circleMarker([45.59317,23.19693],{radius:7,color:'#fff',weight:2,fillColor:'#a56b32',fillOpacity:1})
- .bindPopup('<strong>Poiana Omului</strong><br>Reper documentar pentru vechiul drum de transport al manganului.<br>Nu reprezintă traseul drumului.')
- .addTo(map);
+// Hartă satelitară 2D și relief 3D pentru cercetarea drumurilor istorice din Boșorod.
+import maplibregl from 'https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js';
+
+const center=[23.19693,45.59317];
+const imagery='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const dem='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+const attribution='<a href="https://www.esri.com/" target="_blank" rel="noopener">Imagery Esri, Maxar, Earthstar Geographics</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain data AWS Terrain Tiles</a>';
+
+const map=new maplibregl.Map({
+ container:'map',
+ center,
+ zoom:12,
+ pitch:0,
+ maxPitch:85,
+ attributionControl:true,
+ style:{
+  version:8,
+  sources:{
+   satellite:{type:'raster',tiles:[imagery],tileSize:256, attribution,maxzoom:19},
+   terrain:{type:'raster-dem',tiles:[dem],tileSize:256,encoding:'terrarium',maxzoom:15,attribution:'Elevation data: AWS Terrain Tiles'}
+  },
+  layers:[
+   {id:'satellite',type:'raster',source:'satellite'},
+   {id:'terrain-shade',type:'hillshade',source:'terrain',paint:{'hillshade-exaggeration':0.35,'hillshade-shadow-color':'#354238','hillshade-highlight-color':'#fff4d6'}}
+  ]
+ },
+});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:true,showCompass:true}),'top-right');
+map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
+
+const roadData={type:'FeatureCollection',features:[]};
+map.on('load',()=>{
+ map.addSource('historic-roads',{type:'geojson',data:roadData});
+ map.addLayer({id:'historic-roads-casing',type:'line',source:'historic-roads',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff4d6','line-width':7,'line-opacity':0.95}});
+ map.addLayer({id:'historic-roads-line',type:'line',source:'historic-roads',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#b74324','line-width':4,'line-dasharray':[2,1.3]}});
+ map.addSource('reference-point',{type:'geojson',data:{type:'Feature',geometry:{type:'Point',coordinates:center},properties:{name:'Poiana Omului',note:'Reper documentar; nu reprezintă traseul drumului.'}}});
+ map.addLayer({id:'reference-point',type:'circle',source:'reference-point',paint:{'circle-radius':7,'circle-color':'#d18b36','circle-stroke-color':'#fff','circle-stroke-width':2}});
+ map.addLayer({id:'reference-point-label',type:'symbol',source:'reference-point',layout:{'text-field':'Poiana Omului','text-offset':[0,1.35],'text-size':12,'text-font':['Open Sans Bold','Arial Unicode MS Bold']},paint:{'text-color':'#fff','text-halo-color':'#25352d','text-halo-width':2}});
+ map.on('click','reference-point',()=>new maplibregl.Popup().setLngLat(center).setHTML('<strong>Poiana Omului</strong><br>Reper documentar pentru vechiul drum de transport al manganului. Nu reprezintă geometria drumului.').addTo(map));
+});
+
+const b2=document.getElementById('satellite2dBtn');
+const b3=document.getElementById('satellite3dBtn');
+function setMode(mode){
+ const three=mode==='3d';
+ map.setTerrain(three?{source:'terrain',exaggeration:1.35}:null);
+ map.easeTo({pitch:three?67:0,bearing:three?-18:0,duration:900});
+ b2.className=three?'button secondary':'button primary';
+ b3.className=three?'button primary':'button secondary';
+ b2.setAttribute('aria-pressed',String(!three));
+ b3.setAttribute('aria-pressed',String(three));
+}
+b2.addEventListener('click',()=>setMode('2d'));
+b3.addEventListener('click',()=>setMode('3d'));
+
 const output=document.getElementById('roadAiOutput');
 const status=document.getElementById('roadLabStatus');
 const copy=document.getElementById('copyRoadAiBtn');
