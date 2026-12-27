@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15352d">
 <title>Drumuri dispărute · Boșorod</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="style.css?v=brand-header-restored-20261227">
 </head>
 <body class="roads-only">
@@ -61,6 +61,28 @@
 </section>
 <footer>DRUMURI DISPĂRUTE · comuna Boșorod, Hunedoara · Cercetare documentară, fără trasee inventate.</footer>
 </main>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="roads-only.js?v=show-roads-20261227"></script>
+<script>
+(function(){
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js',
+  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'
+ ];
+ function load(i){
+  if(i>=sources.length){
+   const el=document.getElementById('map');
+   if(el)el.innerHTML='<div style="padding:18px;color:#7a2b20;font:14px system-ui">Harta nu s-a putut încărca: biblioteca cartografică nu este accesibilă. Reîncarcă pagina sau încearcă altă conexiune.</div>';
+   return;
+  }
+  const s=document.createElement('script');s.src=sources[i];
+  s.onload=function(){
+   if(window.maplibregl){
+    const app=document.createElement('script');app.src='roads-only.js?v=roads-cdn-fallback-20261227';app.onerror=function(){const el=document.getElementById('map');if(el)el.textContent='Eroare la încărcarea modulului hărții.';};document.body.appendChild(app);
+   }else load(i+1);
+  };
+  s.onerror=function(){load(i+1);};
+  document.head.appendChild(s);
+ }
+ load(0);
+})();
+</script>
 </body></html>
