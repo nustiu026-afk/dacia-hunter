@@ -28,6 +28,30 @@ const map=new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:true,showCompass:true}),'top-right');
 map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
 
+let gpsMarker=null;
+let gpsAccuracy=null;
+const locateBtn=document.getElementById('locateBtn');
+const gpsStatus=document.getElementById('gpsStatus');
+locateBtn.addEventListener('click',()=>{
+ if(!window.isSecureContext){gpsStatus.textContent='GPS-ul necesită conexiune HTTPS.';return;}
+ if(!navigator.geolocation){gpsStatus.textContent='Browserul nu oferă localizare GPS.';return;}
+ gpsStatus.textContent='Se caută poziția telefonului… Acceptă permisiunea de localizare.';
+ navigator.geolocation.getCurrentPosition(position=>{
+  const c=position.coords;
+  const here=[c.longitude,c.latitude];
+  if(gpsMarker)gpsMarker.remove();
+  if(gpsAccuracy)gpsAccuracy.remove();
+  gpsMarker=new maplibregl.Marker({color:'#2478d4'}).setLngLat(here).setPopup(new maplibregl.Popup().setHTML('Poziția telefonului tău · precizie ±'+Math.round(c.accuracy)+' m')).addTo(map);
+  gpsAccuracy=new maplibregl.Marker({color:'#2478d4',scale:.55}).setLngLat(here).addTo(map);
+  map.flyTo({center:here,zoom:Math.max(14,map.getZoom()),essential:true});
+  gpsMarker.togglePopup();
+  gpsStatus.textContent='GPS activ · precizie estimată ±'+Math.round(c.accuracy)+' m.';
+ },error=>{
+  const messages={1:'Permisiunea GPS a fost refuzată. Activează locația pentru acest site în Chrome.',2:'Telefonul nu a putut determina poziția. Activează Locația și încearcă din nou.',3:'Căutarea GPS a expirat. Încearcă din nou într-un loc deschis.'};
+  gpsStatus.textContent=messages[error.code]||'Nu am putut obține poziția GPS.';
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+});
+
 const settlements=[
  {name:'Boșorod',lat:45.6837,lon:23.0910},
  {name:'Chitid',lat:45.70534,lon:23.06693},
