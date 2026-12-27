@@ -96,3 +96,9 @@
 .roads-only .gps-button{white-space:nowrap}
 .roads-only .gps-status{font-size:11px;line-height:1.4;color:#245b82;background:#edf5fc;border:1px solid #d5e7f5;border-radius:9px;padding:8px 10px;margin:0;flex:1;min-width:180px}
 @media(max-width:600px){.roads-only #map{height:340px;min-height:300px;max-height:360px}.roads-only .road-map-section{padding:11px}.roads-only .gps-row{display:grid;grid-template-columns:1fr}.roads-only .gps-button{width:100%}}
+
+/* Antetul DACIA HUNTER – reafirmat vizual, fără schimbarea structurii paginii */
+body.roads-only > .topbar{height:60px;min-height:60px;background:#15352d;color:#fff;display:flex;align-items:center;gap:13px;padding:0 15px;box-shadow:0 3px 14px #10271f22}
+body.roads-only > .topbar .brand-mark{flex:0 0 36px;width:36px;height:36px;border:1px solid #86b69e;border-radius:13px;display:grid;place-items:center;font-size:24px;line-height:1;color:#c8e7d2}
+body.roads-only > .topbar h1{font-size:16px;letter-spacing:1.6px;margin:0;font-weight:800;color:#fff}
+body.roads-only > .topbar p{font-size:10px;color:#c8e7d2;margin:3px 0 0}
