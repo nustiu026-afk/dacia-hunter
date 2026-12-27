@@ -91,6 +91,31 @@
   if(copy)copy.disabled=false;if(labStatus)labStatus.textContent='Instrucțiunile sunt pregătite pentru copiere în ChatGPT.';
  });
  if(copy&&output)copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.value);if(labStatus)labStatus.textContent='Instrucțiunile au fost copiate.';}catch(e){output.focus();output.select();if(labStatus)labStatus.textContent='Selectează textul și copiază manual.';}});
+
+ // Trasee candidate documentate: linii orientative, nu trasări cadastrale.
+ // Geometria urmează coridoarele descrise în sursele publice; segmentele
+ // fără puncte intermediare verificabile sunt marcate schematic și cu încredere redusă.
+ const routeFeatures=[
+  {type:'Feature',properties:{name:'Luncani – Valea Alunului – Prihodiște',status:'Drum forestier actual pe coridorul documentat; nu este declarat dispărut.',confidence:'medie pentru coridor; redusă pentru aliniamentul istoric',source:'Munții Noștri, traseul 22MN06',url:'https://www.muntii-nostri.ro/trail/luncani-valea-alunului-prihodiste/',kind:'documented'},geometry:{type:'LineString',coordinates:[[23.12099,45.62005],[23.132,45.616],[23.145,45.612],[23.15970,45.60855],[23.174,45.614],[23.190,45.618],[23.20702,45.61959]]}},
+  {type:'Feature',properties:{name:'Prihodiște – Dâlma Frasinului – Poiana Omului',status:'Coridor de culme descris; traseul actual urmează parțial drumuri forestiere.',confidence:'medie pentru succesiunea reperelor; redusă pentru linia exactă',source:'Munții Noștri, traseele 22MN05 și Costești–Porumbelu Mare',url:'https://www.muntii-nostri.ro/trail/gradistea-de-munte-cetatea-piatra-rosie-intersecti/',kind:'documented'},geometry:{type:'LineString',coordinates:[[23.20702,45.61959],[23.205,45.615],[23.202,45.610],[23.199,45.605],[23.19693,45.59317]]}},
+  {type:'Feature',properties:{name:'Poiana Omului – Alun',status:'Potecă/drumeag prin pășune și pădure descris; nu este demonstrat că este integral dispărut.',confidence:'medie pentru coridor; redusă pentru geometrie',source:'Munții Noștri, traseul 22MN05',url:'https://www.muntii-nostri.ro/trail/gradistea-de-munte-cetatea-piatra-rosie-intersecti/',kind:'documented'},geometry:{type:'LineString',coordinates:[[23.19693,45.59317],[23.190,45.596],[23.181,45.600],[23.171,45.604],[23.15970,45.60855]]}},
+  {type:'Feature',properties:{name:'Valea Alunului – Poiana Omului (drum vechi de transport)',status:'Drum vechi relatat de Lucia Apolzan; porțiunea păstrată/dispărută nu este încă delimitată. Linia este doar coridor orientativ.',confidence:'ridicată pentru existența drumului; redusă pentru geometria liniei',source:'Lucia Apolzan, Sargetia XV (1981), p. 476',url:'https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42',kind:'historical'}}
+ ];
+ // Ultimul coridor are aceeași vale ca drumul forestier modern; nu îl desenăm
+ // ca traseu exact până când foaia istorică nu permite digitizarea.
+ routeFeatures[3].geometry={type:'LineString',coordinates:[[23.15970,45.60855],[23.166,45.605],[23.174,45.601],[23.183,45.597],[23.19693,45.59317]]};
+ map.on('load',()=>{
+  map.addSource('documented-road-corridors',{type:'geojson',data:{type:'FeatureCollection',features:routeFeatures}});
+  map.addLayer({id:'documented-road-lines',type:'line',source:'documented-road-corridors',paint:{'line-color':['match',['get','kind'],'historical','#e34b35','#d6a52e'],'line-width':4,'line-opacity':0.9,'line-dasharray':[2,1.4]}});
+  map.addLayer({id:'documented-road-casing',type:'line',source:'documented-road-corridors',paint:{'line-color':'#17231e','line-width':6,'line-opacity':0.45,'line-dasharray':[2,1.4]},layout:{'line-join':'round','line-cap':'round'}},'documented-road-lines');
+  map.on('click','documented-road-lines',e=>{
+   const f=e.features&&e.features[0];if(!f)return;const p=f.properties;
+   new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<strong>'+p.name+'</strong><br>'+p.status+'<br><em>Încredere: '+p.confidence+'</em><br><a href="'+p.url+'" target="_blank" rel="noopener">Sursa documentară ↗</a>').addTo(map);
+  });
+  map.on('mouseenter','documented-road-lines',()=>map.getCanvas().style.cursor='pointer');
+  map.on('mouseleave','documented-road-lines',()=>map.getCanvas().style.cursor='');
+ });
+
  map.on('load',()=>{map.resize();});
  window.addEventListener('resize',()=>map.resize());
  setTimeout(()=>map.resize(),350);
