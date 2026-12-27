@@ -221,3 +221,34 @@ Pentru o cercetare completă, solicitarea trebuie să ceară:
 
 ### Rezumat metodologic
 Cercetarea online a identificat surse cartografice militare din secolul XVIII, forme istorice de nume, schimbări administrative și cote concrete de registre de stare civilă. Nu a identificat încă planurile cadastrale de parcelă pentru cele nouă sate. Pasul corect este consultarea inventarelor SJAN Hunedoara și OCPI Hunedoara, apoi fotografierea/scanarea planurilor cu respectarea regulilor instituției. Orice hartă obținută va fi descrisă cu proveniență, cotă, an, scară și nivel de certitudine.
+
+
+## 10. Cercetare dedicată drumurilor istorice și traseelor dispărute (verificare 27.12.2026)
+
+### A. „Drumul cărbunelui” – Gura Tisii / Valea Alunului – Poiana Omului
+**Dovadă documentară directă:** Lucia Apolzan, „Aspecte etnografice de pe Platforma Luncanilor”, *Sargetia* XV (1981), p. 476 (numerotarea tipărită). Autoarea descrie un drum vechi care urca pe Valea Alunului (Valea Stângului) direct la Poiana Omului. Din amintirile bătrânilor, pe aici se transporta cu care trase de boi manganul produs la Poiana Omului, cu destinația Hunedoara; autoarea estimează vechimea transportului la 80–100 de ani înainte de cercetarea sa. Precizează și că pe această arteră fusese trasat un drum forestier nou, folosit pentru transportul lemnului.
+- PDF: https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf
+- Pagina PDF relevantă: https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42
+- Textul apare la pagina tipărită 476; în PDF se află în jurul paginii 42.
+- Reper de capăt: Poiana Omului este identificată în RAN ca locul sitului 88500.08, Luncani–Poiana Omului; fișa îl plasează pe treapta superioară a Platformei Luncanilor, deasupra Dealului Alunului, la S-SV de acesta și la N de înălțimea Rotunda: https://ran.cimec.ro/sel.asp?descript=luncani-bosorod-hunedoara-asezarea-de-epoca-dacica-de-la-luncani-poiana-omului-cod-sit-ran-88500.08&lang=EN
+- Reper cartografic orientativ pentru poiană (OSM/Mapcarta): 45.59317 N, 23.19693 E; https://mapcarta.com/W1343519203
+- **Interpretare:** traseul istoric este documentat ca drum de transport, dar articolul spune că pe aceeași arteră a fost trasat ulterior un drum forestier. Nu poate fi etichetat integral „dispărut” până nu se compară aliniamentul vechi cu drumul forestier și drumurile actuale. Pe harta publică trebuie marcat momentan ca *aliniament istoric documentat – suprapunere modernă neclarificată*, nu ca drum pierdut confirmat.
+
+### B. Vechiul drum de plai Blidaru – Prihodiște – Poiana Omului
+Un articol de sinteză despre potecile istorice din Munții Orăștiei plasează satul Prihodiște la intersecția vechiului drum de plai dintre Cetatea Blidaru și Poiana Omului cu traseul care urcă din Valea Alunului spre Valea Orăștiei.
+- Sursă: https://muntii-nostri.ro/article/drumetie-pe-potecile-istoriei-muntii-orastiei/
+- **Interpretare:** dovadă secundară pentru existența unui culoar vechi de circulație peste Prihodiște. Nu oferă coordonate intermediare și nu datează drumul ca dacic sau roman. Nu se trasează încă geometrie exactă.
+
+### C. Legături rutiere documentate în 1998–1999
+- *Cuvântul liber*, 25–26 iulie 1998, p. 1: consemnează refacerea cu balast a drumurilor Alun–Prihodiște–Târsa și Luncani–Cioclovina după inundații; tot atunci era în discuție deschiderea unui drum pietruit spre Ursici. PDF: https://www.bibliotecadeva.ro/periodice/cuvintulliber/1998/07/Cuvintul_Liber_1998_2187.pdf#page=1
+- *Cuvântul liber*, 6 aprilie 1999, p. 4: relatează că la Ursici și Prihodiște se ajungea doar pe poteci, iar la Cioclovina accesul turistic era pe jos. PDF: https://www.bibliotecadeva.ro/periodice/cuvintulliber/1999/04/Cuvintul_Liber_1999_2364.pdf#page=4
+- **Interpretare:** aceste surse surprind starea și accesibilitatea la sfârșitul secolului XX; nu sunt dovezi că drumurile Alun–Prihodiște–Târsa ori Luncani–Cioclovina au dispărut. Pentru Ursici există o schimbare documentată între propunerea unui drum pietruit în 1998 și descrierea accesului pe poteci în 1999; traseul exact al potecii nu este publicat în articole.
+
+### D. Drumul roman Târsa – Valea Surpării
+Registrul Arheologic Național include înregistrarea 88537.07 „Drumul de epocă romană de la Târsa – Valea Surpării”, categoria drum/comunicație, cronologie romană. Fișa publică nu furnizează o geometrie de traseu ori puncte de capăt suficiente pentru digitizare.
+- Fișă RAN: https://ran.cimec.ro/sel.asp?descript=tarsa-bosorod-hunedoara-drumul-de-epoca-romana-de-la-tarsa-valea-surparii-cod-sit-ran-88537.07&lang=EN
+- **Interpretare:** existența drumului este atestată în registru; traseul nu poate fi desenat exact din datele publice ale fișei.
+
+### E. Starea georeferențierii și reguli pentru stratul GIS
+La această verificare nu au fost descărcate și georeferențiate efectiv foile cartografice istorice pentru coridoarele de mai sus. Prin urmare, nu există încă o linie GIS verificată pentru niciun drum dispărut. Pentru a crea o geometrie publicabilă trebuie: (1) identificată foaia și ediția exactă; (2) georeferențiată pe puncte de control stabile; (3) digitizată linia drumului vechi; (4) comparată cu ortofotoplan și rețeaua rutieră actuală; (5) consemnate abaterile și incertitudinea.
+Serviciile OGC eHarta au un endpoint actualizat la 22 ianuarie 2026: https://services.geo-spatial.org/geoserver (nu vechiul endpoint geo-spatial.org/geoserver). Catalog și descriere: https://geo-spatial.org/initiative/eharta/
