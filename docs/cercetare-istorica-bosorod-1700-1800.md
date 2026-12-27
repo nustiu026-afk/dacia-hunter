@@ -325,3 +325,52 @@ Referință eHarta: https://geo-spatial.org/initiative/eharta/ și https://geo-s
 
 ### Regulă de publicare
 Până la digitizarea efectivă a unei linii pe cel puțin o foaie istorică și compararea ei cu o ediție ulterioară și cu rețeaua actuală, segmentul rămâne „coridor ipotetic” și nu intră în stratul „drum dispărut confirmat”.
+
+
+## 7. Drumuri istorice identificate din descrieri de teren și surse publicate (27 decembrie 2026)
+
+Această secțiune adaugă trasee care au suport documentar explicit. Ele sunt piste cartografice de digitizat; nu înseamnă că geometria lor a fost deja extrasă din scanurile militare.
+
+### 7.1. „Drumul urieșilor” – platoul Târsa – culmea Pietroasa – Blidaru – Costești
+- Lucia Apolzan, „Aspecte etnografice de pe Platforma Luncanilor”, *Sargetia* XV (1981), p. 469 în numerotarea revistei (PDF, liniile 2095–2105), descrie o cale arhaică numită tradițional **„Drumul urieșilor”**: trecea de pe platoul Târsa pe culmea Pietroasa, pe lângă cetățile dacice de la Blidaru și Costești.
+- Autoarea notează toponimul **„Vămile”** pe traseu și interpretează prudent locul ca posibil punct de control pentru oamenii care coborau la târguri cu vite și produse animale.
+- Textul afirmă că drumul și-a pierdut utilitatea după introducerea autobuzului ca legătură directă a Luncanilor cu Călanul. Acesta este un indiciu puternic de abandon funcțional al vechii legături comerciale, nu dovada că întreaga potecă a dispărut fizic.
+- Sursă verificată: https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=40 (pasajul se află la p. 469 tipărită; numerotarea PDF poate diferi).
+
+### 7.2. „Drumul cărbunelui” – Gura Tisii – Valea Alunului/Valea Stângului – Poiana Omului
+- În aceeași lucrare, p. 476 tipărită (PDF, pagina 42), Apolzan localizează Gura Tisii în zona morilor din Alunu și spune explicit că de aici porneau poteci spre Târsa și spre grupurile de case din Alunu.
+- Descrie un drum vechi în amonte pe Valea Alunului (numită și Valea Stângului), care ducea direct la Poiana Omului; îl numește posibil **„Drumul cărbunelui”**.
+- Tradiția locală consemnată de autoare spune că pe acest drum se transporta cu care trase de boi manganul produs la Poiana Omului, cu destinația Hunedoara; estimează vechimea transportului la circa 80–100 de ani înaintea cercetării sale.
+- Autoarea precizează esențial că pe aceeași arteră a fost trasat ulterior un drum forestier pentru transportul lemnului. Prin urmare, vechiul traseu este documentat, dar nu trebuie cartografiat integral ca dispărut; trebuie căutate vechile variante/ramificații și segmentele înlocuite.
+- Sursă verificată: https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42 (p. 476 tipărită; linii OCR 2392–2405).
+
+### 7.3. Nodul Prihodiște – Blidaru – Poiana Omului – Valea Alunului
+- Articolul Munții Noștri „Drumeție pe potecile istoriei – Munții Orăștiei” identifică Prihodiște la intersecția vechiului drum de plai dintre Cetatea Blidaru și Poiana Omului cu traseul care urcă din Valea Alunului spre Valea Orăștiei.
+- Articolul „Călător prin Țara Luncanilor” descrie Poiana Omului ca nod de comunicație la intersecția drumului principal de culme de la sud de Sarmizegetusa cu drumul venit de la Blidaru prin Târsa; confirmă și poteca marcată Grădiștea de Munte – Prihodiște – Poiana Omului – șaua estică Piatra Roșie.
+- Aceste surse confirmă relațiile dintre noduri și succesiunea reperelor, dar nu oferă coordonate pentru fiecare cotitură. Nu se transformă direct în geometrie de precizie.
+- Surse: https://old-mn.muntii-nostri.ro/ro/povestiri/drumetie-pe-potecile-istoriei-muntii-orastiei și https://www.muntii-nostri.ro/article/calator-prin-tara-luncanilor/
+
+### 7.4. Rețeaua de poteci dintre Cioclovina și Urșici – Gura Piii
+- Apolzan consemnează că moara de pe Valea Mare din Cioclovina deservea și satul Urșici; la intersecția potecilor dintre cele două sate apare toponimul **„Gura Piii”**, asociat unei pive, iar urmele derivației de apă erau încă vizibile la data cercetării.
+- Acesta este un nod istoric de poteci și activitate economică între Cioclovina și Urșici. Este o pistă pentru căutarea drumurilor secundare pe hărțile topografice; nu există încă o linie de traseu reconstituită.
+- Sursă: același PDF, p. 477 tipărită, https://biblioteca-digitala.ro/reviste/sargetia/15-Sargetia-Acta-Musei-Devensis-XV-1981_448.pdf#page=42
+
+### 7.5. Accesul istoric spre Urșici
+- Un articol din *Cuvântul liber*, 12 septembrie 2006, spune că în jurul anului 2001 nu exista drum auto spre Urșici, iar accesul se făcea pe poteci prin pădure sau pe văi.
+- O relatare de teren publicată în 2012 descrie o potecă din Urșici spre Valea Luncanilor: cobora prin pădure, trecea pe lângă stâlpii de electricitate și ajungea la o gospodărie de unde continua un drum de car spre vale. Relatarea este utilă ca indiciu de teren, dar este o sursă personală, nu ridicare topografică.
+- Aceste informații arată că accesul s-a făcut printr-o rețea de poteci și drumuri de car, dar nu permit încă georeferențierea exactă a traseului.
+- Surse: https://www.bibliotecadeva.ro/periodice/cuvintulliber/2006/09/Cuvintul_Liber_2006_4377.pdf#page=6 și https://ocoflo.blogspot.com/2012/09/ursici.html
+
+### 7.6. Târsa – Valea Surpării
+- Repertoriul Arheologic Național înregistrează „Drumul de epocă romană de la Târsa – Valea Surpării”, cod RAN 88537.07, tip drum, cronologie epoca romană, cu bibliografie Sabin Adrian Luca, *Repertoriul arheologic al județului Hunedoara*, 2008, p. 168.
+- Fișa publică nu precizează geometria, capetele sau lungimea drumului. Se păstrează ca obiectiv de identificare pe planurile istorice și în repertoriu; nu se desenează o linie inventată.
+- Sursă: https://ran.cimec.ro/sel.asp?descript=tarsa-bosorod-hunedoara-drumul-de-epoca-romana-de-la-tarsa-valea-surparii-cod-sit-ran-88537.07&lang=EN
+
+### Prioritate de digitizare pe hărți
+1. Platoul Târsa – culmea Pietroasa – zona „Vămile” – Blidaru (Drumul urieșilor).
+2. Gura Tisii – Valea Alunului/Stângului – Poiana Omului (Drumul cărbunelui).
+3. Prihodiște – Dâlma Frasinului – Poiana Omului și continuarea spre Blidaru/Târsa.
+4. Cioclovina – Gura Piii – Urșici și ramificațiile spre Valea Mare.
+5. Târsa – Valea Surpării (drumul RAN).
+
+Pentru fiecare, se caută simbolul de drum/potecă și continuitatea lui pe Ridicarea iozefină, a doua/a treia ridicare, planurile cadastrale și Planurile Directoare de Tragere. O geometrie se publică numai după identificarea punctelor de control și trasarea efectivă pe raster; descrierile textuale rămân separat ca dovadă de existență și funcție.
