@@ -29,7 +29,6 @@ map.addControl(new maplibregl.NavigationControl({visualizePitch:true,showZoom:tr
 map.addControl(new maplibregl.ScaleControl({maxWidth:120,unit:'metric'}),'bottom-left');
 
 let gpsMarker=null;
-let gpsAccuracy=null;
 const locateBtn=document.getElementById('locateBtn');
 const gpsStatus=document.getElementById('gpsStatus');
 locateBtn.addEventListener('click',()=>{
@@ -40,9 +39,7 @@ locateBtn.addEventListener('click',()=>{
   const c=position.coords;
   const here=[c.longitude,c.latitude];
   if(gpsMarker)gpsMarker.remove();
-  if(gpsAccuracy)gpsAccuracy.remove();
   gpsMarker=new maplibregl.Marker({color:'#2478d4'}).setLngLat(here).setPopup(new maplibregl.Popup().setHTML('Poziția telefonului tău · precizie ±'+Math.round(c.accuracy)+' m')).addTo(map);
-  gpsAccuracy=new maplibregl.Marker({color:'#2478d4',scale:.55}).setLngLat(here).addTo(map);
   map.flyTo({center:here,zoom:Math.max(14,map.getZoom()),essential:true});
   gpsMarker.togglePopup();
   gpsStatus.textContent='GPS activ · precizie estimată ±'+Math.round(c.accuracy)+' m.';
