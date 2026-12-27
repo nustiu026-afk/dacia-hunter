@@ -56,3 +56,20 @@
 .road-lab textarea{display:block;width:100%;margin:6px 0 8px;padding:10px;border:1px solid var(--line);border-radius:9px;font:11px/1.5 ui-monospace,monospace;background:#fff;color:var(--ink);resize:vertical}
 .road-lab-note{padding:9px;background:#fff;border-radius:8px;margin-top:9px}
 @media(max-width:600px){.road-map-links{grid-template-columns:1fr 1fr}.road-lab{padding:10px}.road-lab-actions{display:grid;grid-template-columns:1fr}.road-lab-actions .button{width:100%}}
+
+/* Site restrans exclusiv la drumurile istorice din Boșorod */
+.roads-only .roads-main{max-width:1100px;margin:18px auto;padding:0 16px}
+.roads-only .road-intro,.roads-only .road-evidence,.roads-only .road-map-section,.roads-only .road-ai{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.roads-only .road-intro h2,.roads-only .road-evidence h2,.roads-only .road-map-section h2,.roads-only .road-ai h2{font-size:21px;margin:5px 0 8px;color:var(--forest)}
+.roads-only .road-intro p,.roads-only .road-ai p,.roads-only .road-map-section p{font-size:13px;line-height:1.6;color:var(--muted)}
+.roads-only .road-lab-standalone{margin:14px 0}
+.roads-only .road-evidence-card{padding:13px 0;border-bottom:1px solid var(--line)}
+.roads-only .road-evidence-card:last-child{border-bottom:0}
+.roads-only .road-evidence-card h3{font-size:15px;margin:0 0 6px;color:var(--forest)}
+.roads-only .road-evidence-card p{font-size:12px;line-height:1.55;color:#526158;margin:5px 0}
+.roads-only .road-evidence-card a{font-size:12px;color:#236b4c;font-weight:800;text-decoration:none}
+.roads-only #map{height:480px;border-radius:12px}
+.roads-only .road-map-caption{font-size:10px!important}
+.roads-only .road-ai textarea{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;font:11px/1.5 ui-monospace,monospace}
+.roads-only footer{text-align:center;padding:18px 0 28px}
+@media(max-width:600px){.roads-only .roads-main{padding:0 8px;margin:8px auto}.roads-only .road-intro,.roads-only .road-evidence,.roads-only .road-map-section,.roads-only .road-ai{padding:13px}.roads-only #map{height:380px}.roads-only .road-intro h2,.roads-only .road-evidence h2,.roads-only .road-map-section h2,.roads-only .road-ai h2{font-size:18px}}
