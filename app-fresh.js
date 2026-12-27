@@ -219,4 +219,56 @@ document.getElementById('analyzeBtn').addEventListener('click',()=>{
     ?'Analiza oprită: registrul de date nu s-a încărcat.'
     :'Verificare locală încheiată: '+records.length+' înregistrări în registru și '+mapped+' localizări publice afișate. Motorul AI și scanarea automată a surselor nu sunt conectate.';
 });
+
+const aiQuestion=document.getElementById('aiQuestion');
+const aiPromptOutput=document.getElementById('aiPromptOutput');
+const aiPackStatus=document.getElementById('aiPackStatus');
+const copyAiBtn=document.getElementById('copyAiBtn');
+const openAiBtn=document.getElementById('openAiBtn');
+function prepareAiDossier(){
+  const question=(aiQuestion.value||'').trim();
+  if(!question){aiPackStatus.textContent='Scrie mai întâi întrebarea sau tema cercetării.';return;}
+  if(!records.length){aiPackStatus.textContent='Registrul nu este încărcat. Reîncarcă pagina și încearcă din nou.';return;}
+  const words=question.toLocaleLowerCase('ro').match(/[\p{L}\p{N}]{3,}/gu)||[];
+  const stop=new Set(['care','este','sunt','pentru','despre','toate','toată','comuna','satul','satele','din','care','avem','dovezi','vreau','caută','cauta','analizează','analizeaza','fă','fa','mai','mult','istoric','istorică','istorice']);
+  const terms=[...new Set(words.filter(w=>!stop.has(w)))];
+  const ranked=records.map(record=>{
+    const hay=searchableText(record);
+    const score=terms.reduce((n,term)=>n+(hay.includes(term)?1:0),0);
+    return {record,score};
+  }).sort((x,y)=>y.score-x.score);
+  const matches=ranked.filter(x=>x.score>0);
+  const chosen=(matches.length?matches:ranked).slice(0,12).map(x=>x.record);
+  const evidence=chosen.map((r,index)=>{
+    const src=r.source||{};
+    return (index+1)+'. '+(r.title||'Fără titlu')+
+      '\n   Localitate: '+(r.location?.display_name||'nespecificată')+
+      '\n   Perioadă: '+((r.period||[]).join(', ')||'nespecificată')+
+      '\n   Categorii: '+((r.categories||[]).join(', ')||'nespecificate')+
+      '\n   Rezumat în registru: '+(r.description||'fără descriere')+
+      '\n   Cod sursă: '+(src.record_id||'necunoscut')+
+      '\n   URL: '+(src.url||'https://ran.cimec.ro/');
+  }).join('\n\n');
+  const prompt='Ești un asistent de cercetare istorică și arheologică. Analizează prudent documentele despre comuna Boșorod, județul Hunedoara.\n\nÎNTREBAREA UTILIZATORULUI:\n'+question+
+    '\n\nDOSAR DOCUMENTAR LOCAL (date extrase din registrul DACIA HUNTER):\n'+evidence+
+    '\n\nREGULI OBLIGATORII:\n- Separă faptele confirmate de ipoteze și întrebările încă deschise.\n- Nu inventa artefacte, date, situri, bibliografie sau coordonate.\n- Pentru fiecare afirmație importantă indică numărul fișei și linkul sursei.\n- Semnalează când descrierea din registru nu este suficientă și cere verificarea fișei originale/raportului.\n- Nu deduce probabilități de comori și nu recomanda săpături, detectare în situri protejate sau acces neautorizat.\n- Nu reproduce coordonate precise ori detalii care pot vulnerabiliza situri arheologice.\n- Dacă sursele se contrazic, prezintă contradicția în loc să alegi arbitrar o variantă.\n\nSTRUCTURA RĂSPUNSULUI:\n1. Rezumat; 2. Dovezi pe sate; 3. Cronologie; 4. Ce este confirmat; 5. Ce rămâne ipoteză; 6. Surse și pași de verificare.\n\nNotă: registrul DACIA HUNTER este un inventar de lucru, nu o bază exhaustivă. Localizările sunt generalizate la nivel de sat.';
+  aiPromptOutput.value=prompt;
+  copyAiBtn.disabled=false;
+  openAiBtn.setAttribute('aria-disabled','false');
+  openAiBtn.style.pointerEvents='auto';
+  aiPackStatus.textContent='Dosar pregătit: '+chosen.length+' fișe incluse din '+records.length+'. '+(matches.length?'Fișele au fost selectate după potrivirea cu întrebarea.':'Nu s-au găsit termeni potriviți; am inclus primele fișe din registru.')+' Copiază textul și lipește-l în ChatGPT.';
+}
+document.getElementById('prepareAiBtn').addEventListener('click',prepareAiDossier);
+copyAiBtn.addEventListener('click',async()=>{
+  if(!aiPromptOutput.value)return;
+  try{
+    await navigator.clipboard.writeText(aiPromptOutput.value);
+    aiPackStatus.textContent='Dosarul a fost copiat. Deschide ChatGPT și lipește-l într-o conversație.';
+  }catch(error){
+    aiPromptOutput.focus();aiPromptOutput.select();
+    const ok=document.execCommand('copy');
+    aiPackStatus.textContent=ok?'Dosarul a fost copiat.':'Nu am putut copia automat. Selectează textul și copiază-l manual.';
+  }
+});
+
 loadRecords();
