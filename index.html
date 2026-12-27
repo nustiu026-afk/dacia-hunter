@@ -48,11 +48,19 @@
       </section>
 
       <section class="card ai-card">
-        <span class="eyebrow">MOTOR DE CERCETARE</span><h2>Asistent AI</h2>
-        <div class="ai-row"><div class="ai-icon">✧</div><div><strong>Analiză automată</strong><p class="muted">Pregătit pentru conectarea surselor</p></div><span class="pill">NECONECTAT</span></div>
-        <div class="task-list"><div>◷ <span>Scanare publicații și arhive publice</span></div><div>⌁ <span>Comparare hărți istorice și actuale</span></div><div>↗ <span>Reconstituire trasee istorice</span></div><div>▥ <span>Verificare surse și scoruri</span></div></div>
-        <button class="button primary full" id="analyzeBtn">Verifică starea analizei</button>
-        <p id="analysisStatus" class="inline-status" aria-live="polite">Verificarea registrului local este disponibilă. Analiza AI autonomă nu este încă conectată.</p>
+        <span class="eyebrow">ASISTENT DE CERCETARE</span><h2>Pregătește o analiză cu AI</h2>
+        <p class="muted">Asistentul pregătește un dosar din registrul local și instrucțiuni pentru ChatGPT. Nu trimite automat date și nu folosește o cheie API.</p>
+        <label class="search-box" for="aiQuestion">Ce vrei să cercetăm?</label>
+        <textarea id="aiQuestion" rows="3" placeholder="Ex.: Ce dovezi avem despre locuirea dacică și romană în toate satele comunei Boșorod?"></textarea>
+        <button class="button primary full" id="prepareAiBtn" type="button">Pregătește dosarul pentru AI</button>
+        <p id="aiPackStatus" class="inline-status" aria-live="polite">Dosarul va include fișe potrivite, coduri RAN și linkuri către surse.</p>
+        <label class="search-box" for="aiPromptOutput">Prompt și documentare pregătite</label>
+        <textarea id="aiPromptOutput" rows="9" readonly placeholder="Aici va apărea dosarul pentru analiză…"></textarea>
+        <div class="button-row">
+          <button class="button secondary" id="copyAiBtn" type="button" disabled>Copiază dosarul</button>
+          <a class="button secondary" id="openAiBtn" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-disabled="true">Deschide ChatGPT ↗</a>
+        </div>
+        <p class="source-footnote">Limită importantă: site-ul este static pe GitHub Pages. AI-ul generativ nu rulează în fundal; analiza începe numai după ce copiezi dosarul în ChatGPT. Nu introduce informații personale sau date sensibile.</p>
       </section>
 
       <section class="card sources-card">
@@ -97,6 +105,6 @@
   <footer>DACIA HUNTER · Zonă principală de cercetare: comuna Boșorod, județul Hunedoara · Date cartografice OpenStreetMap.</footer>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="gps.js?v=20261227-standalone"></script>
-  <script src="app-fresh.js?v=20261227-bosorod-2"></script>
+  <script src="app-fresh.js?v=20261227-ai-pack-1"></script>
 </body>
 </html>
