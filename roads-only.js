@@ -86,6 +86,7 @@ async function loadHistoricalLayers(){
  }
 }
 function setHistoricalLayer(name){
+ if(!map.isStyleLoaded()){activeHistoricalLayer=name||null;return;}
  if(activeHistoricalLayer && map.getLayer('historical-overlay')) map.removeLayer('historical-overlay');
  if(activeHistoricalLayer && map.getSource('historical-overlay')) map.removeSource('historical-overlay');
  activeHistoricalLayer=name||null;
