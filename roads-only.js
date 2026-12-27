@@ -1,5 +1,5 @@
 // Hartă satelitară 2D și relief 3D pentru cercetarea drumurilor istorice din Boșorod.
-import maplibregl from 'https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js';
+import maplibregl from 'https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.mjs';
 
 const center=[23.19693,45.59317];
 const imagery='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
