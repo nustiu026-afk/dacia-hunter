@@ -271,4 +271,44 @@ copyAiBtn.addEventListener('click',async()=>{
   }
 });
 
+/* Scaner documentar local: ordonează fișele după relevanța textului și tipul dovezii.
+   Nu este detector de metale, nu folosește AI generativ și nu estimează probabilități. */
+const scannerInput=document.getElementById('treasureQuestion');
+const scannerBtn=document.getElementById('runScannerBtn');
+const scannerStatus=document.getElementById('scannerStatus');
+const scannerResults=document.getElementById('scannerResults');
+function runDocumentaryScan(){
+  if(!records.length){scannerStatus.textContent='Registrul nu este încărcat. Reîncarcă pagina și încearcă din nou.';return;}
+  const q=(scannerInput.value||'').trim().toLocaleLowerCase('ro');
+  const tokens=q.match(/[\\p{L}\\p{N}]{3,}/gu)||[];
+  const stop=new Set(['unde','sunt','este','sau','care','caut','cauta','găsesc','gasesc','comuna','satul','satele','istoric','istorice','urme','ceva','vreau','despre']);
+  const terms=[...new Set(tokens.filter(t=>!stop.has(t)))];
+  const scored=records.map(record=>{
+    const cats=categoriesOf(record);
+    const text=searchableText(record);
+    const direct=(record.title||'').toLocaleLowerCase('ro').includes('tezaur') || cats.includes('Tezaure monetare');
+    const site=/așezare|fortificație|sit arheologic|villa rustica|movile|drum roman/i.test(record.title||'');
+    const matched=terms.filter(t=>text.includes(t));
+    const relevance=matched.length*4+(direct?3:0)+(site?1:0);
+    return {record,direct,site,matched,relevance};
+  }).filter(x=>!terms.length||x.matched.length>0)
+    .sort((x,y)=>y.relevance-x.relevance || (y.direct?1:0)-(x.direct?1:0));
+  const top=scored.slice(0,8);
+  if(!top.length){
+    scannerStatus.textContent='Nu am găsit potriviri pentru termenii introduși în cele 26 de fișe. Încearcă „tezaur”, „monede”, „dacică”, „roman” sau numele unui sat.';
+    scannerResults.innerHTML='<p class="empty-records">Nicio potrivire în registrul actual. Absența unei fișe nu dovedește absența vestigiilor.</p>';
+    return;
+  }
+  scannerStatus.textContent='Scanare încheiată: '+top.length+' rezultate relevante din '+records.length+' fișe. Clasamentul indică potrivirea documentară, nu probabilitatea unei descoperiri.';
+  scannerResults.innerHTML=top.map((item,i)=>{
+    const r=item.record,src=r.source||{};
+    const village=(r.location?.display_name||'Localitate nespecificată').split(',')[0];
+    const kind=item.direct?'Indiciu direct în registru':item.site?'Sit documentat':'Context istoric';
+    const url=src.url&&/^https:\\/\\//i.test(src.url)?src.url:'https://ran.cimec.ro/';
+    return '<article class="scanner-result"><div class="scanner-result-top"><span class="scanner-rank">'+(i+1)+'</span><span class="scanner-kind">'+esc(kind)+'</span></div><h3>'+esc(r.title)+'</h3><p class="scanner-village">Localitate: <strong>'+esc(village)+'</strong></p><p>'+esc(r.description||'Fără descriere.')+'</p><p class="scanner-meta">'+esc((r.period||[]).join(', '))+' · RAN '+esc(src.record_id||'—')+'</p><a href="'+esc(url)+'" target="_blank" rel="noopener">Verifică fișa-sursă ↗</a></article>';
+  }).join('');
+}
+if(scannerBtn) scannerBtn.addEventListener('click',runDocumentaryScan);
+if(scannerInput) scannerInput.addEventListener('keydown',e=>{if(e.key==='Enter')runDocumentaryScan();});
+
 loadRecords();
