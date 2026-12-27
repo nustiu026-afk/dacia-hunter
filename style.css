@@ -87,3 +87,12 @@
 .roads-only .historical-overlay-tools select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:12px system-ui}
 .roads-only .historical-overlay-tools p{font-size:10px;line-height:1.4;color:var(--muted);margin:0}
 .roads-only .historical-overlay-tools a{font-size:11px;font-weight:800;color:#236b4c;text-decoration:none}
+
+
+/* Corecție interfață: hartă compactă și GPS restaurat */
+.roads-only .road-map-section{padding:14px;margin:12px 0}
+.roads-only #map{height:390px;min-height:320px;max-height:430px}
+.roads-only .gps-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.roads-only .gps-button{white-space:nowrap}
+.roads-only .gps-status{font-size:11px;line-height:1.4;color:#245b82;background:#edf5fc;border:1px solid #d5e7f5;border-radius:9px;padding:8px 10px;margin:0;flex:1;min-width:180px}
+@media(max-width:600px){.roads-only #map{height:340px;min-height:300px;max-height:360px}.roads-only .road-map-section{padding:11px}.roads-only .gps-row{display:grid;grid-template-columns:1fr}.roads-only .gps-button{width:100%}}
